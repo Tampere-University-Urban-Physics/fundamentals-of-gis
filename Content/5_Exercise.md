@@ -2,297 +2,257 @@
 
 # Exercise 5: Modelling optimal cultivation areas
 
+<!-- TODO (Rowan): add the original authors of this exercise here, in the same style as the other exercises, e.g. "By ... for ... at the ... University." -->
+
 *Updated by Rowan van der Kaaden* 
 
-## OVERVIEW & PURPOSE
-The aim of this GIS exercise is to get you familiar with working with raster data. The purpose of this GIS exercise is to classify the study area based on its suitability for cultivation, specifically considering factors such as water bodies, slope, and soil types. By integrating and analyzing these spatial datasets, we aim to assess the agricultural potential of the study area. Understanding the suitability for cultivation is crucial for effective land management, optimizing agricultural practices, and making informed decisions related to agricultural development.
+> [!NOTE]
+> **Use of AI:** This material was revised in 2026 with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
 
-Studying an area for its suitability for cultivation provides valuable insights and information for various reasons:
+## Overview & purpose
+In this exercise you will work with **raster data** and use it to answer a practical question: **which parts of the study area are best suited for cultivation?** You will combine three factors: soil type, slope and distance to water bodies.
 
-1.  **Optimize agricultural productivity**: Assessing the suitability of an area for cultivation allows farmers, landowners, and agricultural planners to identify the most productive areas for agricultural activities. By considering factors such as water bodies, slope, and soil types, it is possible to determine areas that have favorable conditions for crop growth, irrigation, and drainage. This optimization can lead to increased agricultural productivity and improved crop yields.
-    
-2.  **Sustainable land management**: Understanding the suitability of an area for cultivation supports sustainable land management practices. By analyzing factors such as slope and soil types, it becomes possible to identify areas prone to erosion, soil degradation, or nutrient deficiencies. This knowledge enables the implementation of appropriate soil conservation measures, land use planning strategies, and soil improvement techniques to ensure long-term agricultural sustainability.
-    
-3.  **Water resource management**: Considering water bodies as a factor in the suitability analysis helps in effective water resource management for agriculture. Identifying areas with adequate access to water bodies allows for optimized irrigation planning and utilization of water resources. It ensures efficient water use and reduces the risk of water scarcity or over-irrigation, contributing to sustainable agricultural practices.
-    
-4.  **Site selection for specific crops**: The suitability analysis provides insights into the specific requirements of different crops and their compatibility with the study area's conditions. By considering factors such as soil types and water availability, it becomes possible to identify areas that are well-suited for particular crops. This information aids in making informed decisions about crop selection, optimizing yield potential, and diversifying agricultural production.
-    
-5.  **Land use planning and decision-making**: Assessing the suitability for cultivation plays a crucial role in land use planning and decision-making processes. It provides a scientific basis for identifying areas where agricultural development can be prioritized, allocating resources efficiently, and making informed decisions about land use. This information is valuable for policymakers, land managers, and stakeholders involved in agricultural development, rural planning, and food security initiatives.
+A suitability analysis like this shows where conditions for crops, irrigation and drainage are favourable, and where land is prone to erosion or too close to water. Farmers, land use planners and policymakers use this kind of analysis to decide where to prioritise agriculture, choose suitable crops, use water efficiently and manage land sustainably.
 
-Studying an area for its suitability for cultivation is essential for optimizing agricultural productivity, promoting sustainable land management practices, ensuring efficient water resource management, selecting appropriate crop choices, and supporting informed decision-making in land use planning and agricultural development. The integration of water bodies, slope, and soil types in this GIS exercise provides a comprehensive assessment of the study area's suitability, facilitating effective agricultural planning and resource allocation.
+## Objectives
 
+The study area is Muurla, a district of Salo, a city between Turku and Helsinki. By the end of this exercise, you will be able to:
 
-## OBJECTIVES
-The main objective of this exercise is to model optimal cultivation areas using raster data analyses in Muurla, which is a district of Salo, a city between Turku and Helsinki.
+- **Use a digital elevation model (DEM)**: clip it to a study area and derive a hillshade and slope from it
+- **Convert vector data to raster** and choose which attribute the raster cells get
+- **Reclassify rasters** into classes that fit the question you are asking
+- **Combine rasters in an overlay analysis** with the *Raster calculator*, using weights for factors of different importance
+- **Visualise raster data** in a map collection, with a symbology that fits the data
 
-## DATA USED
+## Data used
 
-- Digital Elevation Model from the National Land Survey: https://paituli.csc.fi/download.html
-- Water bodies of our study area
-- Soil types of our study area
+- Elevation model 10 m, National Land Survey of Finland (NLS), downloaded from [PaITuli](https://paituli.csc.fi/download.html) (CSC)
+	- © National Land Survey of Finland, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Soil types (`Muurla_soil.shp`) and water bodies (`Bodies_of_Water.shp`) of the study area
+	<!-- TODO (Rowan): confirm the source. The fields (TUNNUS, PINTA, POHJA) suggest the Geological Survey of Finland (GTK) superficial deposits map 1:20 000; if so, add "© Geological Survey of Finland (GTK), CC BY 4.0". -->
+- Study area frame (`Muurla_Frame.shp`)
 
 ## Completion
 
-Complete the exercise and submit a short report containing at least the following:
+Complete the exercise and submit at least the following:
 
-1. Maps of the outcome of the exercise
+1. A collection of maps showing the criteria and the final suitability (see [section 1.6](#16-map-output))
 
-	- Remember: all maps should have a legend, a scale bar and a north arrow
+	- Use what you learned in the previous exercises to choose the map elements and improve your maps
 
-	- Use the tips from the Crash Course to improve your map
+2. The Exercise 5 quiz on Moodle (see [section 3](#3-quiz))
 
-2. A short reflection (200-300 words) on this exercise and your map
+Before you submit, check your maps with [section 2](#2-check-your-map-before-submitting).
 
-## EXERCISE PHASES
+## 1 Exercise phases
 
-### Part 1: Getting familiar with raster data
-This exercise focuses mainly on raster data and raster analysis. You have already gotten used to working with vector data, but even though the world of raster might feel slightly complicated at first, it is just as simple as with vector when you get accustomed to it.
+This exercise focuses on raster data and raster analysis. You have already gotten used to working with vector data. Even though the world of raster might feel slightly complicated at first, it is just as simple once you get accustomed to it.
 
-#### 1.1: Getting to know the digital elevation model
+### 1.1 Getting to know the digital elevation model
 
-![](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/blob/master/Assets/5_Exercise/5_Exercise_DEM_hillshade.drawio.png?raw=true)
+![A digital elevation model (left) and a hillshade made from it, with the water bodies on top (right)](../Assets/5_Exercise/5_Exercise_DEM_hillshade.drawio.png)
 
-1. Download 5_Exercise_data.zip from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract the contents from the zip. 
+1. **Download the data.** Download `5_Exercise_data.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract the contents from the zip. 
 
-2. You have to download the Digital Elevation Model (DEM) from PaITuli. 
-	- Open the following link: https://paituli.csc.fi/download 
-	- Select the following settings:
-		- Producer: National Land Survey of Finland
-		- Data: Elevation Model
-		- Scale: 10 m x 10 m
-	- Type "L3343" in the search bar
-		- You might have to change the mode from "Move" to "Select map sheets".
-	- Download as zip file, think about where to save this. 
+2. **Download the DEM.** The digital elevation model (DEM) is not in the zip: download it from PaITuli.
+	- Open https://paituli.csc.fi/download.html and select:
+		- *Producer*: National Land Survey of Finland
+		- *Data*: Elevation model
+		- *Scale*: 10 m x 10 m
+	- Type `L3343` in the search bar. You might have to change the mode from *Move* to *Select map sheets*.
+	- Download it as a zip file. Think about where to save it.
 
-3. Add the Digital Elevation Model you downloaded from PaITuli to QGIS (What type of data is this? How do you add that?).
-	- The DEM is a large raster image file and thus rather heavy to process. To make the program run smoother, let's clip the DEM to a smaller extent (Remember what clipping is from the previous theory?)
-		- Our study area for this exercise is the same as the Muurla_Frame -layer, so we can use this for the clipping extent.
-		- Since we are clipping a raster, we need to use the *Clip raster by mask layer* tool, open this from the *Processing Toolbox*
-		- Set the input layer to your DEM and the mask layer ot Muurla_Frame
-		- Click run
-			- Make the temporary layer permanent by right-clicking the layer and *Export* > *Save as...* (Temporary raster layers don't have the "Make permanent" option)
-			- You can remove the temporary layer
-		- You should now have the DEM only for the Muurla_Frame, you can remove or hide the original full-size DEM
+3. **Add and clip the DEM.** Add the DEM to QGIS (what type of data is this, and how do you add it?). The DEM is a large raster and rather heavy to process, so clip it to our study area, `Muurla_Frame` (remember clipping from the previous theory?).
+	- Since we are clipping a raster, we need the *Clip raster by mask layer* tool. Open it from the **Processing Toolbox**.
+	- Set the *Input layer* to your DEM and the *Mask layer* to `Muurla_Frame`, and press *Run*.
+	- Make the result permanent: right-click the layer and choose *Export* > *Save as...*. Temporary raster layers don't have the *Make permanent* option. You can then remove the temporary layer, and remove or hide the original full-size DEM.
 
-*Reminder: Don't forget to give your files and layers informative names and save them in a folder for this exercise*
+![The icons next to a layer name show that a layer is temporary, or that it has no CRS](../Assets/5_Exercise/5_Exercise_icons_diagram.drawio.png)
 
-![](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/blob/master/Assets/5_Exercise/5_Exercise_icons_diagram.drawio.png?raw=true)
+> [!TIP]
+> This exercise creates many layers. Give your files and layers informative names and save them in your exercise folder, so that you can still tell them apart at the end. For example, `HS_Muurla_def` for a hillshade of Muurla with default settings and `HS_Muurla_Az180` for one with an azimuth of 180°.
 
-4. One of the important features of DEM is that it can be used to create a hillshade relief. Hillshade is mostly used in visualization to create an imposing 3D-effect of the surface. Let's create a hillshade using this DEM. 
-	- Open the *Hillshade* tool 
-	- Choose the filled DEM as the Elevation layer
-	- Try out how the hillshade turns out with the default settings. You can change the result by adjusting these default values for azimuth and vertical angle. Basically, this adjusts from which angle the light hits the ground.
-	- Choose settings that you think are good and make that layer permanent, you can remove your test layers
+4. **Make a hillshade.** A DEM can be used to create a hillshade: a relief that gives the surface a 3D effect. Hillshades are mostly used in visualisation.
+	- Open the *Hillshade* tool and use your clipped DEM as the *Elevation layer*.
+	- Try out the default settings first. Then change the *Azimuth* and *Vertical angle*: these set from which direction and angle the light hits the ground.
+	- Keep the hillshade you think looks best, make it permanent, and remove your test layers.
 
-*Tip: Again, name the files! Good name for the first Hillshade could be for example “HillShade_Muurla_def” or “HS_Muurla_def” indicating that it’s a hillshade, study area and default settings – for the next one you could change the name to for example “HS_Muurla_Az180” and so on, based on the chosen settings.*
+5. **Calculate the slope.** A DEM can also tell you how steep the surface is. Open the *Slope* tool and use your clipped DEM, with the default settings.
 
-5. Another very useful feature of a DEM is the possibility to identify the gradient of the raster surface. 
-	- Open the *Slope* tool
-	- Use the filled DEM again, you can use the default settings 
+	What are the **maximum** and the **mean** slope of the study area? Note them down, you will need them in the quiz.
 
-
-**Answer the following questions on Moodle:**
-
-- What is the maximum slope of the study area based on the DEM10m_Muurla?
-- How about the mean slope of the study area based on the DEM10m_Muurla?
-
-**Hint**: *Layer Properties contain information about the layers, including some statistics)*
-
-#### 1.2: Data type conversions - feature to raster
-It is quite common in GIS that data has to be converted from one type to another; some analyses for instance require a certain file type to work. In part two of this exercise you are going to need to convert the vector shapefile “Muurla_Soil.shp” to a raster file to be able to perform the raster overlay analyses.
-
-7. Let's convert the Muurla_Soil.shp to a raster file
-	- Open the *Rasterize (Vector to Raster)* tool
-	- Use the Muurla_soil layer as the input
-	- Since rasters can’t have multiple attributes like shapefiles we need to select which field to use. Column “PINTA” has the information which we want to use for the analysis, so this is the column you should select for “Field to use for a burn-in value” -parameter. 
-	- Set the size units to Georeferenced units, and the resolution to the same as the resolution of the DEM
-	- Run the tool
-	- Don't forget to make your layer permanent
-
-![](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/blob/master/Assets/5_Exercise/5_Exercise_vector_to_raster.drawio.png?raw=true)
+> [!TIP]
+> The *Layer Properties* of a raster contain information about the layer, including statistics. The *Raster layer statistics* tool in the **Processing Toolbox** also calculates them.
 
 ---
 
-### 2: Calculating the optimal cultivation areas
+### 1.2 Converting vector data to raster
 
-Southwest Finland is sometimes called as the bread-basket of Finland, which refers to its plentiful fields and agricultural productivity. In this exercise your task is to model optimal cultivation areas using raster data analyses in Muurla.
+It is common in GIS that data has to be converted from one type to another, because some analyses only work with a certain data type. For the raster overlay analysis later in this exercise, the soil layer `Muurla_soil.shp` has to be a raster too.
 
-The aim is to classify the study area based on its suitability for cultivation. The criteria are the following:
+1. **Explore the soil attributes.** Open the attribute table of `Muurla_soil`. A raster cell can hold only one value, so you have to choose which field the raster gets. The soil types are stored as codes (explained in [section 1.4](#14-ranking-the-suitable-areas)) in two fields with Finnish names: `PINTA` (surface) and `POHJA` (bottom, base). Which of the two describes the soil that crops grow in?
+
+2. **Rasterize the soil.** Open the *Rasterize (Vector to Raster)* tool.
+	- Use `Muurla_soil` as the input, and the field you chose in step 1 as the *Field to use for a burn-in value*.
+	- Set the *Output raster size units* to *Georeferenced units*, and the resolution to the same as the resolution of the DEM. What is the resolution of the DEM?
+	- Run the tool and make the result permanent.
+
+![The soil layer as vector polygons (left) and as a raster (right)](../Assets/5_Exercise/5_Exercise_vector_to_raster.drawio.png)
+
+---
+
+### 1.3 Defining the unsuitable areas
+
+Southwest Finland is sometimes called the bread-basket of Finland, because of its plentiful fields and agricultural productivity. Your task is to classify Muurla based on its suitability for cultivation, with these criteria:
 
 - Good or moderate soil
 - Slope < 15°
-- Minimum distance of 10m from the bodies of water
-- The soil factor is twice as important as the slope factor
+- A minimum distance of 10 m from bodies of water
+- The soil is twice as important as the slope
 
-In the earlier phase you already clipped the DEM, filled the DEM, calculated the slope and made the feature to raster conversion for the soil so some phases are already done. The following flow chart shows the different stages of the optimal cultivation areas analysis.
+You already clipped the DEM, calculated the slope and converted the soil to raster, so some steps are done. The flow chart below shows all steps of the analysis.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/5_Exercise/5_Exercise_diagram.drawio.png)
+```mermaid
+flowchart LR
+    soil(["Muurla_soil"]) --> soilr["Soil raster<br/>(1.2)"] --> soilrank["Soil rank 0-3<br/>(1.4)"]
+    dem(["DEM"]) --> clip["Clipped DEM<br/>(1.1)"] --> slope["Slope<br/>(1.1)"]
+    clip -.-> hs["Hillshade (1.1)<br/>for the maps only"]
+    slope --> slrank["Slope rank 0-3<br/>(1.4)"]
+    slope --> bad["Bad slopes 0/1<br/>(1.3)"]
+    water(["Bodies_of_Water"]) --> buf["10 m water buffer<br/>(1.3)"] --> bufr["Water buffer raster<br/>(1.3)"] --> wrec["Water buffer 0<br/>(1.3)"]
+    bad --> unsuit["Unsuitable areas<br/>merged and clipped (1.3)"]
+    wrec --> unsuit
+    unsuit --> calc["Raster calculator (1.5)"]
+    slrank --> calc
+    soilrank --> calc
+    calc --> final["Final rank 0-3<br/>(1.5)"]
 
-#### 2.1: Defining the unsuitable areas
+    classDef input fill:#dae8fc,stroke:#6c8ebf,color:#000
+    classDef step fill:#ffffff,stroke:#6c8ebf,color:#000
+    classDef unsuitable fill:#f8cecc,stroke:#b85450,color:#000
+    classDef result fill:#d5e8d4,stroke:#82b366,color:#000
+    class soil,dem,water input
+    class soilr,clip,slope,hs,buf,bufr,step step
+    class bad,wrec,unsuit unsuitable
+    class soilrank,slrank,calc,final result
+```
 
-8. Start off with the water criteria. Use the Buffer -tool to make a 10-meter buffer for the Bodies_of_Water -layer without dissolving. (Hint: Exercise 4)
+The water buffer and the bad slopes get the value `0`. In the last step, you **multiply** by this layer, so that every unsuitable cell ends up as `0`, whatever its soil or slope.
 
-9. Next, you have to convert the newly created buffer zone -layer to raster format. As learned before in this practical, use the *Rasterize (Vector to Raster)* tool to make this rasterization. Choose “Pinta” as the field to assign the values to the output raster and check that the cell size matches the DEM again.
+1. **Buffer the water.** Make a 10-metre buffer around `Bodies_of_Water`, without dissolving (see Exercise 4).
 
-10.  For further calculations we need to reclassify the data of the water buffer raster layer. Here, reclassifying means that we give the locations with water bodies the value of 0, meaning that those areas are not suitable for the cultivation purposes.
-		- Open the *Reclassify by table* tool
-		- Add the reclassification table as pictured below.  
-		- Run the tool and save the output
+2. **Rasterize the buffer.** Convert the buffer to a raster with the same tool and settings as in [section 1.2](#12-converting-vector-data-to-raster). Use `PINTA` as the field: in this layer it is `3` (water) everywhere.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/5_Exercise/5_Exercise_water_reclassification.png)
+3. **Reclassify the water buffer.** Here, reclassifying means that the water buffer cells get the value `0`: not suitable for cultivation.
+	- Open the *Reclassify by table* tool and use the water buffer raster as the input.
+	- Fill in the *Reclassification table* as in the picture below. Run the tool and save the output.
 
-11. Let’s continue with defining the unsuitable areas by determining the “bad slopes”. 
-	- Use the *Reclassify by table* tool again, choose this time the slope raster as the input
-	- Add the reclassification table so that slopes of 0 to 15 degrees equal 1 and slopes higher than 15 degrees equal to 0
-		- What do you think the 1 and 0 values represent in this analysis?
-	- Run the tool and save the output
+![The reclassification table for the water buffer: values from 0 to 3 become 0](../Assets/5_Exercise/5_Exercise_water_reclassification.png)
 
-The “water buffer” and the “bad slopes” will be classified as “0” so that they can be removed from the calculations later on with multiplication.
+4. **Find the bad slopes.** Use *Reclassify by table* again, now with the slope raster as the input. Give slopes under 15° the value `1` and slopes of 15° or more the value `0`. What do you think the values `1` and `0` mean in this analysis?
 
-12. Now let’s combine the bad criteria layers
-	- Open the *Merge* tool from the *Processing Toolbox* (GDAL > Raster micellaneous > Merge) 
-	- Select the reclassified water layer and reclassified slope layer as input layers, leave the rest on default
-	- As you will notice, the output has a border around it with the value 0. This is because the merge tool used the extent of the largest layer, which is the water bodies because we added a 10m buffer to this. This is outside our study area, so we need to clip this to the Muurla_Frame again. Use the instructions given earlier to do this and save the clipped result for the next steps. 
+> [!IMPORTANT]
+> By default, a class in *Reclassify by table* includes its maximum but not its minimum (*Range boundaries*: `min < value <= max`). A completely flat cell, with a slope of exactly `0`, then falls in no class and keeps its value `0`: it would become unsuitable! Under *Advanced parameters*, set *Range boundaries* to `min <= value < max`, so that `0` up to (but not including) `15` becomes `1`. Use a maximum for the steep class that is higher than the maximum slope you found in step 1.1.5.
 
-The unsuitable areas:
-![](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/blob/master/Assets/5_Exercise/5_Exercise_unsuitable.png?raw=true)
+> [!TIP]
+> Put the layers you make for the unsuitable areas in a **group** in the Layers panel (right-click in the Layers panel > *Add Group*, then drag the layers in). This keeps your Layers panel tidy, and you can switch all of them on or off at once. Make groups for the suitable areas and the final result too.
 
-#### 2.2: Defining the suitable areas
+5. **Combine the unsuitable areas.** Open the *Merge* tool (**Processing Toolbox** > *GDAL* > *Raster miscellaneous* > *Merge*).
+	- Select the reclassified water buffer and the bad slopes as the input layers, and leave the rest on default.
+	- The result has a border with the value `0` around it: *Merge* uses the combined extent of all inputs, and the water buffer reaches 10 m outside the study area. Clip the result to `Muurla_Frame` again (see step 1.1.3) and save it.
 
-13. Now after you have identified the unsuitable areas, your next task is to rank the suitable ones.
-	- To make the “slope rank” go once again to *Reclassify by table*
-	- Choose the original Slope_Muurla file as the input raster
-	- Add the reclassification table as pictured below
+Compare your result with the picture below: water bodies, their buffers and steep slopes are `0` (black), the rest is `1` (white).
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/5_Exercise/5_Exercise_slope_rank.png)
+![The unsuitable areas: value 0 (black) is unsuitable](../Assets/5_Exercise/5_Exercise_unsuitable.png)
 
-Let’s move on to ranking the soil. You can see the explanation for the soil codes below.
-
-| No. | Soil type |
-|--|--|
-| 3 | Water |
-| 4 | Ballast |
-| 11 | Sphagnum peat |
-| 12 | Coarse sand |
-| 13 | Silt |
-| 14 | Medium sand |
-| 15 | Gravelly till |
-| 16 | Sandy till |
-| 17 | Clay |
-| 18 | Fine sand |
-| 19 | Rock |
-| 21 | Sedge peat |
-| 22 | Muddy silt |
-
-
-14. Open the *Reclassify by table* tool, use the soil raster we converted earlier (from step 7) and specify the values as in the figure below. The higher the value the better the soil fits for cultivation.
-	- This time set the *Range boundaries* under *Advanced Parameters* on "min <= value <= max", why do you think this is necessary? (hint: <= means less than or equal to")
-
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/5_Exercise/5_Exercise_soil_ranking_classifications.png)
-
-***Note**: for simplicity, we did not identify an ‘unsuitable_soil’ layer but only the soil_rank, i.e. areas with soil type as rock will show a low suitability, but they will not be identified as completely unsuitable if they e.g. are located in a suitable slope pixel. This is ok for the purpose of the exercise, but it is good to keep it in mind. As an optional task, you can add them to unsuitable areas and make another analysis as well.*
-
-#### 2.3: Identifying the final suitability ranking
-
-15. In the last part we will use all the components created to get the suitability map. 
-	- Open the *Raster calculator*
-	- Use the expression from the figure below, don't forget to adjust the names of the layers to correspond to yours
-		- unsuitable_merged_clipped = result from step 12
-		- slope_ranking = result from step 13
-		- soil_ranking_reclassified = result from step 14
-	- Set the reference layer to the original filled DEM layer (why do you think this reference is necessary?)
-	- Run the calculation and save the output
-
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/5_Exercise/5_Exericse_final_expression.png)
-
-16. Open once more *Reclassify by table* and select the result from step 15 layer as the input. Reclassify the layer so to have 4 classes so that one represents unsuitable values (0) and others have interval of 1 (with rank values 0, 1, 2, 3, see the figure below)
-
-![](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/blob/master/Assets/5_Exercise/5_Exericse_final_classifications.png?raw=true)
-
-17. Now, you should see the optimal cultivation areas in the study area. You can add a basemap from XYZ tiles or QMS  and see whether your optimal areas match with the real fields located in the area.
+> [!TIP]
+> If the water bodies are not `0` in your result, try changing the order of the input layers in *Merge*: where layers overlap, the last layer in the list ends up on top.
 
 ---
 
-### Part 3: Map visualization time
+### 1.4 Ranking the suitable areas
 
-For suitability analysis it’s common to make a map collection showing the criteria areas and the final suitability analysis map. Make maps with following rasters:
+Now that you have the unsuitable areas, rank the rest: the higher the rank, the better the land fits cultivation. You have used *Reclassify by table* three times now, so you can do these steps on your own.
 
-• Soil types
-• Terrain (hill shade)
-• Slopes with unsuitable gradient areas highlighted
-• Water bodies (can be combined to terrain or slopes)
-• Final suitability analysis map (final rank)
+1. **Rank the slopes.** Reclassify the slope raster with these classes. Think about which *Range boundaries* you need (see section 1.3).
 
-Visualize the rasters as desired (hint: you can change the symbology of raster layers as well. Think about whether this should be continuous values, or whether using a categorical symbology would be better). For this type of maps base maps are in general not used. Feel free to include any additional map visualizations.
+| Slope | Slope rank |
+|--|--|
+| 0° up to 3° | `3` |
+| 3° up to 7° | `2` |
+| 7° up to 15° | `1` |
+| 15° or more | `0` |
 
-As your final task, write a short reflection on what was done and why and add it also to your report.
+2. **Rank the soil.** Reclassify the soil raster from [section 1.2](#12-converting-vector-data-to-raster) with the soil ranks below. This time the classes are single values instead of ranges: which *Range boundaries* do you need so that, for example, the class from `17` to `17` contains the value `17`?
 
-**Don’t forget to add map items for all maps.**
+| Code | Soil type | Soil rank |
+|--|--|--|
+| `3` | Water | `0` |
+| `4` | Ballast | `0` |
+| `11` | Sphagnum peat | `1` |
+| `12` | Coarse sand | `2` |
+| `13` | Silt | `2` |
+| `14` | Medium sand | `1` |
+| `15` | Gravelly till | `0` |
+| `16` | Sandy till | `1` |
+| `17` | Clay | `3` |
+| `18` | Fine sand | `3` |
+| `19` | Rock | `0` |
+| `21` | Sedge peat | `2` |
+| `22` | Muddy silt | `2` |
 
-*Tip: Find inspiration for visualization by googling “suitability map cultivating”, “soil type map colors”, and so on.*
-<!--stackedit_data:
-eyJkaXNjdXNzaW9ucyI6eyJRbEJZdTR0bDh0S2YyUnpCIjp7In
-N0YXJ0IjoxMDksImVuZCI6MTQyLCJ0ZXh0IjoiKlVwZGF0ZWQg
-YnkgUm93YW4gdmFuIGRlciBLYWFkZW4qIn0sIktNbUF2UVRGTT
-cwZ3lyVDEiOnsic3RhcnQiOjE2NywiZW5kIjoyODIsInRleHQi
-OiJUaGUgYWltIG9mIHRoaXMgR0lTIGV4ZXJjaXNlIGlzIHRvIG
-dldCB5b3UgZmFtaWxpYXIgd2l0aCB3b3JraW5nIHdpdGggcmFz
-dGVyIGRh4oCmIn0sInU5NUFLQXpvZzNzbnppZ0oiOnsic3Rhcn
-QiOjI4MywiZW5kIjozODI4LCJ0ZXh0IjoiaXMgdG8gY2xhc3Np
-ZnkgdGhlIHN0dWR5IGFyZWEgYmFzZWQgb24gaXRzIHN1aXRhYm
-lsaXR5IGZvciBjdWx0aXZhdGlvbiwgc3BlY2lmaeKApiJ9LCJm
-Z3R6NmhUZ2gzRGphUFJxIjp7InN0YXJ0Ijo5MDQxLCJlbmQiOj
-kwNDYsInRleHQiOiJQSU5UQSJ9LCJGVFk1N3cwMzhvaHhhWUgx
-Ijp7InN0YXJ0IjoxMDM1NCwiZW5kIjoxMDUwMCwidGV4dCI6Ii
-FbXShodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20v
-VGFtcGVyZS1Vbml2ZXJzaXR5LVVyYmFuLVBoeXNpY3MvZnVuZG
-FtZW7igKYifSwiZ25wVE5VaUNPYzRqN2FKayI6eyJzdGFydCI6
-MTE5MzAsImVuZCI6MTE5NjQsInRleHQiOiItIFJ1biB0aGUgdG
-9vbCBhbmQgc2F2ZSB0aGUgb3V0cHV0In0sIkNGREtBbUJxRDhs
-WEtJMGoiOnsic3RhcnQiOjEyOTU1LCJlbmQiOjEzMjM1LCJ0ZX
-h0IjoiMTMuIE5vdyBhZnRlciB5b3UgaGF2ZSBpZGVudGlmaWVk
-IHRoZSB1bnN1aXRhYmxlIGFyZWFzLCB5b3VyIG5leHQgdGFzay
-BpcyB0byByYeKApiJ9fSwiY29tbWVudHMiOnsiU2tIdlVCRzRk
-NkVLUkRDTSI6eyJkaXNjdXNzaW9uSWQiOiJRbEJZdTR0bDh0S2
-YyUnpCIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiQWRk
-IGNyZWRpdHMgdG8gb3JpZ2luYWwgYXV0aG9ycyIsImNyZWF0ZW
-QiOjE3OTQyOTc1Nzg3Njl9LCI5YXNNT1gyUkdhZEZuSTAwIjp7
-ImRpc2N1c3Npb25JZCI6IktNbUF2UVRGTTcwZ3lyVDEiLCJzdW
-IiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJJbXByb3ZlIHRoaXMg
-c2VudGVuY2UiLCJjcmVhdGVkIjoxNzk0Mjk3NjAxMDI5fSwiR0
-1vc2Vkd2VyeWdxcnNJTyI6eyJkaXNjdXNzaW9uSWQiOiJ1OTVB
-S0F6b2czc256aWdKIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZX
-h0IjoiVGhpcyBpcyB2ZXJ5IHJlcGV0aXRpdmUgYW5kIGxvbmcs
-IEkgdGhpbmsgaXQgY291bGQgYmUgYSBsb3QgbW9yZSBjb25jaX
-NlIHdpdGhvdXQgbG9zaW5nIGFueSBpbmZvcm1hdGlvbi4iLCJj
-cmVhdGVkIjoxNzk0Mjk3NzUzNzI3fSwiY1R3UG9tNmd5dDl5UH
-haRiI6eyJkaXNjdXNzaW9uSWQiOiJmZ3R6NmhUZ2gzRGphUFJx
-Iiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiRXhwbGFpbi
-B3aGF0IHRoaXMgZmllbGQgaXMuIiwiY3JlYXRlZCI6MTc5NDI5
-OTEwNzkwM30sIk1PRjRpZFEzMEM5c3QxUHoiOnsiZGlzY3Vzc2
-lvbklkIjoiZmd0ejZoVGdoM0RqYVBScSIsInN1YiI6ImdoOjQw
-MzA0Nzg4IiwidGV4dCI6Ik9yIGFzayB0aGVtIHRvIHRoaW5rIG
-9mIGl0PyIsImNyZWF0ZWQiOjE3OTQyOTkxMTUyNzd9LCJpaUVW
-N3BzS1lwdzdQUlpaIjp7ImRpc2N1c3Npb25JZCI6IkZUWTU3dz
-AzOG9oeGFZSDEiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQi
-OiJUaGlzIGdyYXBoIGhhcyBzb21lIGVycm9ycywgbmVlZHMgdG
-8gYmUgcmVtYWRlLiIsImNyZWF0ZWQiOjE3OTQyOTkyOTYwOTF9
-LCI2SXQ1bnhkYnFrWFBKN1gzIjp7ImRpc2N1c3Npb25JZCI6Im
-ducFROVWlDT2M0ajdhSmsiLCJzdWIiOiJnaDo0MDMwNDc4OCIs
-InRleHQiOiJBZGQgYSBoaW50IGF0IHNvbWUgcG9pbnQgdG8gdX
-NlIGEgZ3JvdXAgdG8gb3JnYW5pemUgYWxsIHRoZSBmaW5hbCB1
-bnN1aXRhYmxlIGFyZWEgbGF5ZXJzLiIsImNyZWF0ZWQiOjE3OT
-QyOTk5NzQzNjl9LCJQOXBnTzFGRmpYcVlDUlNBIjp7ImRpc2N1
-c3Npb25JZCI6IkNGREtBbUJxRDhsWEtJMGoiLCJzdWIiOiJnaD
-o0MDMwNDc4OCIsInRleHQiOiJMZXNzIGhhbmRzIG9uLCB0aGlz
-IGlzIHRoZSB0aGlyZCB0aW1lIHdlIGhhdmUgdGhlbSB1c2UgdG
-hlIHJlY2xhc3NpZnkgYnkgdGFibGUgdG9vbCwgdGhleSBzaG91
-bGQgYmUgYWJsZSB0byBkbyBpdCB0aGVtc2VsdmVzLiIsImNyZW
-F0ZWQiOjE3OTQzMDE0NTkxODd9fSwiaGlzdG9yeSI6WzEwMzMz
-NTU5NzcsLTEzMTM2NzA5NDAsLTMxODU1Mjk5MSwtMTgyODI3OD
-kxNSwxNzUwNjcyMDA0LDE3NTA2NzIwMDQsLTMzNjE1NTE4Nywt
-MTQwNzg1MTUyMCw2MTE1OTY0NywyMjU1MDg3MDIsMTI3MzYxMT
-E5LDY2NDg5ODg5OCwxMzE4NzUzODksLTUyMjY4MzY3LDU5ODU3
-ODE2NywyMDA5NDY1MzU4LDE3MTAwNDQ0MzksLTEwMTM2MDQxMi
-w1Mzg0MzA3NjAsMTg3NDY5MTk4NF19
--->
+> [!NOTE]
+> For simplicity, we did not make an unsuitable soil layer, only the soil rank. Areas with rock, for example, get a low rank, but they are not completely unsuitable if they are on a suitable slope. This is fine for this exercise, but keep it in mind. As an optional task, add the unsuitable soils to the unsuitable areas and compare the results.
+
+---
+
+### 1.5 Combining into the final suitability
+
+1. **Calculate the suitability.** Open the *Raster calculator* and use the expression below. Change the layer names to the names of your layers: the unsuitable areas from section 1.3, and the slope rank and soil rank from section 1.4.
+
+	```
+	"unsuitable_merged_clipped@1" * ((0.33 * "slope_ranking@1") + (0.66 * "soil_ranking_reclassified@1"))
+	```
+
+	- Why are the slope rank and the soil rank multiplied by `0.33` and `0.66`? And why is everything multiplied by the unsuitable areas?
+	- Set the *Reference layer(s)* to your clipped DEM. Why do you think this is necessary?
+	- Run the calculation and save the output.
+
+2. **Classify the result.** The result has values from `0` to almost `3`. Reclassify it into four classes: `0` (unsuitable), and ranks `1`, `2` and `3` for the values above `0` up to `1`, above `1` up to `2`, and above `2` up to `3`.
+
+3. **Check against reality.** You should now see the optimal cultivation areas. Add a basemap (*XYZ Tiles* or QuickMapServices) and compare: do your optimal areas match the real fields in the area? Where don't they, and why could that be?
+
+---
+
+### 1.6 Map output
+
+For a suitability analysis, it is common to make a **map collection** that shows the criteria and the final result. Make maps of:
+
+- the soil types
+- the terrain (hillshade)
+- the slopes, with the unsuitable gradients highlighted
+- the water bodies (these can be combined with the terrain or the slopes)
+- the final suitability (final rank)
+
+Feel free to add other maps. Base maps are usually not used for this type of map.
+
+Visualise the rasters as you think fits best. You can change the symbology of raster layers too: should a layer show **continuous values**, or **categories**? Which colours fit soil types, slopes or suitability? Searching for "suitability map cultivation" or "soil type map colours" can give you inspiration.
+
+Decide yourself which map elements each map needs, and which elements the maps in your collection can share.
+
+---
+
+## 2 Check your map before submitting
+
+There is no single correct map collection. Look at your exported maps as if you were seeing them for the first time.
+
+- [ ] Can a reader tell what each map shows, and how the maps relate to each other?
+- [ ] Does the symbology fit the data on each map?
+- [ ] Can you explain why each map element is there?
+- [ ] Is everything readable, credited and exported, with your name on it?
+
+## 3 Quiz
+
+After submitting your maps, complete the **Exercise 5 quiz on Moodle**. It has multiple choice and open questions about the DEM and its derivatives, raster conversion, reclassification, the overlay analysis and the choices you made for your maps. Keep your QGIS project and your notes from step 1.1.5 at hand: some questions ask about your own work.
+
+# Well done! You have built your first raster suitability model. The same approach works for many other questions, from finding sites for solar panels to mapping flood risk.
