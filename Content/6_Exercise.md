@@ -6,160 +6,151 @@ By Jonathon Taylor
 
 *Updated by Rowan van der Kaaden* 
 
-## OVERVIEW & PURPOSE
-This exercise uses data from a historical event in London, which many people consider to be the original use of mapping to understand disease transmission. In the 1800’s, London was a rapidly growing city, with huge amounts of migration from rural England to the city. However, the city lacked modern infrastructure, and disease and over-crowding was rife.
+> [!NOTE]
+> **Use of AI:** This material was revised in 2026 with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
 
-In 1854, there was a large cholera outbreak in London, with 120 deaths within three days in the Soho area of the city. Public health officials in the city were convinced that many diseases – including cholera – were spread by "miasma" or "bad air", a medical theory long abandoned now. A doctor and scientist in London, John Snow, was convinced that it was spread through contaminated water, but needed to find evidence to support his theory and convince city officials to close contaminated water pumps. To do this, he surveyed households in the area, plotted the locations of households with deaths, and used this to quantitative data to develop a theory about the contaminated water source.
+## Overview & purpose
+This exercise uses data from a historical event in London, which many people consider to be the original use of mapping to understand disease transmission. In the 1800s, London was a rapidly growing city, with huge amounts of migration from rural England to the city. However, the city lacked modern infrastructure, and disease and over-crowding were rife.
 
-Henry Whitehead – the local priest – knew the area and residents in Soho well, and initially did not agree with John Snow’s theory about the contaminated water pump because he knew of residents who drank from the well and did not get sick. He began his own study, interviewing residents using a qualitative social science approach, and eventually came to agree with the theory about the contaminated pump. Crucially, it was Whitehead’s interviews that uncovered how the well became contaminated.
+In 1854, there was a large cholera outbreak in London, with 120 deaths within three days in the Soho area of the city. Public health officials in the city were convinced that many diseases, including cholera, were spread by "miasma" or "bad air", a medical theory long abandoned now. A doctor and scientist in London, John Snow, was convinced that it was spread through contaminated water, but needed evidence to support his theory and convince city officials to close contaminated water pumps. To do this, he surveyed households in the area, plotted the locations of households with deaths, and used this quantitative data to develop a theory about the contaminated water source.
 
-## OBJECTIVES
+Henry Whitehead, the local priest, knew the area and residents in Soho well, and initially did not agree with John Snow's theory about the contaminated water pump because he knew of residents who drank from the well and did not get sick. He began his own study, interviewing residents using a qualitative social science approach, and eventually came to agree with the theory about the contaminated pump. Crucially, it was Whitehead's interviews that uncovered how the well became contaminated.
 
-In this tutorial, we will learn about importing survey data and using QGIS to create a heatmap using this data, thus recreating one of the most famous epidemiological studies using modern GIS tools. The research question we want to ask ourselves is:
-- What water pump was the source of the 1854 cholera outbreak in London?
+![John Snow's map of the 1854 cholera outbreak in Soho, London](../Assets/6_Exercise/Snow_cholera_map.jpg)
+*John Snow's map of the 1854 cholera outbreak in Soho, from* On the Mode of Communication of Cholera *(2nd edition, 1855). Public domain.*
+
+In this exercise, you will recreate one of the most famous epidemiological studies with modern GIS tools. The research question is:
+
+- **Which water pump was the source of the 1854 cholera outbreak in London?**
+
+## Objectives
+
+By the end of this exercise, you will be able to:
+
+- **Turn a table with coordinates into a spatial layer** and reproject it
+- **Georeference a historic map** on your own, and judge how well it fits
+- **Use proximity (Thiessen/Voronoi polygons) and a weighted mean centre** to link events to their most likely source
+- **Make a heatmap** (kernel density estimation) and **explain the effect of a weight field** on it
+- **Decide yourself** which layers, styles and map elements answer a research question
+
+## Data used
+
+- `deathAddresses.csv`: the addresses of households with cholera deaths in 1854, with the number of deaths (`Num_Cases`) and coordinates in WGS 84 (`xcoord`, `ycoord`)
+- `Water_Pumps.geojson`: the locations of the water pumps in the area. GeoJSON is another standard format for vector data, commonly used to send data between web applications.
+- `Study_Area.shp`: the area of interest
+- `Snow-cholera-map-1.tif`: a scan of John Snow's original map, **without** spatial information
+- `Snow-cholera-map-1_modified.tif`: the same map, already georeferenced. Use it only to check your own result, or if your georeferencing fails.
+- A basemap of modern London from *XYZ Tiles* (your choice)
+
+John Snow's map comes from *On the Mode of Communication of Cholera* (2nd edition, 1855) and is in the public domain.
+
+<!-- TODO (Rowan): confirm and add the source/credit of deathAddresses.csv, Water_Pumps.geojson and Study_Area.shp (digitized from Snow's map; original dataset unknown to Claude). -->
+<!-- TODO (Rowan): add the unreferenced Snow-cholera-map-1.tif to 6_Exercise_data.zip before merging (a copy without georeferencing is in the project files, exercise6/Snow-cholera-map-1.tif). Claude did not change the ZIP because of the LFS setting in .gitattributes. -->
 
 ## Completion
 
-Complete the exercise and submit a short report containing at least the following:
+Complete the exercise and submit at least the following:
 
-1. Maps of the outcome of the exercise
+1. Map(s) of the outcome of the exercise that answer the research question
 
-	- Remember: all maps should have a legend, a scale bar and a north arrow
+2. The Exercise 6 quiz on Moodle (see [section 3](#3-quiz)). Some questions ask about what you noticed during the exercise, such as what the black bars on John Snow's map mean (step 1.2.4). Note down your answers as you go.
 
-	- Use the tips from the Crash Course to improve your map
+Before you submit, check your map with [section 2](#2-check-your-map-before-submitting).
 
-2. A short reflection (200-300 words) on this exercise and your map
+## 1 Exercise phases
 
-## EXERCISE PHASES
+From this exercise on, the instructions tell you **what** to do more than **how**. If you don't remember how to do something, look back at the earlier exercises.
 
-### Getting familiar with the data
+### 1.1 Getting familiar with the data
 
-1. Download 6_Exercise_data.zip from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract the contents from the zip.  The data includes:
-	- deathAddresses.csv, a file with the locations of households with cholera deaths and the number of deaths 
-	- Study_Area.shp – A shapefile that describes our area of interest.
-	- Snow-cholera-map-1_modified - this is a georeferenced image of the map from John Snow’s original report on the cholera outbreak of 1854 
-	- Water_Pumps.geojson. This shows the location of water pumps. The file type – a geojson – is an-other standard for representing geographical vector features, commonly used to transmit data in web applications. 
-	- Snow-cholera-map-1_modified.tif, a raster showing a map of the area in 1854.
+1. **Download the data.** Download `6_Exercise_data.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract it. Start a new QGIS project and save it in the same folder.
 
-2. Open QGIS on your computer and start a new project. Save it with a new name under a folder for this exercise.
+2. **Add the study area and a basemap.** Add `Study_Area.shp` and style it so that only its outline is visible. Then add a basemap of modern London from *XYZ Tiles*. What is the project CRS now?
 
-3. Import the Study_Area.shp file, to add it to your map project. Change the symbology to make the study area hollow (no fill, only borders)
+3. **Add the deaths as points.** Data often does not come as a spatial dataset, but as a table, for example from observations during fieldwork. As long as the table has coordinates, GIS can turn each row into a point.
 
-4. Let’s bring in a basemap using XYZ tiles to give us some more context while working (Hint: Exercise 2 section 1.1)
+	- Open `deathAddresses.csv` in a text editor or spreadsheet first. Which columns does it have, and which of them hold the coordinates?
+	- In QGIS, open the *Data Source Manager* > *Delimited Text*, and browse to `deathAddresses.csv`.
+	- Check that QGIS recognised the file correctly: comma-delimited, the first row holds the field names, `xcoord` is the X field and `ycoord` is the Y field.
+	- Set the *Geometry CRS* to EPSG:4326 - WGS 84: the coordinates are longitudes and latitudes in degrees. Press *Add*.
 
+<!-- TODO (Rowan): screenshot of the Delimited Text tab with deathAddresses.csv (CSV, first record has field names, X = xcoord, Y = ycoord, EPSG:4326) and the sample data visible. Save as Assets/6_Exercise/QGIS_delimited_text.png and add: ![The Delimited Text settings for deathAddresses.csv](../Assets/6_Exercise/QGIS_delimited_text.png) -->
 
-5. Often the data sets that you want to work with will not come as spatial data sets. They might come, for example, from observations during field work that you record in a spreadsheet. In this step we will **add a table of data that contains fields with the latitude and longitude coordinates of the deaths addresses we want to analyze**. In our case, this data comes in a comma-separated values (CSV) file, or a text file that uses a comma to separate values.
-	
-	- First let’s look at the file with the deaths data in it. If you double-click it in the folder you saved the file in, it should open in Excel or as a text file, and you will see that it has an ID column (OBJECTID), the number of cases (Num_Cases ), an Address Column (Address), x coordinates (xcoord), and y coordinates (ycoord). These coordinates are helpful, as they let us import the data into GIS.
-	- In QGIS, go to the *Delimited Text* section in the *Data Source Manager* 
-	- Under File name, browse for the deathAddresses.csv file and select Open.
-	- QGIS will read in the file, and should automatically recognize some key features of the file, including:
-		- That the file format is comma delimited
-		- That the first record in the file contains the names of the columns rather than data within the columns
-		- That two of the fields in the file include spatial information relating to the x and y coordinates. Here, the CRS is EPSG:4326 - WGS 84 (make sure that it is set correctly).
-	- If you press Add and Close, you should see that the addresses have been added to the QGIS map.
+4. **Reproject the deaths.** The deaths are in a geographic CRS in degrees, while the study area and the pumps are in WGS 84 / UTM zone 30N (EPSG:32630) in metres. Reproject the deaths layer to EPSG:32630 and save the result as a **file** with an informative name, not as a temporary layer.
 
-6. We have now added the addresses where there were cholera deaths, but it is in a global coordinate system, and this can cause some problems in our analysis because it is in a different coordinate system that the other data that we are going to use. Let’s **reproject it to the same as the study area bounding box** -EPSG:32630 UTM.
-	
-	- In the Processing Toolbox, search for "reproject" and open the *Reproject layer* tool
-	- Choose deathAddresses.csv as the Input layer
-	- Set the Target CRS as the Project CRS: EPSG:32630 UTM – WGS 84 / UTM zone 30N 
-	- Don't forget to make sure it is permanent after
+> [!WARNING]
+> Use the **reprojected** deaths layer for all the analysis in this exercise. Tools such as the heatmap use distances in the units of the layer's CRS. In EPSG:4326, a radius of `50` means 50 **degrees**, not 50 metres.
 
-7. Let’s now **change the symbology of the deaths_locations layer to identify addresses that had multiple deaths**. 
-	
-	- Use graduated symbology to visualize the amount of deaths at different addresses, decide yourself what are the best settings to do this. 
-
-
-8. We now have the locations of the deaths overlaid on top of a Google image of modern London. But, things have changed a little bit in this area of London since the outbreak. Let’s **bring in an old map of the area**. 
-	
-	- Import the raster Snow-cholera-map-1_modified.tif, which is an old streetmap of the area.
-	- Order the layers in such a way that it makes sense to you
-	- Play around with the zoom in QGIS, focusing on an area with multiple deaths. You'll notice on the old raster map of the area that there are not just roads, but also black features perpendicular to roads, added by John Snow. What do you think these represent? Discuss this in your reflection.
-	- Right-click Snow-cholera-map-1_modified.tif and choose properties. Under the *Transparency* tab, choose a percentage that makes the raster slightly transparent, so you can also see the more modern city underneath.
+5. **Show the number of deaths.** Style the reprojected deaths with graduated symbols based on `Num_Cases`. Choose the method, classes and sizes that you think show best which addresses had many deaths.
 
 ---
 
-### Finding the source of the outbreak
+### 1.2 Georeferencing John Snow's map
 
-9. Now, let’s start trying to identify where the outbreak has come from. First, let’s **bring in data on the location of the water pumps**. 
-	
-	- Import the file Water_Pumps.geojson
-	- Right-click the layer and look at the Attribute Table. What attributes are associated with each water pump?
+Things have changed in this part of London since 1854. John Snow's own map shows the streets as they were, but `Snow-cholera-map-1.tif` is a plain scan: it has no spatial information yet.
 
-10. Now, we want to **find out which water pumps is closest to the addresses where there have been deaths recorded**. Thiessen polygons are a method used to divide a space into regions based on their proximity to features. That is, within a Thiessen polygon, all the deaths are closer to the point (in this case a pump) that was used to generate that polygon, than to any other point (or pump) in the feature set. Let’s create a set of Thiessen polygons based upon the locations of the Water Pumps in our project.
-	
-	- From the processing toolbox, open the *Voronoi polygons* tool 
-	- In the Voronoi tool select Water_Pumps as the Input layer
-	- Set the Buffer region to 50% (What do you think this means?)
+1. **Georeference the map** onto your basemap, like you did in Exercise 2. This time you decide yourself which GCPs, transformation type and target CRS to use. Give the output an informative name.
 
-11. Now that you have created the Voronoi polygon layer, we can see how many deaths lay within these polygons – i.e. the count of deaths within the vicinity of each pump. There are various ways to do this. We could use a spatial join to “allocate” each of the deaths to one of the Voronoi polygons, much like we used spatial joins previously, and then sum the number of deaths. So now, though, let’s look at the map visually. **Which polygon do you think has the most deaths? Use the information tool to click on the polygon and find out the name of the pump, and make a note of it**.
+> [!TIP]
+> Many streets in Soho still follow the same lines as in 1854. Street corners and junctions that you can find both in the old map and in the basemap make good GCPs.
 
-12. Another possible way to identify the location of the outbreak could be to **find the spatial mean of the deaths – or the average x- and y-coordinate of all the features in the study area**. It’s useful for tracking changes in the distribution or for comparing the distributions of different types of features. Here, we will use the Mean Center to highlight the distribution of deaths.
-	
-	- Open the *Mean coordinate(s)* tool from the processing toolbox 
-	- Select deathsAddresses as the Input vector layer.
-	- Set the Weight field as Num_Cases. By setting the weight to be the number of cases, we are accounting for the fact that some addresses had multiple deaths when we calculated the average coordinates. 
-		- You can find the weight field under the advanced options
-	- Click RUN to calculate the Mean Center and Close. What water pump is the spatial mean closest to?
+2. **Judge your result.** Does the map line up with the modern streets and with the deaths? Add `Snow-cholera-map-1_modified.tif` and compare it with your own result. Where do they differ, and by about how much? If your georeferencing failed, continue with `Snow-cholera-map-1_modified.tif`.
 
-13. **Another way to show the distribution of cholera deaths is to create a heatmap**. A heatmap is a data visualization technique that shows magnitude of a phenomenon as color. In QGIS, the Kernel Density Tool calculates a magnitude per unit area from the point features using a kernel function to fit a smoothly tapered surface to each point. The result is a raster dataset which can reveal “hotspots” in the array of point data.
-	
-	- Open the tool *Heatmap (Kernel Density Estimation)* (Where do you find tools?)
-	- Select the deathAddresses layer as the Point Layer.
-	- Try out the radius and pixel size options, what settings do you think would be good? (Hint: Radius 50, pixel 1x1)
-	- Select Num_Cases as the Weight Field. This will take into account the number of deaths at each address.
-	- Press Run to produce a heatmap. What do you think the numbers in the heatmap correspond to?
+3. **Make it readable.** Order your layers in a way that makes sense, and make the old map partly transparent (*Layer Properties* > *Transparency*) so that you can see the modern city underneath.
 
-14. Edit the Symbology of the heatmap layer in it’s properties. This can include:
-	- Changing the symbology to singleband pseudocolour
-	- Changing the legend settings to reduce the number of significant figures. In the symbology tab, go to Legend Settings -> Number Format (Customise). Round the Decimal places to 0.
+4. **Look closely.** Zoom in on an area with many deaths. Besides the streets, John Snow drew black bars perpendicular to the streets. What do you think they represent? Note down your answer: you will need it in the quiz.
 
 ---
 
-### Map visualization 
+### 1.3 Finding the source of the outbreak
 
-15. All done! Make a final map in the layout manager, showing the locations of deaths, the water pumps, and the heatmap.
-	- You can also make multiple maps, separating the data and making a map with the Thiessen polygons. Do what you think is best and argue why in your reflection! 
+1. **Add the water pumps.** Add `Water_Pumps.geojson` and open its attribute table. What information is stored for each pump?
 
-<!--stackedit_data:
-eyJkaXNjdXNzaW9ucyI6eyJXbGlaazN1Qkl5TmtDYVZXIjp7In
-N0YXJ0IjoyNDg4LCJlbmQiOjMzNDgsInRleHQiOiIxLiBEb3du
-bG9hZCA2X0V4ZXJjaXNlX2RhdGEuemlwIGZyb20gdGhlIFtHaX
-RodWIgcmVwb3NpdG9yeV0oaHR0cHM6Ly9naXRodWIuY29t4oCm
-In0sIjVONU43N0c1bEtUc0h5dDAiOnsic3RhcnQiOjI5NTksIm
-VuZCI6Mjk3OCwidGV4dCI6Imdlb3JlZmVyZW5jZWQgaW1hZ2Ui
-fSwiZlZ4OFdIeGJJVXV6TTluMiI6eyJzdGFydCI6Njc5MSwiZW
-5kIjo2ODIzLCJ0ZXh0IjoiRGlzY3VzcyB0aGlzIGluIHlvdXIg
-cmVmbGVjdGlvbi4ifSwibjMzTFdGNFJEQXVDU1pRSCI6eyJzdG
-FydCI6MTAyNDEsImVuZCI6MTAzNDYsInRleHQiOiItIFNlbGVj
-dCBOdW1fQ2FzZXMgYXMgdGhlIFdlaWdodCBGaWVsZC4gVGhpcy
-B3aWxsIHRha2UgaW50byBhY2NvdW50IHRoZSBudW1iZXLigKYi
-fX0sImNvbW1lbnRzIjp7IldpUEFHRnJtOThQRnhZalIiOnsiZG
-lzY3Vzc2lvbklkIjoiV2xpWmszdUJJeU5rQ2FWVyIsInN1YiI6
-ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFkZCBkYXRhIHNlY3Rpb2
-4gbGlrZSBvdGhlciBleGVyY2lzZXMiLCJjcmVhdGVkIjoxNzk0
-ODE2OTM3NzU0fSwicHFTcmxaaXI4NlczQWF1RiI6eyJkaXNjdX
-NzaW9uSWQiOiI1TjVONzdHNWxLVHNIeXQwIiwic3ViIjoiZ2g6
-NDAzMDQ3ODgiLCJ0ZXh0IjoiSGF2ZSBzdHVkZW50cyBnZW9yZW
-ZlcmVuY2UgdGhpcz8iLCJjcmVhdGVkIjoxNzk0ODE2OTYwNzc4
-fSwiYXcwYkVLSU9ZYnZZbDZaSiI6eyJkaXNjdXNzaW9uSWQiOi
-JmVng4V0h4YklVdXpNOW4yIiwic3ViIjoiZ2g6NDAzMDQ3ODgi
-LCJ0ZXh0IjoiQWRkIHRoaXMgaW4gdGhlIGZpbmFsIHJlcXVpcm
-VtZW50cyBmb3IgdGhlIHJlcG9ydC4iLCJjcmVhdGVkIjoxNzk0
-ODE3Njc3MTIyfSwiNFNtSWFwTGhPeWhkNGhSTCI6eyJkaXNjdX
-NzaW9uSWQiOiJuMzNMV0Y0UkRBdUNTWlFIIiwic3ViIjoiZ2g6
-NDAzMDQ3ODgiLCJ0ZXh0IjoiTWFrZSB0aGVtIGZpcnN0IG1ha2
-UgYSBoZWF0bWFwIHdpdGhvdXQgdGhlIHdlaWdodCwgaGF2ZSB0
-aGVtIHB1dCB0aGUgZGVhdGhhZGRyZXNzZXMsIG1lYW4sIGFuZC
-B3YXRlciBwdW1wcyBvbiB0b3Agb2YgdGhlIGhlYXRtYXAsIGFu
-ZCB0aGVuIG1ha2UgYSBoZWF0bWFwIHdpdGggdGhlIHdlaWdodC
-B0byBzaG93IHRoZW0gdGhlIGVmZmVjdCB0aGUgd2VpZ2h0IGhh
-cy4iLCJjcmVhdGVkIjoxNzk0ODE4MjIxMDY2fX0sImhpc3Rvcn
-kiOlstMTUzNTE2OTI1MSw4NDk3NDA5ODYsNDgyMjM0Mzc1LC0x
-NDE5MDIyODEsMTQ0MjE1MzI2OSwxNTM0MTE4OTE5LC0xMzU1NT
-cyMTk1LC0yMDI0OTY1MDA2LDE5OTc5NjQwOTIsLTY5ODQ0NzUz
-OCwyMTEwNjI5NjIxLC04NDMxNzMwNzQsNjA3NDE2NTk3LC0yMD
-MzNDU0ODAzLC0zNjUyNTE4ODYsNTkyNTgyMjY0LC0xNTEyNDI3
-MDYsLTU3MjcwNTYyOCw3NTAzMzAzODhdfQ==
--->
+2. **Find the area closest to each pump.** Thiessen polygons divide space into regions based on proximity: every location inside a polygon is closer to the point (here, the pump) that the polygon was made from than to any other point (see Theory 6). In QGIS, they are called *Voronoi polygons*. Create Voronoi polygons from the pumps with the *Processing Toolbox*, and set the *Buffer region* to `50`%. What does this setting do?
+
+3. **Which pump has the most deaths nearby?** First look at the map: which polygon do you think contains the most deaths? Use *Identify Features* ![](../Assets/QGIS_docs/mActionIdentify.png) to find the name of its pump and note it down. Then check your guess by counting the deaths in each polygon with a tool of your choice. Remember that one address can have several deaths.
+
+> [!TIP]
+> You already know one way to combine the information of two layers from Exercise 1. The *Processing Toolbox* also has tools that count points in polygons; look at their parameters.
+
+4. **Find the centre of the deaths.** Another way to find the source is the **spatial mean** of the deaths: the average x- and y-coordinate of all deaths. Use the *Mean coordinate(s)* tool with `Num_Cases` as the weight field, so that an address with five deaths counts five times. Which pump is the mean centre closest to?
+
+---
+
+### 1.4 Heatmaps of the deaths
+
+A heatmap shows how dense a phenomenon is as colour. The *Heatmap (Kernel Density Estimation)* tool fits a smooth "hill" over every point and adds the hills together, which results in a raster that reveals hotspots (see Theory 6).
+
+1. **Make a heatmap without a weight.** Run the heatmap tool on the reprojected deaths, without a weight field. Try a few values for the radius and the pixel size. What do they change, and which values work for an area of this size? Which values did you choose?
+
+2. **Compare it with your other results.** Style the heatmap with a colour ramp, and put the deaths, the mean centre and the pumps on top of it. Do the hotspot, the mean centre and the pump with the most deaths nearby point to the same place?
+
+3. **Make a heatmap with a weight.** Run the tool again with the same radius and pixel size, but now with `Num_Cases` as the weight (under *Advanced Parameters*). Give it the same style as the first heatmap.
+
+4. **Compare the two heatmaps.** Switch between them. What changed, where, and why? What do the values in each heatmap mean? Which heatmap gives the fairer picture of the outbreak?
+
+> [!TIP]
+> Heatmap values often have many decimals. You can round them in the legend in *Layer Properties* > *Symbology* > *Legend Settings* > *Number Format*.
+
+---
+
+### 1.5 Map output
+
+1. **Make the map(s).** Make a map, or more than one, that answers the research question: which pump was the source of the outbreak, and how do your results show it? You decide which of your layers (deaths, pumps, Voronoi polygons, mean centre, heatmaps, old map, basemap) are needed, and whether one map or several tell the story best.
+
+2. **Choose the map elements.** Decide yourself which map elements your map needs, based on what the map is for and who will read it. Leave out anything that does not help to tell the story, and be ready to explain your choices in the quiz.
+
+---
+
+## 2 Check your map before submitting
+
+- [ ] Does the map answer the research question on its own?
+- [ ] Can a reader see why you came to your conclusion?
+- [ ] Can you explain why each element on the map is there?
+- [ ] Are your name and the data sources on the map?
+
+## 3 Quiz
+
+After submitting your map, complete the **Exercise 6 quiz on Moodle**. It has multiple choice and open questions about importing and reprojecting data, georeferencing, Voronoi polygons, the mean centre, heatmaps and weights, and the choices you made for your map. Keep your QGIS project and your notes at hand: some questions ask about your own work.
+
+# Well done! You have repeated John Snow's analysis with modern GIS tools, and used several methods to find the source of an outbreak.
