@@ -41,7 +41,7 @@ Complete the exercise and submit at least the following:
 Before you submit, go through the checklist in [section 2](#2-check-your-work-before-submitting).
 
 ## 1 Exercise phases
-### 1.1. Getting familiar with the data
+### 1.1 Getting familiar with the data
 It is good to be familiar with the area you will be working with in this exercise:
 - https://en.wikipedia.org/wiki/Nokia_Arena_(Tampere)
 - https://www.google.com/maps/@61.4939,23.7743,17z
@@ -69,7 +69,7 @@ The buildings, roads and railways come from OpenStreetMap, but they show the are
 
 ---
 
-### 1.2. Georeferencing the arena plans 
+### 1.2 Georeferencing the arena plans 
 
 In the downloaded data, there is a file, nokia_areena_plan.tif, that was saved from a PDF on the Tampere City website. It is a raster, but it has **no spatial information**: QGIS knows the colour of each pixel, but not where on Earth that pixel is. **Georeferencing** adds this information, by matching recognisable features in the image to the same features in data that already has coordinates (see Theory 2).
 
@@ -78,8 +78,6 @@ In the downloaded data, there is a file, nokia_areena_plan.tif, that was saved f
 2. **Open the Georeferencer.** From the main window, choose *Layer* > *Georeferencer*. In the *Georeferencer* window, choose *File* > *Open Raster* and select nokia_areena_plan.tif. 
 
 ![The Georeferencer window with the GCP table at the bottom](../Assets/QGIS_docs/georef.png)
-
-*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
 
 3. **Plan your control points.** Georeferencing works with **ground control points (GCPs)**. A GCP is a pair of coordinates for the same location: where it is in the image (in pixels), and where it is on the map (in metres in our CRS). From these pairs, QGIS calculates how to shift, rotate, scale and stretch the image so that it fits the map. Before you start clicking, look at the plan and the map side by side and choose your points:
 
@@ -102,8 +100,6 @@ In the downloaded data, there is a file, nokia_areena_plan.tif, that was saved f
 
 ![The Transformation Settings window](../Assets/QGIS_docs/transformation_settings.png)
 
-*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
-
 > [!WARNING]
 > Make sure **Set target resolution** is **not** ticked. QGIS then calculates a suitable pixel size from your GCPs. If you set a resolution by hand in the wrong units, the output can become enormous or a few pixels in size.
 
@@ -122,7 +118,7 @@ Press OK.
 
 ---
 
-### 1.3. Editing the layers
+### 1.3 Editing the layers
 
 Now we will **remove a building that no longer exists, add the arena and the other new buildings**, and **create a new layer with the bus stops**.
 
@@ -160,8 +156,6 @@ Now we will **remove a building that no longer exists, add the arena and the oth
 
 ![The New Shapefile Layer window](../Assets/QGIS_docs/editNewVector.png)
 
-*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
-
 Press OK. You have now made an **empty point layer**: it has a file, a CRS and two attribute fields (`id` and `road_locat`), but no features yet. In the next step you fill it by digitizing one point per bus stop, and you fill in the fields with information from the roads layer.
 
 > [!TIP]
@@ -180,9 +174,9 @@ Press OK. You have now made an **empty point layer**: it has a file, a CRS and t
 
 ---
 
-### 1.4. Map output
+### 1.4 Map output
 
-1. You've finished your edits. Remove the georeferenced raster (you no longer need it) and make an informative map that shows the new buildings and the bus stops. Use what you learned in Exercise 1 to decide which map elements your map needs.
+1. You've finished your edits. Remove the georeferenced raster (you no longer need it) and make an informative map that shows the new buildings and the bus stops. This time, decide for yourself which map elements your map needs: think about its purpose and who will read it, as you did in Exercise 1.
 
 	- **Use the attributes you created**: label the bus stops with their road names (`road_locat`), and the arena with its name.
 	- Change the symbology of your layers so that the new buildings and the bus stops stand out.
@@ -213,7 +207,7 @@ Press OK. You have now made an **empty point layer**: it has a file, a CRS and t
 **Map**
 - [ ] The map shows the new buildings and the bus stops, and the bus stops are labelled with their road names
 - [ ] The georeferenced plan is not in the map
-- [ ] The legend has readable layer names, and your name is on the map
+- [ ] You chose the map elements based on the map's purpose, the legend has readable layer names, and your name is on the map
 - [ ] The map was exported with *Export as Image* (not a screenshot)
 
 ## 3 Reflection
@@ -224,7 +218,7 @@ Answer these questions in your reflection. Use your own words.
 2. **Control points:** Which features did you use as GCPs, and why were they good choices? Which features would have been bad choices?
 3. **Accuracy:** How accurate was your georeferenced plan, and how did you find out? What could cause the remaining error, and what would that mean for the data you digitized from it?
 4. **Data creation:** What is the difference between editing an existing layer and creating a new one? Why did you choose a point layer for the bus stops, and which geometry type would you use for a new cycle path?
-5. **Map:** How did you use the attributes you created in your map? Did you keep the satellite imagery, and why?
+5. **Map:** How did you use the attributes you created in your map? Which map elements and layers (such as the satellite imagery) did you include or leave out, and why?
 6. **Real world:** Where else could georeferencing and digitizing be useful, for example in your own field?
 
 # Well done! You have updated a map yourself. Next time you see an outdated map, you know how it can be fixed.
