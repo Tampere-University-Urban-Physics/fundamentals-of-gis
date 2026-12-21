@@ -36,13 +36,13 @@ The Mercator projection below, for example, keeps shapes and directions correct 
 
 ![The Mercator projection](../Assets/QGIS_docs/mercator_projection.png)
 
-*The Mercator projection. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
+*Figure 1. The Mercator projection. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
 There are many different projections, and which distortions are acceptable depends on the purpose of the map. Projections are often grouped by the shape of the surface that the Earth is projected onto: a **plane** (azimuthal projections), a **cylinder** (cylindrical projections, like Mercator) or a **cone** (conic projections).
 
 ![Map projection families: cylindrical, conic and planar (azimuthal)](../Assets/QGIS_docs/projection_families.png)
 
-*The three families of map projections. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
+*Figure 2. The three families of map projections. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
 ### 1.3 Geographic coordinates: latitude and longitude
 
@@ -52,6 +52,8 @@ A **geographic coordinate system** describes a location on the round Earth with 
 - The angle in the east-west direction, measured from a reference line that runs from pole to pole, is the **longitude**. This reference line, the **prime meridian** (0°), runs through Greenwich in London.
 
 ![Latitude and longitude as angles measured from the centre of the Earth](../Assets/2_Theory/latitude_longitude.png)
+
+*Figure 3. Latitude (φ) and longitude (λ) of a point, measured from the centre of the Earth.*
 
 Both are given in degrees. Sailors used to write them in degrees, minutes and seconds (60 minutes in a degree, 60 seconds in a minute), for example 61°29′53″ N. Nowadays we mostly use **decimal degrees**, for example `61.498` N, `23.761` E for the centre of Tampere.
 
@@ -75,13 +77,13 @@ Two CRSs that you will see a lot in this course are:
 
 ![UTM zones of the world, with Finland in zones 34 to 36](../Assets/QGIS_docs/utm_zones.png)
 
-*The UTM zones. ETRS-TM35FIN uses zone 35 for all of Finland. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
+*Figure 4. The UTM zones. ETRS-TM35FIN uses zone 35 for all of Finland. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
 **Why is WGS84 not always the best choice?** WGS84 is fine for storing and sharing data, but less so for making maps or doing analysis, especially far from the equator. When you show it on a flat map, QGIS simply plots longitude as X and latitude as Y (the so-called Plate Carrée projection, below). Because a degree of longitude gets shorter towards the poles, everything at high latitudes is stretched in the east-west direction: in Finland, shapes look about twice as wide as they are. And because its units are degrees, lengths, areas and buffers are not in metres. A local projected CRS like ETRS-TM35FIN keeps distortion in Finland very small and works in metres, which is why we use it for most data in this course.
 
 ![The world in WGS84, shown with longitude as X and latitude as Y](../Assets/QGIS_docs/plate_carree_projection.png)
 
-*WGS84 coordinates plotted directly as X and Y (Plate Carrée). Note how stretched the areas near the poles are. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
+*Figure 5. WGS84 coordinates plotted directly as X and Y (Plate Carrée). Note how stretched the areas near the poles are. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
 ### 1.5 Why CRS matters (1): combining data
 
@@ -102,11 +104,15 @@ Have you ever flown a long distance, for example from Finland to Asia or North A
 
 ![A straight line between two cities on a flat map](../Assets/2_Theory/planar.png)
 
+*Figure 6. A straight line between two cities on a flat map (blue).*
+
 <!-- TODO (Rowan): add credit for planar.png and geodesic.png if they come from an external source. -->
 
 That straight line is only straight because of the projection of this map. On the round Earth, the shortest route between two points is the **geodesic**: the shortest path between two points along the curved surface of the Earth (on a sphere this is part of a **great circle**, a circle around the Earth whose centre is the centre of the Earth, like the equator). On most flat maps the geodesic looks curved, like the red line. Planes fly this great circle route because it is the shortest.
 
 ![The geodesic (great circle) route between the same cities](../Assets/2_Theory/geodesic.png)
+
+*Figure 7. The geodesic or great circle route between the same cities (red).*
 
 So this is where projections and CRSs meet: a projected CRS makes the Earth flat so that we can calculate with simple X and Y coordinates (**planar** calculations), and the projection decides how much the distances on that flat map differ from the real ones. Over a city or a country, a suitable local CRS keeps this error very small. Over long distances, or in a CRS that does not fit the area, planar measurements can be far off, and you should measure along the ellipsoid instead (QGIS calls this **ellipsoidal** measurement).
 
@@ -188,7 +194,7 @@ When something is built or demolished, the data we use in GIS needs to be update
 
 ![The Nokia Arena area in 2017 and 2023](../Assets/2_Theory/GIS_theory1_example.png)
 
-*The Nokia Arena area in Tampere in 2017 and 2023. Imagery: Google.*
+*Figure 8. The Nokia Arena area in Tampere in 2017 and 2023. Imagery: Google.*
 
 <!-- TODO (Rowan): confirm the source and credit of GIS_theory1_example.png (it looks like Google Maps imagery). -->
 
@@ -196,13 +202,15 @@ If we look at the dataset we work with, you can see that some demolished buildin
 
 ![The outdated building data of the Nokia Arena area in QGIS](../Assets/2_Theory/QGIS_theory1_nokia_outdated.png)
 
+*Figure 9. The building data of the Nokia Arena area in QGIS: demolished buildings are still there and new ones are missing.*
+
 To update this data, we remove the old buildings and digitize the new ones by tracing them from a reference picture. In GIS we can edit layers, select and delete features that no longer exist, and add new features (and their attributes).
 
 Which reference should we trace from? We could use satellite imagery of the area, which has already been updated. But imagery is not always up to date, and its resolution and positional accuracy may not be good enough. For the highest accuracy, we would survey the area with high-accuracy equipment. For our purpose we do not need that, so we use the following project plan as a source for digitizing.
 
 ![The project plan of the Nokia Arena area](../Assets/2_Theory/GIS_theory1_plan.png)
 
-*Project plan of the Nokia Arena area. Source: City of Tampere (WSP).*
+*Figure 10. Project plan of the Nokia Arena area. Source: City of Tampere (WSP).*
 
 This plan, however, has no location information: it is just a picture saved from a PDF. To line it up with our other data, we first need to **georeference** it.
 
@@ -216,6 +224,8 @@ This plan, however, has no location information: it is just a picture saved from
 Georeferencing works with **ground control points (GCPs)**: points that you can recognise both on the image and on a map that already has coordinates, such as building corners, road intersections or other landmarks. For each control point, you click the location on the image and then the same location on the reference map. The GIS software then calculates a **transformation** that moves, rotates, scales and, depending on the method, stretches or bends the image so that the control points match as well as possible.
 
 ![Ground control points link the same features on the image and the reference map](../Assets/2_Theory/georeferencing_control_points.png)
+
+*Figure 11. Ground control points link the same features on the image and on the reference map.*
 
 A few things decide how good the result is:
 
