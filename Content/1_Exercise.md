@@ -89,8 +89,6 @@ The **Attributes toolbar** includes some of the most common tools that enable fo
 
 ![Data Source Manager](../Assets/QGIS_docs/datasource_manager.png)
 
-*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
-
 If you want to create new empty layers, go to *Layer* \> *Create Layer*. You would use this, for example, if you're creating your own data. 
 
 ### 1.2 Panels
@@ -112,15 +110,11 @@ The ***Processing Toolbox*** shows the list of all available **algorithms** grou
 
 ![Processing Toolbox](../Assets/QGIS_docs/toolbox.png)
 
-*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
-
 ### 1.3 Plugins
 
 Only a fraction of all the possible tools and functions are visible in the default view of QGIS as a lot of functionality is done via **plugins**. You can manage plugins in the QGIS plugin manager: select *Plugins* \> *Manage and Install Plugins*. Here you can see what plugins are already installed and install new or update/uninstall current plugins. In some rare cases, you may not be able to find a tool for an exercise because it was not included in your installation. Plugins is a good place to look for it.
 
 ![Plugins](../Assets/QGIS_docs/plugins_all.png)
-
-*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
 
 Let’s download a very handy plugin called **QuickMapServices**, which gives access to a wide selection of background maps.
 
@@ -179,8 +173,6 @@ The *Layer Properties* window has tabs on the left side for the different proper
 
 ![The Layer Properties window with the Symbology tab open](../Assets/QGIS_docs/layer_properties_style.png)
 
-*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
-
 4. **Style the layers.** Open the *Symbology* tab in the *Layer Properties* window. The window looks slightly different for raster and vector layers, and for points, lines and polygons. Compare, for example, the HSL_Helsinki_stops (points) and Waterbodies (polygons) layers.
 	- Open the *Symbology* tab of the Waterbodies layer
 	- Click *Simple fill* to see all the styling options
@@ -211,8 +203,6 @@ The *Layer Properties* window has tabs on the left side for the different proper
 > **Do the names show strange characters** (for example `TÃ¶Ã¶lÃ¶` instead of `Töölö`)? The data was saved with a different character encoding than QGIS expects. Fix it by right-clicking the layer > *Properties* > *Source*, and setting *Data source encoding* to **ISO-8859-1**. Press *OK* and reopen the attribute table. Do this for both Helsinki_small_areas and HSL_Helsinki_stops.
 >
 > ![The Source tab with the Data source encoding setting](../Assets/QGIS_docs/vector_source_menu.png)
->
-> *Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
  
  7. **Calculate the area of each small area in km².** We will add a new field to the attribute table with an **expression** in the *Field Calculator*.
 	- In the attribute table of Helsinki_small_areas, toggle *Editing mode* ![](../Assets/QGIS_docs/mActionToggleEditing.png) and click the *Field Calculator* button ![](../Assets/QGIS_docs/mActionCalculateField.png)
@@ -317,8 +307,6 @@ The last phase of this practical is creating a map output: a choropleth map of t
 
 ![The map item properties with the Scale setting](../Assets/QGIS_docs/map_mainproperties.png)
 
-*Images: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
-
 > [!NOTE]
 > If you are not satisfied with your layers, you can always go back to the main window and adjust them while the layout is open. Press *Refresh* ![](../Assets/QGIS_docs/mActionRefresh.png) in the layout to see the changes.
 
@@ -333,8 +321,6 @@ The last phase of this practical is creating a map output: a choropleth map of t
 > **Cleaning up the legend:** select the legend and, in *Item Properties* > *Legend Items*, switch the drop-down from *Automatic* to *Manual* (in older QGIS versions: untick *Auto update*). Now you can remove items with the ➖ button, and rename items by double-clicking them, for example to give the layer an informative title instead of a file name. Ticking *Only show items inside linked maps* hides layers that are not visible in the map.
 >
 > ![Legend Items settings](../Assets/QGIS_docs/legend_items.png)
->
-> *Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
 
 4. **Export the map.** Once you are satisfied with your map, **save the project** and go to *Layout* > *Export as Image* to **save your layout as an image file**. You can set the export resolution in the *Layout* tab of the panel on the right (default 300 dpi: a higher value gives a sharper image and a larger file). **Save your map in your course folder and submit it on Moodle.**
 
