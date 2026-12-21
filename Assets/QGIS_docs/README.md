@@ -9,7 +9,7 @@ so that the course does not depend on links to an external website.
 | File | Original location in QGIS-Documentation |
 |--|--|
 | `mAction*.png`, `mGeorefRun.png`, `north_arrow.png` | `static/common/` |
-| `datasource_manager.png`, `georef.png`, `transformation_settings.png`, `editNewVector.png` | `docs/user_manual/managing_data_source/img/` |
+| `datasource_manager.png` | `docs/user_manual/managing_data_source/img/` |
 | `plugins_all.png` | `docs/user_manual/plugins/img/` |
 | `toolbox.png` | `docs/user_manual/processing/img/` |
 | `layer_properties_style.png` | `docs/training_manual/basic_map/img/` |

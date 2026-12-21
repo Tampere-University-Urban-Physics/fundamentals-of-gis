@@ -80,7 +80,7 @@ In the downloaded data, there is a file, `nokia_areena_plan.tif`, that was saved
 
 2. **Open the Georeferencer.** From the main window, choose *Layer* > *Georeferencer*. In the *Georeferencer* window, choose *File* > *Open Raster* and select `nokia_areena_plan.tif`. 
 
-![The Georeferencer window with the GCP table at the bottom](../Assets/QGIS_docs/georef.png)
+<!-- TODO (Rowan): screenshot of the Georeferencer window with nokia_areena_plan.tif open and 4+ GCPs in the GCP table. Save as Assets/2_Exercise/QGIS_georeferencer_window.png and add: ![The Georeferencer window with the arena plan and the GCP table at the bottom](../Assets/2_Exercise/QGIS_georeferencer_window.png) -->
 
 3. **Plan your control points.** Georeferencing works with **ground control points (GCPs)**. A GCP is a pair of coordinates for the same location: where it is in the image (in pixels), and where it is on the map (in metres in our CRS). From these pairs, QGIS calculates how to shift, rotate, scale and stretch the image so that it fits the map. Before you start clicking, look at the plan and the map side by side and choose your points:
 
@@ -101,7 +101,7 @@ In the downloaded data, there is a file, `nokia_areena_plan.tif`, that was saved
 	- *Target CRS*: the project CRS, ETRS89 / TM35FIN(E,N)
 	- *Output file*: an informative name, for example `arena_plan_modified.tif`, in your exercise folder
 
-![The Transformation Settings window](../Assets/QGIS_docs/transformation_settings.png)
+<!-- TODO (Rowan): screenshot of the Transformation Settings window with this exercise's settings (Projective, EPSG:3067, arena_plan_modified.tif, Set target resolution unticked). Save as Assets/2_Exercise/QGIS_transformation_settings.png and add: ![The Transformation Settings for this exercise](../Assets/2_Exercise/QGIS_transformation_settings.png) -->
 
 > [!WARNING]
 > Make sure **Set target resolution** is **not** ticked. QGIS then calculates a suitable pixel size from your GCPs. If you set a resolution by hand in the wrong units, the output can become enormous or a few pixels in size.
@@ -157,7 +157,7 @@ Now we will **remove a building that no longer exists, add the arena and the oth
 	- CRS (below *Additional dimensions*): ETRS89 / TM35FIN(E,N), the same as the other layers
 	- A new field: there is already a default field called `id`. Under *New Field*, write `road_locat` as the *Name* (it will hold the name of the road where the stop is) and set the *Type* to *Text (string)*. Press *Add to Fields List*.
 
-![The New Shapefile Layer window](../Assets/QGIS_docs/editNewVector.png)
+<!-- TODO (Rowan): screenshot of the New Shapefile Layer window for tampere_bus_stops (Point, EPSG:3067, fields id and road_locat). Save as Assets/2_Exercise/QGIS_new_shapefile_layer.png and add: ![The New Shapefile Layer window for the bus stops](../Assets/2_Exercise/QGIS_new_shapefile_layer.png) -->
 
 Press OK. You have now made an **empty point layer**: it has a file, a CRS and two attribute fields (`id` and `road_locat`), but no features yet. In the next step you fill it by digitizing one point per bus stop, and you fill in the fields with information from the roads layer.
 
@@ -179,12 +179,22 @@ Press OK. You have now made an **empty point layer**: it has a file, a CRS and t
 
 ### 1.4 Map output
 
-1. You've finished your edits. Remove the georeferenced raster (you no longer need it) and make an informative map that shows the new buildings and the bus stops. This time, decide for yourself which map elements your map needs: think about its purpose and who will read it, as you did in Exercise 1.
+1. **Make the map.** You've finished your edits. Remove the georeferenced raster (you no longer need it) and make an informative map that shows the new buildings and the bus stops.
 
 	- **Use the attributes you created**: label the bus stops with their road names (`road_locat`), and the arena with its name.
 	- Change the symbology of your layers so that the new buildings and the bus stops stand out.
 	- The layer names are good for saving data, but the underscores are not ideal for the legend. Rename them in the Layers panel or in the legend.
 	- Do you think it would be good to keep the Google Satellite imagery in your map? Why, or why not?
+
+2. **Choose the map elements.** Which elements you need depends on what the map is for. This map shows **where** the new buildings and bus stops are, so a reader may use it to find a bus stop or to judge how far it is from the arena:
+
+	- A **title**, and a **legend** that tells new buildings, existing buildings and bus stops apart.
+	- A **scale bar**, because distances matter on this map (how far is the nearest bus stop from the arena?).
+	- A **north arrow**, to help readers who don't know Tampere to orient themselves, especially if you rotate the map.
+	- The **data sources**: OpenStreetMap requires the credit "© OpenStreetMap contributors". Add the source of the satellite imagery too if you keep it.
+	- Your **name**.
+
+	Leave out anything that does not help to tell this story.
 
 <!-- TODO (Rowan): add a screenshot of a correctly georeferenced plan on top of the buildings and roads layers, so that students can compare their result in step 1.2.9. -->
 
