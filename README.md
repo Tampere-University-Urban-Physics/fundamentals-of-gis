@@ -53,7 +53,7 @@ This course is rolling, so you can complete it on your own time. We try to mark 
 *Only applicable to Tampere University students enrolled in the course
 
 ## Use of AI
-You may use generative AI tools (such as ChatGPT, Claude or Copilot) to **support your learning** in this course. AI should help you understand and do the work, not do it for you: the skills you learn here are the ones you will need when you use GIS on your own.
+You may use generative AI tools to **support your learning** in this course. AI should help you understand and do the work, not do it for you: the skills you learn here are the ones you will need when you use GIS on your own.
 
 | ✅ Allowed | ❌ Not allowed |
 |--|--|
@@ -62,13 +62,13 @@ You may use generative AI tools (such as ChatGPT, Claude or Copilot) to **suppor
 | Help with writing or understanding an expression | Submitting AI-written text as your own |
 | Translating or clarifying the instructions | Uploading other people's personal data to an AI tool |
 
-**Acknowledge your use of AI.** If you used AI for an exercise, add one or two sentences to your Moodle submission that say which tool you used, what you used it for and how it affected your result. For example: *"I used Copilot Chat to understand an error message when running the spatial join."* Keep your AI conversations, as we may ask about them. Not using AI needs no statement.
+**Acknowledge your use of AI.** If you used AI for an exercise, add one or two sentences to your Moodle submission that say which tool you used, what you used it for and how it affected your result. For example: *"I used an AI chatbot to understand an error message when running the spatial join."* Keep your AI conversations, as we may ask about them. Not using AI needs no statement.
 
 > [!IMPORTANT]
 > You are fully responsible for everything you submit. AI tools often give wrong or outdated answers about QGIS (for example menus that no longer exist in your version), so always check what they tell you. Using AI where it is not allowed, or not acknowledging it, is academic misconduct.
 
 > [!TIP]
-> Tampere University students can use **Copilot Chat** with their TUNI credentials, which is approved by the university and meets its data protection requirements. AI also uses a lot of energy: for quick questions, the course materials or a search engine are often enough.
+> Tampere University students can use the **AI chatbot provided by the university** with their TUNI credentials. It is approved by the university and meets its data protection requirements. AI also uses a lot of energy: for quick questions, the course materials or a search engine are often enough.
 
 **How we used AI.** Parts of the course materials were revised in 2026 with the help of generative AI. Each section where this was done says so in a note at the top, together with what the AI was used for. AI also helped draft this section on the use of AI. The teachers reviewed all changes and are responsible for the content.
 
