@@ -11,17 +11,22 @@ Urban areas undergo continuous development, and maps need to be updated regularl
 
 ## Objectives
 
-- Georeference the arena plans
-- Edit the buildings layer to remove the removed buildings and add new buildings
-- Digitize the bus stops from the arena plans
+By the end of this exercise, you will be able to:
+
+- **Explain what georeferencing is** and georeference a scanned plan with ground control points
+- **Judge the accuracy** of a georeferenced image
+- **Edit an existing vector layer**: delete features that no longer exist and digitize new ones
+- **Create a new vector layer** with its own geometry type and attribute fields, and fill it by digitizing
+- **Use the attributes you created** in a map, for example as labels
 
 ## Data used
 
 - OpenStreetMap: https://www.openstreetmap.org/
 	- A free, open geographic database updated and maintained by a community of volunteers via open collaboration.
 	- Used as a source for the buildings, roads, and railways.
+	- © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)
 
-- Tampere City Nokia arena plans
+- Tampere City Nokia arena plans (WSP, planning document of the City of Tampere)
 
 ## Completion
 
@@ -29,316 +34,197 @@ Complete the exercise and submit at least the following:
 
 1. Maps of the outcome of the exercise
 
-	- Remember: all maps should have a legend, a scale bar and a north arrow
+	- Use the tips from Exercise 1 to choose the map elements and improve your map
 
-	- Use the tips from the Crash Course to improve your map
+2. A short reflection (200-300 words) on this exercise and your map, using the questions in [section 3](#3-reflection)
 
-2. A short reflection (200-300 words) on this exercise and your map
+Before you submit, go through the checklist in [section 2](#2-check-your-work-before-submitting).
 
-## Exercise phases
+## 1 Exercise phases
 ### 1.1. Getting familiar with the data
 It is good to be familiar with the area you will be working with in this exercise:
 - https://en.wikipedia.org/wiki/Nokia_Arena_(Tampere)
-- https://goo.gl/maps/MifgU6b51S6QKacf7
+- https://www.google.com/maps/@61.4939,23.7743,17z
 
-1. Download 2_Exercise_data.zip from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract the contents from the zip. 
+1. **Download the data.** Download 2_Exercise_data.zip from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract the contents from the zip. 
 
-2. Open QGIS and load the tampere_buildings.shp, tampere_roads.shp, and tampere_railway.shp into QGIS (See Crash Course exercise 2.1 if you don't remember), the project CRS will change to the CRS of these layers (ETS89/TM35FIN).
-	- *TIP: Select all your vector layers at once by arranging the files by file type when you are adding your layers. Click on the file type header > click on the first SHP file in the list > press and hold SHIFT key > click on the last SHP file on the list.*
+2. **Add the vector layers.** Open QGIS and load tampere_buildings.shp, tampere_roads.shp, and tampere_railway.shp (see Exercise 1, step 2.1 if you don't remember how). The project CRS will change to the CRS of these layers: ETRS89 / TM35FIN(E,N) (EPSG:3067).
 
-3. Add Google Satellite imagery:  Double-click the Google Satellite in the browser window. The layer will then show up in the layer panel and in your map. 
-	- If the Google Satellite option is not present in your browser: On the browser window, right-click XYZ tiles and choose New Connection. Give it a name (like Google Satellite), and enter the URL for the data: 
-https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}
-Press OK
+> [!TIP]
+> Select all your vector layers at once by arranging the files by file type when you are adding your layers. Click on the file type header > click on the first SHP file in the list > press and hold SHIFT key > click on the last SHP file on the list.
 
+3. **Add satellite imagery.** Double-click *Google Satellite* under *XYZ Tiles* in the *Browser* panel. The layer will then show up in the *Layers* panel and in your map. 
 
+> [!NOTE]
+> If *Google Satellite* is not in your *Browser* panel: right-click *XYZ Tiles* and choose *New Connection*. Give it a name (like Google Satellite), enter this URL and press OK:
+> 
+> `https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}`
 
-4. Take a moment to examine the data you added now, what is it about? What kind of attributes does the data have?
-	- Can you find the location of where the Nokia Arena is constructed? (hint: the coordinates are 328300 east, 6822050 north in the ETS89 / TM35FIN(E,N) coordinate system. Does the arena and new development exist in the tampere_buildings layer? What about in the Google satellite imagery?
+4. **Explore the data.** Take a moment to examine the data you added. What is it about? What kind of attributes does the data have? Can you find where the Nokia Arena was built? Does the arena exist in the tampere_buildings layer? What about in the Google Satellite imagery?
 
-We have a vector layer with the buildings in central Tampere, and a vector layer showing the roads – both of which originally came from OpenStreetMap. This data is old – it shows the area before the development of the arena. In addition, we have a raster image file that shows the designs for the Arena, taken from a planning document. Unfortunately, this raster is not spatially referenced – there is no spatial information associated with each raster cell.
+> [!TIP]
+> The arena is at about 328300 east, 6822050 north in ETRS89 / TM35FIN(E,N). You can see the coordinates of your mouse pointer in the status bar at the bottom of the QGIS window.
 
-So, the tampere_buildings data is old and we need to update it – there are now new buildings, and an old building has been demolished. City mappers have various ways of updating the spatial databases. Some-times, maps are updated by new aerial imagery. Sometimes, they are updated based on building plans submitted to the city. And, sometimes they might be updated based on measurements carried out by surveyors. In this case, we are going to use an image from the city planning department and add it to our buildings layer, as well as remove some buildings that no longer exist.
+The buildings, roads and railways come from OpenStreetMap, but they show the area **before** the arena was built: there are new buildings now, and an old building has been demolished. Maps like this are updated from new aerial imagery, from surveyors' measurements, or from building plans submitted to the city. We will use the last option: a plan from the city planning department.
 
 ---
 
 ### 1.2. Georeferencing the arena plans 
 
-1. In the downloaded data, there is a file - nokia_areena_plan.tif – that has been saved from a pdf file downloaded off the Tampere City website. It is a raster file, but it doesn’t have any spatial information associated with the grid cells or pixels. That means that QGIS doesn’t know where the raster is – it cannot project it onto a map. Luckily, there are methods for providing this information to QGIS. This process is called Georeferencing, where we assign geographic coordinates to a digital image by identifying and matching recognisable features (or control points) that exist in the spatial and non-spatial data.
-2. Let’s **georeference this image**. To open the georeferencer tool:
-	- From the main window, choose *Layers* -> *Georeferencer*. This will open up the *Georeferencer* window
+In the downloaded data, there is a file, nokia_areena_plan.tif, that was saved from a PDF on the Tampere City website. It is a raster, but it has **no spatial information**: QGIS knows the colour of each pixel, but not where on Earth that pixel is. **Georeferencing** adds this information, by matching recognisable features in the image to the same features in data that already has coordinates (see Theory 2).
 
-	- In the *Georeferencer* window, choose *File* -> *Open Raster*, and choose the nokia_areena_plan.tif from the folder for this exercise. This will load the image into the *Georeferencer* window. Now, we can provide spatial data to ‘reference’ the image!
+1. **See the problem for yourself.** Add nokia_areena_plan.tif to your map as a raster layer (*Data Source Manager* > *Raster*). If QGIS asks for a CRS, just press OK. Right-click the layer and choose *Zoom to Layer*. Where did the plan end up compared to Tampere, and what are the coordinates in the status bar? Why do you think QGIS put it there? Note down your answer, you will need it in your reflection. Then remove the layer again (right-click > *Remove Layer*).
 
-3. Let’s do at least four reference points. The more locations, the more spread-out, and the more precise the better the georeferencing result will be. To Georeference: 
+2. **Open the Georeferencer.** From the main window, choose *Layer* > *Georeferencer*. In the *Georeferencer* window, choose *File* > *Open Raster* and select nokia_areena_plan.tif. 
 
-	- Click an easily identifiable location point on the nokia_areena_plan.tiff in the *Georeferencer* window, such as the corner of an easily recognizable building. You can zoom in and out of the window to get a more precise location.
-	
-	- After clicking, it will bring up a dialog that says *Enter Map Coordinates*. You can enter them manually if you know what the coordinates of that location should be. But, it is much simpler to select *From Map Canvas*. This makes the *Georeferencer* window disappear (don’t worry).
+![The Georeferencer window with the GCP table at the bottom](../Assets/QGIS_docs/georef.png)
 
-	- Next, click on the same easily identifiable location on the QGIS map canvas. This tells the *Georeferencer* that the coordinates of this location are the same as those at that location in the nokia_areena_plan.tiff
+*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
 
-	- After clicking on the QIS map canvas, you should see the *Georeferencer* reappear with the coordinates from the location where you clicked. Press OK.
+3. **Plan your control points.** Georeferencing works with **ground control points (GCPs)**. A GCP is a pair of coordinates for the same location: where it is in the image (in pixels), and where it is on the map (in metres in our CRS). From these pairs, QGIS calculates how to shift, rotate, scale and stretch the image so that it fits the map. Before you start clicking, look at the plan and the map side by side and choose your points:
 
-	- Repeat this at least three more times in different locations, preferably well distributed across the map.
+	- **Choose features that exist in both** the plan and your map layers, and that you can pinpoint exactly: corners of buildings that already existed, road intersections, or railway crossings. The new buildings in the plan are **not** good GCPs, because they are not in your map data yet!
+	- **Spread them out** over the whole image, for example one near each corner. Points that are close together fit that area well, but the rest of the image can still be off.
+	- **Use at least four.** Each transformation type needs a minimum number of GCPs (the *Projective* transformation we use needs four). More points than the minimum let QGIS average out small clicking errors and show you how well each point fits.
 
-4. When you are finished adding reference points, you can now perform the georeferencing calculation for the image.
+4. **Add the GCPs.** For each point:
 
-	- Press the *Settings* button ![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/2_Exercise/QGIS_georeferencer_settings.png) on the *Georeferencer* menu, and set the *Transformation type* to *Projective*, set the *Target SRS* to the *Project CRS*, give your *Output Raster* an informative name (e.g. arena_plan_modified), and save it in your folder. The *Transformation type* describes the type of mathematical algorithm used to modify (like rotate, twist, skew) the raster. Press OK.
+	- Make sure *Add Point* ![](../Assets/QGIS_docs/mActionAddGCPPoint.png) is active, and click the location in the plan in the *Georeferencer* window. Zoom in for a precise location.
+	- A dialog *Enter Map Coordinates* appears. You could type the coordinates if you knew them, but it is simpler to press *From Map Canvas*. The *Georeferencer* window disappears (don't worry).
+	- Click the same location on the main QGIS map canvas. The *Georeferencer* reappears with the coordinates filled in. Press OK.
+	- Repeat for the other points. Each GCP appears in the *GCP table* at the bottom of the window.
 
-	- Press the *Run* arrow in the *Georeferencer* menu, and the georeferencing will start. It will show you the progress on the georeferencing.
+5. **Set up the transformation.** Press *Transformation Settings* ![](../Assets/2_Exercise/QGIS_georeferencer_settings.png) in the *Georeferencer* toolbar, and set:
 
-5. Once the calculation is complete, close the *Georeferencer* window (there is no need to save the GCP Points). The new raster that has been georeferenced is saved and you will need add it to your QGIS map now (Hint: Use the Data Source Manager and add it as a raster instead of a vector). Once it's been added, you can drag it below the building, road, and railway layers to see how it fits. Now would be a good time to save your QGIS project again.
-	- Check whether the plans line up with the buildings layer (it doesn't have to be perfect for this exercise)! If it doesn't retry the georeferencing with more points and more spacing between them
+	- *Transformation type*: **Projective**. The transformation type is the mathematical method used to fit the image to your GCPs. *Projective* can shift, rotate, scale and also correct a "tilted" image (for example a plan that was scanned or photographed at a slight angle), while keeping straight lines straight. Simpler types (such as *Helmert*) only shift, rotate and scale; more flexible types (such as *Thin Plate Spline*) bend the image locally to fit every GCP exactly.
+	- *Target CRS*: the project CRS, ETRS89 / TM35FIN(E,N)
+	- *Output file*: an informative name, for example arena_plan_modified.tif, in your exercise folder
+
+![The Transformation Settings window](../Assets/QGIS_docs/transformation_settings.png)
+
+*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
+
+> [!WARNING]
+> Make sure **Set target resolution** is **not** ticked. QGIS then calculates a suitable pixel size from your GCPs. If you set a resolution by hand in the wrong units, the output can become enormous or a few pixels in size.
+
+Press OK.
+
+6. **Check the residuals.** The *GCP table* now shows a *Residual* for each point: how far (in pixels) that point is from where the transformation puts it. If one point has a much larger residual than the others, it was probably clicked in the wrong place. Select it and delete or move it.
+
+7. **Run the georeferencing.** Press *Start Georeferencing* ![](../Assets/QGIS_docs/mGeorefRun.png) in the *Georeferencer* toolbar. QGIS shows the progress and writes the new raster to your output file.
+
+8. **Add the result to your map.** Close the *Georeferencer* window. It may ask you to save the GCP points: this is not needed here. GCP points are saved as a `.points` file, which you would only need if you wanted to adjust or redo the same georeferencing later. Your georeferenced raster is already saved as a new file. Drag it below the building, road and railway layers to see how it fits, and save your QGIS project.
+
+> [!TIP]
+> The georeferenced raster is normally added to your map automatically (*Load in project when done* in the *Transformation Settings*). If it isn't, add it yourself with the *Data Source Manager* as a **raster** layer.
+
+9. **Question the accuracy.** Does the plan line up with the buildings, roads and railways? It doesn't have to be perfect for this exercise, but you should know **how** good it is. Use *Measure Line* to measure the offset between a few building corners in the plan and in the buildings layer. How large is the error, and is that accurate enough for a map of bus stops? Would it be for an engineer designing a new road? Besides your GCPs, what other reasons could there be that the plan and the map data don't match perfectly? If the offset is clearly visible everywhere, try again with more GCPs that are better spread out.
 
 ---
 
 ### 1.3. Editing the layers
 
-1. Let’s now **remove a building from the buildings layer that no longer exists and add the arena and some surrounding buildings**. This involves editing the tampere_buildings layer.
+Now we will **remove a building that no longer exists, add the arena and the other new buildings**, and **create a new layer with the bus stops**.
 
-2. You may need to enable the *Digitizing Toolbar*, which enables you to edit the vector files. To do this, choose *View* -> *Toolbars* and make sure *Digitizing Toolbar* is selected. 
+1. **Turn on the Digitizing Toolbar.** Choose *View* > *Toolbars* and make sure *Digitizing Toolbar* is ticked. This toolbar contains the tools to edit vector layers.
 
-3. Click on the tampere_buildings layer in the layers panel to highlight it, then toggle editing on ![](https://docs.qgis.org/3.28/en/_images/mActionToggleEditing.png)  in the *Editing Toolbar*.
+![The Digitizing Toolbar](../Assets/2_Exercise/QGIS_editing_toolbar.png)
 
-Editing toolbar:
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/2_Exercise/QGIS_editing_toolbar.png)
+2. **Start editing the buildings.** Click tampere_buildings in the *Layers* panel, then press *Toggle Editing* ![](../Assets/QGIS_docs/mActionToggleEditing.png) in the *Digitizing Toolbar*.
 
-4. First, let’s remove a building that no longer exists. There is one building at the south of the arena that has been demolished.
+> [!IMPORTANT]
+> QGIS always edits the layer that is **selected (highlighted) in the Layers panel**, not the layer you see on top in the map. Before you delete or draw anything, check which layer is highlighted. A pencil icon next to the layer name shows that it is in editing mode.
 
-	- First, choose the *Select* tool ![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/2_Exercise/QGIS_select_tool.png) (if you don’t see it, you may need to add the Selection Toolbar like you did for the Digitizing Toolbar).
+3. **Delete the demolished building.** There is one building at the south of the arena that has been demolished.
 
-	- Select the building to be removed by clicking it. It will turn yellow when selected.
+	- Choose the *Select Features* tool ![](../Assets/2_Exercise/QGIS_select_tool.png) (if you don't see it, turn on the *Selection Toolbar* like you did for the *Digitizing Toolbar*).
+	- Click the building to select it. It turns yellow.
+	- Press *Delete Selected* ![](../Assets/QGIS_docs/mActionDeleteSelected.png) in the *Digitizing Toolbar*, or press *Delete* on your keyboard.
 
-	- Press *Delete* on your keyboard. The building is now deleted.
-
-
-5. Now, let’s add some new buildings to the layer.
+4. **Digitize the new buildings.**
 	
-	- Select the *Add Polygon Feature* in the *Editing Toolbar*.
-	
-	- Click around the corners of the raster drawing of all the new buildings (e.g. the arena), gradually drawing a new polygon in the tampere_buildings layer. When you are finished, right-click and the polygon will close. You then get the opportunity to add new Attributes. Add attributes if you want (such as the name of the stadium), then press OK.
-	
-	- When you are finished adding the new buildings, press the *Save* symbol in the Digitizing Toolbar, and toggle off *editing*.
+	- Choose *Add Polygon Feature* ![](../Assets/QGIS_docs/mActionCapturePolygon.png) in the *Digitizing Toolbar*.
+	- Click around the corners of each new building in the plan (e.g. the arena), gradually drawing a new polygon. Right-click to finish the polygon. You then get the opportunity to fill in its attributes: give it a name (such as "Nokia Arena" in the `name` field), then press OK.
 
+> [!TIP]
+> QGIS connects your clicks with straight lines. A building with straight walls only needs a click at each corner, but for a round shape like the arena, **the more points you click, the more accurately your polygon follows the curve**. Zoom in and take your time.
 
-6. Now, let’s **create a new layer with bus stops around the arena**. These are marked in red in the arena_plan_modified.tiff. GIS data on bus stops will be available from Tampere City or OpenStreetMaps, but here we will make our own layer to practice how this is done.
+5. **Save your edits.** When you have added all the new buildings, press *Save Layer Edits* ![](../Assets/QGIS_docs/mActionSaveEdits.png) and toggle editing off.
 
-7. First, let’s create a new layer for the bus stops. In the previous step, we learned how to edit an existing layer, but we can also make a new layer ourselves. In this case, we want points to represent bus stops, so we need to create a new point layer.
+6. **Create a new bus stop layer.** The bus stops around the arena are marked as red dots in the plan. Instead of editing an existing layer, this time we create a new one. Choose *Layer* > *Create Layer* > *New Shapefile Layer* and set:
 
-	- On the menu, choose *Layer* -> *Create Layer* -> *New Shapefile Layer*
+	- *File name*: an informative name, like tampere_bus_stops, in your exercise folder
+	- *Geometry type*: **Point**. When you create a layer, you choose its geometry type, and every feature in it will have that type. Points are used for things that are small at the map's scale and only need a location (bus stops, trees, sensors), lines for things with a length (roads, railways, rivers), and polygons for things with an area (buildings, parks, districts). Which type did the buildings, roads and railway layers have?
+	- CRS (below *Additional dimensions*): ETRS89 / TM35FIN(E,N), the same as the other layers
+	- A new field: there is already a default field called `id`. Under *New Field*, write `road_locat` as the *Name* (it will hold the name of the road where the stop is) and set the *Type* to *Text (string)*. Press *Add to Fields List*.
 
-	- Give the new layer an informative filename, like "tampere_bus_stops", and save it in your folder
+![The New Shapefile Layer window](../Assets/QGIS_docs/editNewVector.png)
 
-	- Set the *Geometry type* to be *Point*
+*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
 
-	- Under *Additional Dimensions*, set the coordinate system to be ETS89 / TM35FIN(E,N) so that it is in the same coordinate system as the other layers
+Press OK. You have now made an **empty point layer**: it has a file, a CRS and two attribute fields (`id` and `road_locat`), but no features yet. In the next step you fill it by digitizing one point per bus stop, and you fill in the fields with information from the roads layer.
 
-	- When creating a new layer, you can specify what fields you want to be included in the attributes. There is a default field called ID already. Create a new field. Under *Name* write "road_locat". This will contain the name of the road where the bus stop is located. 
+> [!TIP]
+> Throughout this exercise, you can switch layers on and off with the check boxes in the *Layers* panel to keep the map readable. For the next step you only need the roads, the bus stops and the georeferenced plan, so you can hide the buildings, railway and satellite image.
 
-	- Under *Type*, make it *Text*
+7. **Digitize the bus stops.** This works like adding buildings, but now you also look up the road name of each stop with *Identify Features* ![](../Assets/QGIS_docs/mActionIdentify.png).
 
-	- Press *Add to Fields List*, and it will appear in the list of fields to be created
+	- Select tampere_bus_stops in the *Layers* panel and toggle editing on.
+	- Find a red dot in the georeferenced plan. Select the tampere_roads layer, and use *Identify Features* to click the road next to the stop. Find the road name in its attributes.
+	- Select the tampere_bus_stops layer again and choose *Add Point Feature* ![](../Assets/QGIS_docs/mActionCapturePoint.png). You don't need to close the *Identify Results* panel.
+	- Click on the red dot. Fill in an `id` (1 for the first stop, 2 for the second…) and the road name in `road_locat`. Press OK.
+	- Repeat this for each bus stop, then save your layer edits and toggle editing off.
 
-	- Press OK
-
-
-8. Now, we can edit the new tampere_bus_stops layer we have created to add a location and road name. This happens in a similar way to how we edited the buildings layer, but we are also going to use the identify features tool to find out the name of the roads where each bus stop is located and add it to the tampere_bus_stops attribute table as we add points.
-
-	- Select tampere_bus_stops in the layers panel
-
-	- Toggle *Editing* on in the *Digitization Toolbar*
-
-	- Find a red point on the georeferenced raster and select the tampere_roads layer in the layers panel.
-
-	- Using the *Identify features* tool, click on a line feature in the tampere_roads layers where the bus stop is located and scroll through the attributes until you find the name of the road
-
-	- Next, select the tampere_bus_stops layer again. Choose *Add Point Feature* from the *Digitization Toolbar*. You don’t need to close the *Identify features* window to do this.
-
-	- Click on the red dot in the georeferenced raster. This will add a point, and prompt you to add attributes for the fields. In ID enter numbers (1 for the first point, 2 for the second…) and the name of the road in road_locat. Press OK.
-
-	- Repeat this for each bus stop.
-
-	- *Save the Edits* in the Digitization Toolbar and toggle off *editing*.
+> [!NOTE]
+> GIS data on bus stops is already available from the City of Tampere and from OpenStreetMap. Here we make our own layer to practice how new data is created.
 
 ---
 
 ### 1.4. Map output
 
-1. You’ve finished your edits. Remove the georeferenced raster (you no longer need it) and make a nice informative map that shows the new buildings and the bus stops. You can choose whether or not to include the Google Satellite data. Insert a scale bar to show the distances in the map, a North Arrow, and a title.
-	- **Hint**: Look at the crash course exercise for instructions on how to make a map
-	- Don't forget to change the symbology of your layers to your liking!
-	- The layer names are good for saving data, but the underscores are not ideal for the legend. Try renaming them in the layer panel.
-	
+1. You've finished your edits. Remove the georeferenced raster (you no longer need it) and make an informative map that shows the new buildings and the bus stops. Use what you learned in Exercise 1 to decide which map elements your map needs.
 
+	- **Use the attributes you created**: label the bus stops with their road names (`road_locat`), and the arena with its name.
+	- Change the symbology of your layers so that the new buildings and the bus stops stand out.
+	- The layer names are good for saving data, but the underscores are not ideal for the legend. Rename them in the *Layers* panel or in the legend.
+	- Do you think it would be good to keep the Google Satellite imagery in your map? Why, or why not?
 
-<!--stackedit_data:
-eyJkaXNjdXNzaW9ucyI6eyJGTXBrOTlHWEFKTzhFNEhOIjp7In
-N0YXJ0Ijo4MDA3LCJlbmQiOjgwMjUsInRleHQiOiIqRGlnaXRp
-emluZyBUb29sYmFyKi4ifSwiOHlxQXlyV2dCbjRJM0ZsdiI6ey
-JzdGFydCI6NDEzNCwiZW5kIjo0MTczLCJ0ZXh0IjoiIyMjIDEu
-Mi4gR2VvcmVmZXJlbmNpbmcgdGhlIGFyZW5hIHBsYW5zIn0sIk
-1RUUFYNFQzU1pDZzVVUGciOnsic3RhcnQiOjMzMTMsImVuZCI6
-MzU0NiwidGV4dCI6IkluIGFkZGl0aW9uLCB3ZSBoYXZlIGEgcm
-FzdGVyIGltYWdlIGZpbGUgdGhhdCBzaG93cyB0aGUgZGVzaWdu
-cyBmb3IgdGhlIEFyZW5hLOKApiJ9LCJvTXpoQjNnejVpaUE0SX
-NoIjp7InN0YXJ0IjozNTQ4LCJlbmQiOjQxMjcsInRleHQiOiJT
-bywgdGhlIHRhbXBlcmVfYnVpbGRpbmdzIGRhdGEgaXMgb2xkIG
-FuZCB3ZSBuZWVkIHRvIHVwZGF0ZSBpdCDigJMgdGhlcmUgYXJl
-IG5vd+KApiJ9LCJaRGRlakpzc1FTc0JkcXIzIjp7InN0YXJ0Ij
-o0MTc5LCJlbmQiOjQ3OTksInRleHQiOiJJbiB0aGUgZG93bmxv
-YWRlZCBkYXRhLCB0aGVyZSBpcyBhIGZpbGUgLSBub2tpYV9hcm
-VlbmFfcGxhbi50aWYg4oCTIHRoYXQgaGFzIGJlZW7igKYifSwi
-MW5CU3dIZ3E0emM1aG9PaCI6eyJzdGFydCI6NTIzMywiZW5kIj
-o1NDAxLCJ0ZXh0IjoiMy4gTGV04oCZcyBkbyBhdCBsZWFzdCBm
-b3VyIHJlZmVyZW5jZSBwb2ludHMuIFRoZSBtb3JlIGxvY2F0aW
-9ucywgdGhlIG1vcmUgc3ByZWFk4oCmIn0sInJlMUkybXluOE45
-OE8yYWwiOnsic3RhcnQiOjY3MzgsImVuZCI6NzA2NCwidGV4dC
-I6InNldCB0aGUgKlRyYW5zZm9ybWF0aW9uIHR5cGUqIHRvICpQ
-cm9qZWN0aXZlKiwgc2V0IHRoZSAqVGFyZ2V0IFNSUyogdG8gdG
-hlICpQcm/igKYifSwiUE9PMHpnd09Va2E1bU1CMyI6eyJzdGFy
-dCI6NzA2OSwiZW5kIjo3MjA3LCJ0ZXh0IjoiUHJlc3MgdGhlIC
-pSdW4qIGFycm93IGluIHRoZSAqR2VvcmVmZXJlbmNlciogbWVu
-dSwgYW5kIHRoZSBnZW9yZWZlcmVuY2luZyB3aWxs4oCmIn0sIm
-N0ZDFpaWNDVG01dGFnODAiOnsic3RhcnQiOjcyODAsImVuZCI6
-NzMxOSwidGV4dCI6InRoZXJlIGlzIG5vIG5lZWQgdG8gc2F2ZS
-B0aGUgR0NQIFBvaW50cyJ9LCJLS0dJNkhUWVB0eThlNTlNIjp7
-InN0YXJ0Ijo3MzIyLCJlbmQiOjc0OTksInRleHQiOiJUaGUgbm
-V3IHJhc3RlciB0aGF0IGhhcyBiZWVuIGdlb3JlZmVyZW5jZWQg
-aXMgc2F2ZWQgYW5kIHlvdSB3aWxsIG5lZWQgYWRkIGl0IHRv4o
-CmIn0sImVGNkIwN3Fud3MwbkJpdlIiOnsic3RhcnQiOjc3MjIs
-ImVuZCI6Nzc2OSwidGV4dCI6Iml0IGRvZXNuJ3QgaGF2ZSB0by
-BiZSBwZXJmZWN0IGZvciB0aGlzIGV4ZXJjaXNlIn0sIkU4RXJX
-b1ZjQnNsNjRES2EiOnsic3RhcnQiOjgyNjMsImVuZCI6ODQ1Ny
-widGV4dCI6IjMuIENsaWNrIG9uIHRoZSB0YW1wZXJlX2J1aWxk
-aW5ncyBsYXllciBpbiB0aGUgbGF5ZXJzIHBhbmVsIHRvIGhpZ2
-hsaWdodCBpdCwgdGjigKYifSwiVlFudUpySlFmMHZBbmx3byI6
-eyJzdGFydCI6OTEyMSwiZW5kIjo5MTg0LCJ0ZXh0IjoiLSBQcm
-VzcyAqRGVsZXRlKiBvbiB5b3VyIGtleWJvYXJkLiBUaGUgYnVp
-bGRpbmcgaXMgbm93IGRlbGV0ZWQuIn0sIlpNRDFyU0lKQjFoWk
-1IUlQiOnsic3RhcnQiOjkzMDUsImVuZCI6OTY1MiwidGV4dCI6
-Ii0gQ2xpY2sgYXJvdW5kIHRoZSBjb3JuZXJzIG9mIHRoZSByYX
-N0ZXIgZHJhd2luZyBvZiBhbGwgdGhlIG5ldyBidWlsZGluZ3Mg
-KGUuZy7igKYifSwiRDBOazFFbG5mdW9wT1IzMSI6eyJzdGFydC
-I6OTI0MSwiZW5kIjo5MzAxLCJ0ZXh0IjoiLSBTZWxlY3QgdGhl
-ICpBZGQgUG9seWdvbiBGZWF0dXJlKiBpbiB0aGUgKkVkaXRpbm
-cgVG9vbGJhciouIn0sIld2cldYdFRrSmNxalRta2giOnsic3Rh
-cnQiOjk5MTIsImVuZCI6MTAwNTQsInRleHQiOiJHSVMgZGF0YS
-BvbiBidXMgc3RvcHMgd2lsbCBiZSBhdmFpbGFibGUgZnJvbSBU
-YW1wZXJlIENpdHkgb3IgT3BlblN0cmVldE1hcHMsIGJ14oCmIn
-0sIkh3VGcycTI4bDl0Q2FNY3giOnsic3RhcnQiOjEwNDg5LCJl
-bmQiOjEwNTI4LCJ0ZXh0IjoiLSBTZXQgdGhlICpHZW9tZXRyeS
-B0eXBlKiB0byBiZSAqUG9pbnQqIn0sImlodWlMVjVPOXBHNGlq
-S2siOnsic3RhcnQiOjExMDczLCJlbmQiOjExMDgzLCJ0ZXh0Ij
-oiLSBQcmVzcyBPSyJ9LCJ2T3VPdGpIZ2U3S3hmWm9vIjp7InN0
-YXJ0IjoxMTA4NiwiZW5kIjoxMTA4OCwidGV4dCI6IjguIn0sIl
-FRZndWYzJ3SGw2SVBPMjAiOnsic3RhcnQiOjEyNTY4LCJlbmQi
-OjEyNjM1LCJ0ZXh0IjoiWW91IGNhbiBjaG9vc2Ugd2hldGhlci
-BvciBub3QgdG8gaW5jbHVkZSB0aGUgR29vZ2xlIFNhdGVsbGl0
-ZSBkYXRhLiJ9LCJUZ05Kb29IYnhKVDk4aFJyIjp7InN0YXJ0Ij
-oxMjM4MCwiZW5kIjoxMjM5OSwidGV4dCI6IiMjIyAxLjQuIE1h
-cCBvdXRwdXQifX0sImNvbW1lbnRzIjp7IkkydkpoUlR1aWNiQ1
-VSaUsiOnsiZGlzY3Vzc2lvbklkIjoiRk1wazk5R1hBSk84RTRI
-TiIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFkZCBwaW
-N0dXJlIiwiY3JlYXRlZCI6MTY4NzA2NzA0NDk4Nn0sIm5XSjcx
-VFQ5QkxhcGZQVkYiOnsiZGlzY3Vzc2lvbklkIjoiOHlxQXlyV2
-dCbjRJM0ZsdiIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6
-IkFkZCBwaWN0dXJlcyIsImNyZWF0ZWQiOjE3NzQ2MDMzODUzOD
-R9LCJudktIUEY2aVFUdWFYdDF5Ijp7ImRpc2N1c3Npb25JZCI6
-Ik1RUUFYNFQzU1pDZzVVUGciLCJzdWIiOiJnaDo0MDMwNDc4OC
-IsInRleHQiOiJSYXN0ZXIgaXMgbm90IGFkZGVkIHlldCBhdCB0
-aGlzIHN0YWdlLiIsImNyZWF0ZWQiOjE3OTIwNDYxNzg2ODB9LC
-IwazhzcWZsazZQQVg4SnlLIjp7ImRpc2N1c3Npb25JZCI6Im9N
-emhCM2d6NWlpQTRJc2giLCJzdWIiOiJnaDo0MDMwNDc4OCIsIn
-RleHQiOiJNYWtlIHRoaXMgbW9yZSBjb25jaXNlIiwiY3JlYXRl
-ZCI6MTc5MjA0NjIxNDMyNX0sIkp4ZTZvZkRnM3VxVGx3bHkiOn
-siZGlzY3Vzc2lvbklkIjoiWkRkZWpKc3NRU3NCZHFyMyIsInN1
-YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkZpbmQgYSB3YXkgdG
-8gdGVzdCB0aGUga25vd2xlZGdlIG9mIHRoaXMgaW4gdGhlIHN0
-dWRlbnRzLiIsImNyZWF0ZWQiOjE3OTIwNDYyOTc2MjV9LCJEVj
-ExbUk3ZjFzYnh4OVhZIjp7ImRpc2N1c3Npb25JZCI6IjFuQlN3
-SGdxNHpjNWhvT2giLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleH
-QiOiJJIGZlZWwgbGlrZSB0aGlzIGp1bXBzIHRvbyBxdWlja2x5
-IGludG8gdGhlIGFwcGxpY2F0aW9uLCBzaG91bGQgZXhwbGFuaS
-BhIGJpdCBtb3JlLiIsImNyZWF0ZWQiOjE3OTIwNDY0NTk5MTh9
-LCJaWDBvdjhYRVdIc3FyQmF2Ijp7ImRpc2N1c3Npb25JZCI6In
-JlMUkybXluOE45OE8yYWwiLCJzdWIiOiJnaDo0MDMwNDc4OCIs
-InRleHQiOiJFeHBsYWluIHdoYXQgdGhpcyBkb2VzLiIsImNyZW
-F0ZWQiOjE3OTIwNDY2MDE3NjF9LCJXamU3alhmanRGelBVMDhG
-Ijp7ImRpc2N1c3Npb25JZCI6IlBPTzB6Z3dPVWthNW1NQjMiLC
-JzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJBZGQgc3ltYm9s
-IiwiY3JlYXRlZCI6MTc5MjA0NjY1ODI1NX0sImM3bmlsNzV0Q0
-xrQnFST3AiOnsiZGlzY3Vzc2lvbklkIjoicmUxSTJteW44Tjk4
-TzJhbCIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFkZC
-BhIG5vdGUgdG8gbWFrZSBzdXJlIHRhcmdldCByZXNvbHV0aW9u
-IGlzIG5vdCBzZXQuIiwiY3JlYXRlZCI6MTc5MjA0NjczMDQ2Nn
-0sInhuNGNSOVJ1MW9sQ3JIVDIiOnsiZGlzY3Vzc2lvbklkIjoi
-Y3RkMWlpY0NUbTV0YWc4MCIsInN1YiI6ImdoOjQwMzA0Nzg4Ii
-widGV4dCI6IkV4cGxhaW4gd2h5LCBhbmQgd2hhdCBhcmUgR0NQ
-IHBvaW50cyIsImNyZWF0ZWQiOjE3OTIwNDY3ODM0MDV9LCIxSD
-B0NWdDdUZhcnBaUUhqIjp7ImRpc2N1c3Npb25JZCI6IktLR0k2
-SFRZUHR5OGU1OU0iLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleH
-QiOiJJdCB3YXMgYXV0b21hdGljYWxseSBhZGRlZCBpbiB0ZXN0
-aW5nLCBhZGQgdGhpcyBhcyBhIGhpbnQuIiwiY3JlYXRlZCI6MT
-c5MjA0NjgwOTc5MH0sIlNPaFYySnBUSTk3bDlTc3MiOnsiZGlz
-Y3Vzc2lvbklkIjoiZUY2QjA3cW53czBuQml2UiIsInN1YiI6Im
-doOjQwMzA0Nzg4IiwidGV4dCI6IkFzayB0aGVtIHRvIHF1ZXN0
-aW9uIHRoZSBhY2N1cmFjeSIsImNyZWF0ZWQiOjE3OTIwNDY4NT
-Y1Nzl9LCJFamVoQzRJb1JTajF3a3p3Ijp7ImRpc2N1c3Npb25J
-ZCI6IkU4RXJXb1ZjQnNsNjRES2EiLCJzdWIiOiJnaDo0MDMwND
-c4OCIsInRleHQiOiJFeHBsYWluIHRoYXQgdGhlIHNlbGVjdGVk
-IGxheWVyIGlzIHRoZSBvbmUgeW91IGFyZSB3b3JraW5nIGluLi
-IsImNyZWF0ZWQiOjE3OTIwNDY5ODM3MTl9LCJlYmI2MnJzRVR4
-Q0JTR3JqIjp7ImRpc2N1c3Npb25JZCI6IlZRbnVKckpRZjB2QW
-5sd28iLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJBZGQg
-XCJEZWxldGUgU2VsZWN0ZWRcIiBvcHRpb24iLCJjcmVhdGVkIj
-oxNzkyMDQ3MDUzMDQzfSwiWWhjRGRVZ3RwZUNvNFBhTiI6eyJk
-aXNjdXNzaW9uSWQiOiJaTUQxclNJSkIxaFpNSFJUIiwic3ViIj
-oiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiQWRkIGEgbm90ZSBvbiBo
-b3cgdGhlIG1vcmUgcG9pbnRzLCB0aGUgbW9yZSBhY2N1cmF0ZS
-wgd2l0aCBhIHJvdW5kIG9iamVjdCBsaWtlIHRoZSBhcmVuYSIs
-ImNyZWF0ZWQiOjE3OTIwNDcwODU5MDd9LCJyVTlQeUg2dnQwbl
-Y2bU0xIjp7ImRpc2N1c3Npb25JZCI6IkQwTmsxRWxuZnVvcE9S
-MzEiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJBZGQgaW
-NvbiIsImNyZWF0ZWQiOjE3OTIwNDcwOTg2NDd9LCJIM2dtZE5G
-UERjRTNVTVlqIjp7ImRpc2N1c3Npb25JZCI6Ild2cldYdFRrSm
-NxalRta2giLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJB
-ZGQgdGhpcyBhcyBhIG5vdGUuIiwiY3JlYXRlZCI6MTc5MjA0Nz
-M1NjI1Mn0sIkhyQ2JpNzA1UWhOelVmcWsiOnsiZGlzY3Vzc2lv
-bklkIjoiSHdUZzJxMjhsOXRDYU1jeCIsInN1YiI6ImdoOjQwMz
-A0Nzg4IiwidGV4dCI6IkFkZCBzb21lIHJlZmVyZW5jZSB0byBk
-aWZmZXJlbmNlIGdlb21ldHJ5IHR5cGVzIiwiY3JlYXRlZCI6MT
-c5MjA0NzQzODUzMX0sIjR3c0JkRUFVWDIxbDQxUW8iOnsiZGlz
-Y3Vzc2lvbklkIjoiaWh1aUxWNU85cEc0aWpLayIsInN1YiI6Im
-doOjQwMzA0Nzg4IiwidGV4dCI6IkFkZCBzdW1tYXJ5IG9mIHdo
-YXQgdGhleSBqdXN0IGRpZC4iLCJjcmVhdGVkIjoxNzkyMDQ3ND
-gxNzg4fSwiMXRjRUQxZDEyeG5wVU84YyI6eyJkaXNjdXNzaW9u
-SWQiOiJpaHVpTFY1TzlwRzRpaktrIiwic3ViIjoiZ2g6NDAzMD
-Q3ODgiLCJ0ZXh0IjoiVGhlIGxvb3NlIHN0ZXBzIG1ha2UgbWUg
-bG9zZSB0cmFjayBvZiB0aGUgYmlnIHBpY3R1cmUgYXQgbGVhc3
-QuIiwiY3JlYXRlZCI6MTc5MjA0NzUxMDkyMn0sIk9aSU9ZNWgx
-R1Y3RXBWejQiOnsiZGlzY3Vzc2lvbklkIjoidk91T3RqSGdlN0
-t4ZlpvbyIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFk
-ZCBhIG5vdGUgdGhhdCB0aHJvdWdob3V0IHRoZSBwcm9jZXNzIH
-lvdSBjYW4gZW5hYmxlL2Rpc2FibGUgbGF5ZXJzIHRvIG1ha2Ug
-dGhlIHdvcmsgZWFzaWVyLCBoZXJlIGZvciBleGFtcGxlIHlvdS
-BqdXN0IG5lZWQgdGhlIHJvYWRzLCBidXMgc3RvcHMsIGFuZCBy
-YXN0ZXIsIHNvIHlvdSBjYW4gZGlzYWJsZSBvdGhlcnMgdG8gbW
-FrZSBpdCBlYXNpZXIuIiwiY3JlYXRlZCI6MTc5MjA0NzY0MzMy
-Nn0sImtpU29WRXlaZjAxa3FDOFYiOnsiZGlzY3Vzc2lvbklkIj
-oiUVFmd1ZjMndIbDZJUE8yMCIsInN1YiI6ImdoOjQwMzA0Nzg4
-IiwidGV4dCI6Ik1ha2UgdGhpcyBhIHF1ZXN0aW9uLCBcImRvIH
-lvdSB0aGluayBpdCB3b3VsZCBiZSBnb29kIHRvIGtlZXAgdGhl
-IGdvb2dsZSBzYXRlbGxpdGUgZGF0YT9cIiIsImNyZWF0ZWQiOj
-E3OTIwNDc5Mjg2NDZ9LCJqb0M3M2ZGVkJkN2R0RXJ4Ijp7ImRp
-c2N1c3Npb25JZCI6IlRnTkpvb0hieEpUOThoUnIiLCJzdWIiOi
-JnaDo0MDMwNDc4OCIsInRleHQiOiJNYWtlIHRoZW0gdXNlIHRo
-ZSBmaWVsZHMgdGhleSBtYWRlIGluIHRoZSBvdXRwdXQsIHdpdG
-ggbGFiZWxzIGZvciBleGFtcGxlLiIsImNyZWF0ZWQiOjE3OTIw
-NDc5OTYzMjl9fSwiaGlzdG9yeSI6Wy0xOTcwNDE1MzY0LDg3OT
-IyMjc0NCwxNzc1MTYxNDYwLC0xNzYxMTgwODQ0LC01MDk2MDM1
-NDksLTY5NzUyOTMyNCwtOTQ0MTI4OTQ0LC0xNDU5Mjc4MTgxLC
-0xOTE4OTMzODMzLC03MzIwNzM4OTMsOTUyOTYyODU3LC0zMzQz
-ODMyMDksLTIwMTUwNDk1NzksMTI1NTc1MTA0NiwtOTY4MTEwMT
-MzLC0yMTQ2OTEwNTg2LC04MTYyNDI4MDFdfQ==
--->
+<!-- TODO (Rowan): add a screenshot of a correctly georeferenced plan on top of the buildings and roads layers, so that students can compare their result in step 1.2.9. -->
+
+---
+
+## 2 Check your work before submitting
+
+**Georeferencing**
+- [ ] Your georeferenced plan is saved as a separate file (for example arena_plan_modified.tif) and has the CRS ETRS89 / TM35FIN(E,N)
+- [ ] You used at least four GCPs, spread over the plan, on features that existed before the arena was built
+- [ ] Roads and buildings in the plan line up with the vector layers, with offsets of at most a few metres
+
+**Editing**
+- [ ] The demolished building south of the arena is gone from tampere_buildings
+- [ ] The arena and the other new buildings are in tampere_buildings, and the arena follows its round shape
+- [ ] Your edits are saved (no layers in editing mode)
+
+**Bus stops**
+- [ ] tampere_bus_stops is a **point** layer in ETRS89 / TM35FIN(E,N), saved in your exercise folder
+- [ ] It has one point on each red dot in the plan (nine in total)
+- [ ] Every point has an `id` and a road name in `road_locat`
+
+**Map**
+- [ ] The map shows the new buildings and the bus stops, and the bus stops are labelled with their road names
+- [ ] The georeferenced plan is not in the map
+- [ ] The legend has readable layer names, and your name is on the map
+- [ ] The map was exported with *Export as Image* (not a screenshot)
+
+## 3 Reflection
+
+Answer these questions in your reflection. Use your own words.
+
+1. **Georeferencing:** What happened when you added the plan to QGIS before georeferencing it (step 1.2.1), and why? What did georeferencing add to the image?
+2. **Control points:** Which features did you use as GCPs, and why were they good choices? Which features would have been bad choices?
+3. **Accuracy:** How accurate was your georeferenced plan, and how did you find out? What could cause the remaining error, and what would that mean for the data you digitized from it?
+4. **Data creation:** What is the difference between editing an existing layer and creating a new one? Why did you choose a point layer for the bus stops, and which geometry type would you use for a new cycle path?
+5. **Map:** How did you use the attributes you created in your map? Did you keep the satellite imagery, and why?
+6. **Real world:** Where else could georeferencing and digitizing be useful, for example in your own field?
+
+# Well done! You have updated a map yourself. Next time you see an outdated map, you know how it can be fixed.
