@@ -9,7 +9,7 @@ Made by Tuomas Väisänen, Sakari Sarjakoski, Rami Ratvio, Sara Todorovic, Paula
 *Modified by Rowan van der Kaaden*
 
 > [!NOTE]
-> **Use of AI:** This material was revised in 2026 with the help of generative AI (Claude, by Anthropic). AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
+> **Use of AI:** This material was revised in 2026 with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
 
 ## Introduction to QGIS
 
