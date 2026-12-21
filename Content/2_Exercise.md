@@ -73,7 +73,7 @@ The buildings, roads and railways come from OpenStreetMap, but they show the are
 
 In the downloaded data, there is a file, `nokia_areena_plan.tif`, that was saved from a PDF on the Tampere City website. It is a raster, but it has **no spatial information**: QGIS knows the colour of each pixel, but not where on Earth that pixel is. **Georeferencing** adds this information, by matching recognisable features in the image to the same features in data that already has coordinates (see Theory 2).
 
-1. **See the problem for yourself.** Add `nokia_areena_plan.tif` to your map as a raster layer (*Data Source Manager* > *Raster*). If QGIS asks for a CRS, just press OK. Right-click the layer and choose *Zoom to Layer*. Where did the plan end up compared to Tampere, and what are the coordinates in the status bar? Why do you think QGIS put it there? Note down your answer, you will need it in the quiz. Then remove the layer again (right-click > *Remove Layer*).
+1. **See the problem for yourself.** Add `nokia_areena_plan.tif` to your map as a raster layer (*Data Source Manager* > *Raster*). If QGIS asks for a CRS, just press OK. Right-click the layer and choose *Zoom to Layer* ![](../Assets/QGIS_docs/mActionZoomToLayer.png). Where did the plan end up compared to Tampere, and what are the coordinates in the status bar? Why do you think QGIS put it there? Note down your answer, you will need it in the quiz. Then remove the layer again (right-click > *Remove Layer*).
 
 2. **Open the Georeferencer.** From the main window, choose *Layer* > *Georeferencer*. In the *Georeferencer* window, choose *File* > *Open Raster* and select `nokia_areena_plan.tif`. 
 
@@ -114,7 +114,7 @@ Press OK.
 > [!TIP]
 > The georeferenced raster is normally added to your map automatically (*Load in project when done* in the *Transformation Settings*). If it isn't, add it yourself with the *Data Source Manager* as a **raster** layer.
 
-9. **Question the accuracy.** Does the plan line up with the buildings, roads and railways? It doesn't have to be perfect for this exercise, but you should know **how** good it is. Use *Measure Line* to measure the offset between a few building corners in the plan and in the buildings layer. How large is the error, and is that accurate enough for a map of bus stops? Would it be for an engineer designing a new road? Besides your GCPs, what other reasons could there be that the plan and the map data don't match perfectly? If the offset is clearly visible everywhere, try again with more GCPs that are better spread out.
+9. **Question the accuracy.** Does the plan line up with the buildings, roads and railways? It doesn't have to be perfect for this exercise, but you should know **how** good it is. Use *Measure Line* ![](../Assets/QGIS_docs/mActionMeasure.png) to measure the offset between a few building corners in the plan and in the buildings layer. How large is the error, and is that accurate enough for a map of bus stops? Would it be for an engineer designing a new road? Besides your GCPs, what other reasons could there be that the plan and the map data don't match perfectly? If the offset is clearly visible everywhere, try again with more GCPs that are better spread out.
 
 ---
 
