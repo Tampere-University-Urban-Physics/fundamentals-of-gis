@@ -16,3 +16,4 @@ so that the course does not depend on links to an external website.
 | `vector_source_menu.png` | `docs/user_manual/working_with_vector/img/` |
 | `map_mainproperties.png`, `legend_items.png` | `docs/user_manual/print_layout/layout_items/img/` |
 | `page_properties.png` | `docs/user_manual/print_layout/img/` |
+| `selectbylocation.png` | `docs/user_manual/processing_algs/img/` |
