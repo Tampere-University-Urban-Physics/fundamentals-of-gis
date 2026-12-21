@@ -137,23 +137,23 @@ Let’s download a very handy plugin called **QuickMapServices**, which gives ac
 
 In this warm-up exercise you will look at public transit boardings in Helsinki and create a choropleth map of the number of boardings per km² per area.
 
-1. **Download the data.** Download 1_Exercise_data.zip from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and **extract** it. 
+1. **Download the data.** Download `1_Exercise_data.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and **extract** it. 
 
 2. **Add the data.** Open the Data Source Manager (see 1.1), select *Vector*, press the “…” button next to *Vector Dataset(s)*, and select these files from the extracted folder (Ctrl + click to select several):
-	- Helsinki_small_areas.shp
-	- Helsinki_Municipality.shp
-	- HSL_Helsinki_stops.shp
-	- Waterbodies.shp
+	- `Helsinki_small_areas.shp`
+	- `Helsinki_Municipality.shp`
+	- `HSL_Helsinki_stops.shp`
+	- `Waterbodies.shp`
 
 	Press *Open* and then *Add*.
 
 > [!NOTE]
-> **Why are there several files with the same name?** These layers are stored as **shapefiles**, a common vector format that is really a set of files sharing one name. You only add the .shp file in QGIS, but the others must stay next to it in the same folder:
-> - .shp: the geometry (the shapes themselves)
-> - .shx: an index that links the shapes to their attributes
-> - .dbf: the attribute table
-> - .prj: the coordinate reference system
-> - .qpj / .cpg: extra CRS and character encoding information (optional)
+> **Why are there several files with the same name?** These layers are stored as **shapefiles**, a common vector format that is really a set of files sharing one name. You only add the `.shp` file in QGIS, but the others must stay next to it in the same folder:
+> - `.shp`: the geometry (the shapes themselves)
+> - `.shx`: an index that links the shapes to their attributes
+> - `.dbf`: the attribute table
+> - `.prj`: the coordinate reference system
+> - `.qpj` / `.cpg`: extra CRS and character encoding information (optional)
 >
 > If you copy or move a shapefile, always move **all** of its files together.
 
@@ -188,7 +188,7 @@ The *Layer Properties* window has tabs on the left side for the different proper
  5. **Style a layer by its attributes.** You can also **visualize a layer based on the values in its attribute table**, by choosing *Categorized* or *Graduated* instead of *Single Symbol* in the drop-down menu at the top.	
 	
 	- Open the *Symbology* tab of HSL_Helsinki_stops
-	- Choose *Graduated* and choose "Boardings" as the *Value*
+	- Choose *Graduated* and choose `Boardings` as the *Value*
 	- Click *Classify*
 	- Set the *Mode* to *Natural Breaks (Jenks)* and press *Classify* again to update the classes
 	- Select a fitting *Color ramp*
@@ -203,20 +203,20 @@ The *Layer Properties* window has tabs on the left side for the different proper
 	- The table lists the small areas of Helsinki with their codes and creation dates, but little else.
 
 > [!WARNING]
-> **Do the names show strange characters** (for example "TÃ¶Ã¶lÃ¶" instead of "Töölö")? The data was saved with a different character encoding than QGIS expects. Fix it by right-clicking the layer > *Properties* > *Source*, and setting *Data source encoding* to **ISO-8859-1**. Press *OK* and reopen the attribute table. Do this for both Helsinki_small_areas and HSL_Helsinki_stops.
+> **Do the names show strange characters** (for example `TÃ¶Ã¶lÃ¶` instead of `Töölö`)? The data was saved with a different character encoding than QGIS expects. Fix it by right-clicking the layer > *Properties* > *Source*, and setting *Data source encoding* to **ISO-8859-1**. Press *OK* and reopen the attribute table. Do this for both Helsinki_small_areas and HSL_Helsinki_stops.
 >
 > ![The Source tab with the Data source encoding setting](../Assets/QGIS_docs/vector_source_menu.png)
  
  7. **Calculate the area of each small area in km².** We will add a new field to the attribute table with an **expression** in the *Field Calculator*.
 	- In the attribute table of Helsinki_small_areas, toggle *Editing mode* ![](../Assets/QGIS_docs/mActionToggleEditing.png) and click the *Field Calculator* button ![](../Assets/QGIS_docs/mActionCalculateField.png)
-	- Set an informative *Output field name*, for example Area_km2
+	- Set an informative *Output field name*, for example `Area_km2`
 	- Set the *Output field type* to *Decimal number (real)*, and *Output field length* to 10 and *Precision* to 2 (try other options and see how the preview changes)
-	- Write the expression $area / 1000000 in the *Expression* box. $area gives the area of each feature in square meters, so dividing it by 1 000 000 gives square kilometers.
+	- Write the expression `$area / 1000000` in the *Expression* box. `$area` gives the area of each feature in square meters, so dividing it by 1 000 000 gives square kilometers.
 	- Click *OK*
 	- Click *Save Edits* ![](../Assets/QGIS_docs/mActionSaveEdits.png) and toggle *Editing mode* ![](../Assets/QGIS_docs/mActionToggleEditing.png) off
 
 > [!TIP]
-> The list in the middle of the Field Calculator holds all the functions and fields you can use, for example $area under *Geometry*. Double-clicking an item adds it to the expression, but you can just as well **type the expression yourself**. Using the list is not required: it is mainly useful to discover what is available and to read the help text on the right.
+> The list in the middle of the Field Calculator holds all the functions and fields you can use, for example `$area` under *Geometry*. Double-clicking an item adds it to the expression, but you can just as well **type the expression yourself**. Using the list is not required: it is mainly useful to discover what is available and to read the help text on the right.
 
 > [!IMPORTANT]
 > **Always save your edits and turn off editing mode.** Until you click *Save Edits*, the changes only exist in QGIS’s memory and are not written to the data file. If QGIS crashes or you close the project without saving, your new field is gone. Leaving editing mode on also makes it easy to change the data by accident.
@@ -233,16 +233,16 @@ You can also **select features with an expression**. Open *Select Features Using
 ![Select by expression button](../Assets/1_CrashCourse_Exercise/QGIS_select_by_expression1.png)
 
 - Open the *Fields and Values* group, which shows all the fields of the layer
-- Double-click the area field you made (Area_km2) and type < 5 after it
+- Double-click the area field you made (`Area_km2`) and type `< 5` after it
 - Click *Select Features*: all the areas under 5 km² are now **highlighted on the map and in the attribute table**
 - Other example expressions:
- 		- "Area_km2" = 5 selects the areas of exactly 5 km²
-   		- "Area_km2" > 2 AND "Area_km2" < 5 selects the areas between 2 and 5 km²
+ 		- `"Area_km2" = 5` selects the areas of exactly 5 km²
+   		- `"Area_km2" > 2 AND "Area_km2" < 5` selects the areas between 2 and 5 km²
 - Close the window and click *Deselect All* ![](../Assets/QGIS_docs/mActionDeselectAll.png)
 
 ![The Select by Expression window](../Assets/1_CrashCourse_Exercise/QGIS_select_by_expression.png)
 
-9. **Count the boardings per area with a spatial join.** Open the attribute table of HSL_Helsinki_stops. The "Boardings" field is the average number of boardings per day at each stop. We want to know **which areas have the most boardings**. We have the stop locations and the outlines of the areas, so we can combine the two with a **spatial join**: for each area we sum the boardings of all the stops inside it.
+9. **Count the boardings per area with a spatial join.** Open the attribute table of HSL_Helsinki_stops. The `Boardings` field is the average number of boardings per day at each stop. We want to know **which areas have the most boardings**. We have the stop locations and the outlines of the areas, so we can combine the two with a **spatial join**: for each area we sum the boardings of all the stops inside it.
 	
 	- Open the *Processing Toolbox* (*Processing* > *Toolbox*) if it is not open yet
 	- Search for “Join attributes by location” and select the one that has **(Summary)** after it
@@ -262,18 +262,18 @@ You can also **select features with an expression**. Open *Select Features Using
 
 ![The parameters of Join attributes by location (summary)](../Assets/1_CrashCourse_Exercise/QGIS_join_attributes_by_location1.png)
 
-- A new layer called *Joined layer* appears in the Layers panel. Its attribute table is like that of Helsinki_small_areas, but with a new field, "Boardings_sum": the total daily boardings of all the stops within that area.
+- A new layer called *Joined layer* appears in the Layers panel. Its attribute table is like that of Helsinki_small_areas, but with a new field, `Boardings_sum`: the total daily boardings of all the stops within that area.
 
 > [!CAUTION]
-> *Joined layer* is a **temporary layer**, shown with the icon below. Temporary layers are lost when you close QGIS, and should not be used for further processing. Right-click the layer and select *Make Permanent*, and save it with a sensible name (for example "Helsinki_small_areas_HSL") in your exercise folder. Double-check the location, as QGIS sometimes suggests another folder!
+> *Joined layer* is a **temporary layer**, shown with the icon below. Temporary layers are lost when you close QGIS, and should not be used for further processing. Right-click the layer and select *Make Permanent*, and save it with a sensible name (for example `Helsinki_small_areas_HSL`) in your exercise folder. Double-check the location, as QGIS sometimes suggests another folder!
 >
 > ![Temporary layer icon](../Assets/5_Exercise/5_Exercise_icons_diagram.drawio.png)
 
  10. **Calculate the boardings per km².** Use the *Field Calculator* on the joined layer to divide the number of boardings by the area:
 	- Toggle *Editing mode* and open the *Field Calculator*
-	- *Output field name*: an informative name, for example "PassArea"
+	- *Output field name*: an informative name, for example `PassArea`
 	- *Output field type*: *Decimal number (real)*, *length* 10 and *precision* 2
-	- *Expression*: "Boardings_sum" / "Area_km2" (adjust if your fields are named differently)
+	- *Expression*: `"Boardings_sum" / "Area_km2"` (adjust if your fields are named differently)
 	- Click *OK*, then *Save Edits* and toggle *Editing mode* off
 
 ![The attribute table with the new field](../Assets/1_CrashCourse_Exercise/QGIS_attribute_table.png)
@@ -283,7 +283,7 @@ You can also **select features with an expression**. Open *Select Features Using
 12. **Add labels.** To make the map easier to interpret, we will **label** the areas.
 	- Right-click the joined layer and go to *Properties* > *Labels*
 	- Select *Single Labels* from the drop-down menu
-	- As the *Value*, choose the field that contains the area names ("name_fi")
+	- As the *Value*, choose the field that contains the area names (`name_fi`)
 	- Change the label placement and appearance if you like, for example add a halo under *Buffer*
 
 ---
@@ -306,7 +306,7 @@ The last phase of this practical is creating a map output: a choropleth map of t
 - **Moving around**: 
 	- *Move Item* ![](../Assets/1_CrashCourse_Exercise/QGIS_move_item.png) (shortcut **V**) moves the map frame itself on the page
 	- *Move Item Content* ![](../Assets/1_CrashCourse_Exercise/QGIS_move_item_content.png) (shortcut **C**) moves the map inside the frame
-- **Scale**: select the map, and in *Item Properties* > *Main Properties* type a value in *Scale* (for example 90000 for 1:90 000). A round number for the scale makes your scale bar easier to read. You can also scroll the mouse wheel while *Move Item Content* is active to zoom the map inside the frame.
+- **Scale**: select the map, and in *Item Properties* > *Main Properties* type a value in *Scale* (for example `90000` for 1:90 000). A round number for the scale makes your scale bar easier to read. You can also scroll the mouse wheel while *Move Item Content* is active to zoom the map inside the frame.
 
 ![The map item properties with the Scale setting](../Assets/QGIS_docs/map_mainproperties.png)
 
