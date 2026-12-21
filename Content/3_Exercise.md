@@ -35,7 +35,7 @@ By the end of this exercise, you will be able to:
 	- © Statistics Finland, Grid Database 2016, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 > [!NOTE]
-> **Raster or vector?** The grid looks like a raster: a regular pattern of equally sized squares, like pixels in an image. But it is stored as a **vector** layer: every cell is a separate square **polygon** with its own row in the attribute table, holding more than 100 fields. A raster has one value per cell in each band and no attribute table. So even though it looks like a raster, you process this data with vector tools: selections, the field calculator and graduated symbology (see Theory 3).
+> **Raster or vector?** The grid looks like a raster: a regular pattern of equally sized squares, like pixels in an image. But it is stored as a **vector** layer: every cell is a separate square **polygon** with its own row in the attribute table, holding more than 100 fields. A raster has one value per cell in each band and no attribute table. So even though it looks like a raster, you process this data with vector tools: selections, the field calculator and graduated symbology (see *Raster or vector?* in [Theory 3](3_Theory.md#raster-or-vector)).
 
 ## Completion
 
@@ -89,7 +89,7 @@ Before you submit, check your maps with [section 2](#2-check-your-map-before-sub
 
 1. **Find the problem.** As you browsed the attribute table, you might have noticed that **some fields have the value `-1`**. This does not mean that −1 people live in the cell: `-1` is a placeholder for "no data". When fewer than 10 adults live in a grid cell, Statistics Finland hides the values, because with so few people it would be easy to find out the education or income of individual people (data privacy protection). In our fields, the cells with 1 to 9 adults have `-1` in `ko_perus` and `hr_pi_tul`.
 
-2. **Why clean up?** QGIS does not know that `-1` means "no data": it treats it as a number. If we leave these cells in, `-1` ends up in our calculations: `-1 / 5 * 100` gives a proportion of −20 %, which is impossible. These false values also shift the class boundaries we calculate in section 1.4, so **every** cell could end up in the wrong class. There is a second problem: cells where nobody aged 18 or over lives have `0` in `ko_ika18y`, and **dividing by zero** is not possible. So for each analysis, we only want the cells that have a real value (`0` or more) **and** at least one adult living there.
+2. **Why clean up?** QGIS does not know that `-1` means "no data": it treats it as a number. If we leave these cells in, `-1` ends up in our calculations: `-1 / 5 * 100` gives a proportion of −20 %, which is impossible. These false values also shift the class boundaries we calculate in section 1.4, so **every** cell could end up in the wrong class. There is a second problem: cells where nobody aged 18 or over lives have `0` in `ko_ika18y`, and **dividing by zero** is not possible. So for each analysis, we only want the cells that have a real value (`0` or more) **and** at least one adult living there. See *Data preparation* in [Theory 3](3_Theory.md#data-preparation) for more background.
 
 3. **Make a copy to work in.** Never edit your original data. Right-click the grid layer > *Export* > *Save Features As…* and save it as a new shapefile with an informative name (for example `grid_cleaned.shp`) in your exercise folder. Use this copy for the rest of the exercise.
 
@@ -134,7 +134,7 @@ A count like "40 people without further education" means little on its own: 40 o
 
 ### 1.4 Quantiles and reclassification
 
-Our proportion fields are useful, but we want to know which cells are **among the lowest-educated and lowest-income in the region**. For that, we divide the cells into **quantiles**: classes that each contain the same number of cells. With four classes, the quantiles are called **quartiles**: each holds a quarter of the cells. See the section *Data classification* in [Theory 3](3_Theory.md) for what quantiles are and how they compare to other classification methods.
+Our proportion fields are useful, but we want to know which cells are **among the lowest-educated and lowest-income in the region**. For that, we divide the cells into **quantiles**: classes that each contain the same number of cells. With four classes, the quantiles are called **quartiles**: each holds a quarter of the cells. See *Data classification* in [Theory 3](3_Theory.md#data-classification) for what quantiles are and how they compare to other classification methods.
 
 1. **Find the class boundaries for education.** Open the layer's *Properties* > *Symbology*, choose **Graduated**, and select your education proportion field as the *Value*. Set the *Mode* to **Equal Count (Quantile)**, set the number of *Classes* to `4` and press *Classify*. Write down the class boundaries: you will need them in the next step. For the education proportion they look something like this:
 
