@@ -2,6 +2,8 @@
 
 # Exercise 1: Crash Course
 
+![Example map: public transit boardings per km² in the small areas of Helsinki](../Assets/1_CrashCourse_Exercise/1_Exercise_cover.png)
+
 Based on work by Elias Willberg & Claudia Bergroth
 
 Made by Tuomas Väisänen, Sakari Sarjakoski, Rami Ratvio, Sara Todorovic, Paula Riipi, Tatu Leppämäki, Emil Ehnström, Sanna Kujala & Markus Jylhä for USP-303 at the Helsinki University. 
@@ -14,15 +16,16 @@ Made by Tuomas Väisänen, Sakari Sarjakoski, Rami Ratvio, Sara Todorovic, Paula
 
 **The aim of this exercise is to** get familiar with the QGIS software. The first exercises will introduce the QGIS graphical user interface (GUI) and its basic tools and features to create a foundation for the later exercises. After some basic introduction, you will create a **choropleth map** with the aim of showing the number of transit boardings in areas across Helsinki. A choropleth map is a type of map that uses colours to summarise the statistics within different spatial units. We recommend the excellent [Colorbrewer tool](https://colorbrewer2.org/) to help you choose palettes which match your data and the information you want to communicate.
 
-
-
-
 **By the end of this exercise, you will:**
 
 -   **Be familiar with QGIS’s user interface and basic functions**
 -   **Have an idea of what kind of data types GIS can process**
+-   **Be able to explore, calculate and select data in an attribute table**
+-   **Be able to combine two layers with a spatial join**
+-   **Be able to make a choropleth map and export it from a print layout**
 
-**Note:** If you have not yet downloaded QGIS, do so now from this link: <https://www.qgis.org/en/site/forusers/download.html
+> [!NOTE]
+> If you have not yet downloaded QGIS, do so now from this link: <https://www.qgis.org/download/>
 
 
 ## The basics of QGIS
@@ -31,7 +34,7 @@ Made by Tuomas Väisänen, Sakari Sarjakoski, Rami Ratvio, Sara Todorovic, Paula
 
 **Launch QGIS** and the QGIS graphical user interface (GUI) opens (Figure 1).
 
-![QGIS layout](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_layout.png)
+![QGIS layout](../Assets/1_CrashCourse_Exercise/QGIS_layout.png)
  1. Toolbars
  2. Layers list / Browser panel
  3. Map canvas
@@ -43,77 +46,91 @@ Start by setting the **default language** in QGIS to English (if it isn’t alre
 
 The state of a working session in QGIS is called a **project**. Similarly, to a e.g., a workspace in ArcGIS, a project is considered the ensemble of layers, projections, table relations and other properties, such as symbols and styles, of a specific session. 
 
-Remember to save your projects often to prevent work from being lost in case of a crash. 
+> [!IMPORTANT]
+> Project files do **not** contain the geospatial data, they merely contain information on where the program will find it. If you move the data or change its name, you have to tell QGIS where to find it again. Therefore, it is a good idea to have a folder for this course, and save the geospatial data you will use in subfolders for each exercise. 
 
-Also note that project files do not contain the geospatial data, they merely contain information on where the program will find it. If you move the data or change it's name, then you have to tell QGIS where to find it again. Therefore, it is a good idea to have a folder for this course, and save the geospatial data you will use in subfolders for each exercise. 
-
-![enter image description here](https://raw.githubusercontent.com/rowan8k/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_save_meme.jpg)
+![Meme about saving your QGIS project](../Assets/1_CrashCourse_Exercise/QGIS_save_meme.jpg)
 
 *Here are a few basic functions that are worth knowing before starting to play around with data and layers:*
 
-![Save icon](https://docs.qgis.org/3.28/en/_images/mActionFileSave.png) **Saving in QGIS**: You can save your project by clicking either the *save* ![](https://docs.qgis.org/3.28/en/_images/mActionFileSave.png) or the *save as* icon. You can also use the keyboard shortcut *Ctrl + S* (or *Command + S*) or go to *Project* \> *Save*. The file format of a project file is \*.qgs. 
+![Save icon](../Assets/QGIS_docs/mActionFileSave.png) **Saving in QGIS**: You can save your project by clicking either the *save* ![](../Assets/QGIS_docs/mActionFileSave.png) or the *save as* icon. You can also use the keyboard shortcut *Ctrl + S* (or *Command + S*) or go to *Project* \> *Save*. The file format of a project file is \*.qgz. 
 
-**Note**: GIS visualises datasets that are typically saved elsewhere. When you save a project file, you save the link to the layers you use, their symbology, the scale, and other map elements. Layers that you edit or create in QGIS are not saved when you save the project file - these need to be saved separately. Because QGIS saves the link to the data you use, if you move or rename this data, QGIS will no longer be able to find it, and you will need to tell QGIS where to find it again. 
+> [!WARNING]
+> Remember to save your projects often to prevent work from being lost in case of a crash. Layers that you edit or create in QGIS are **not** saved when you save the project file: these need to be saved separately.
 
-**Hint**: Save each project and its accompanying data in their own folder to keep things organized! A common source of error is not extracting a zip folder, or saving in some temporary location.  
+> [!TIP]
+> Save each project and its accompanying data in their own folder to keep things organized! A common source of error is not extracting a zip folder, or saving in some temporary location.  
 
-![](https://docs.qgis.org/3.28/en/_images/mActionFileNew.png) ![](https://docs.qgis.org/3.28/en/_images/mActionFileOpen.png) **Creating and opening a project in QGIS:** If you want to start a new project, you can click on the *New* icon ![](https://docs.qgis.org/3.28/en/_images/mActionFileNew.png) with a blank page, or alternatively go to *Project* \> *New* or use the keyboard shortcut *Ctrl + N* (or Command + N). To open an already existing project, click on the folder-like *Open* icon ![](https://docs.qgis.org/3.28/en/_images/mActionFileOpen.png) to pick up where you left off.
+![](../Assets/QGIS_docs/mActionFileNew.png) ![](../Assets/QGIS_docs/mActionFileOpen.png) **Creating and opening a project in QGIS:** If you want to start a new project, you can click on the *New* icon ![](../Assets/QGIS_docs/mActionFileNew.png) with a blank page, or alternatively go to *Project* \> *New* or use the keyboard shortcut *Ctrl + N* (or Command + N). To open an already existing project, click on the folder-like *Open* icon ![](../Assets/QGIS_docs/mActionFileOpen.png) to pick up where you left off.
 
-**Changing the coordinate system of a project in QGIS:** You can see the current coordinate system of the project in the status bar in the lower right corner. ![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_project_CRS.PNG) You can change the coordinate system by clicking on the sign and selecting a new coordinate system from the list in the project properties window that pops open. You can access the same window also by going to *Project* \> *Properties* \> *CRS*. The default coordinate system in QGIS is set automatically to EPSG:4326 (WGS 84). You can change the default if you wish by going to *Settings* \> *Options* \> *CRS*. The data used in this course will mostly be in EPSG 3067 (ETRS-TM35FIN), which is the standard for nationwide data in Finland. 
+**Changing the coordinate system of a project in QGIS:** You can see the current coordinate system of the project in the status bar in the lower right corner. ![](../Assets/1_CrashCourse_Exercise/QGIS_project_CRS.PNG) You can change the coordinate system by clicking on it and selecting a new coordinate system from the list in the project properties window that pops open. You can access the same window also by going to *Project* \> *Properties* \> *CRS*. A new project takes the coordinate system of the first layer you add to it. The data used in this course will mostly be in EPSG:3067 (ETRS-TM35FIN), which is the standard for nationwide data in Finland. 
 
-(QGIS supports ‘**on the fly**’ (**OTF**) coordinate system transformation for both vector and raster layers. This means that the program will automatically draw the layers to match the coordinate system defined for the map canvas, if a transformation formula is available.)
-
-Theory 2 talks more about projections and coordinate systems. 
+> [!NOTE]
+> QGIS supports ‘**on the fly**’ (**OTF**) coordinate system transformation for both vector and raster layers. This means that the program will automatically draw the layers to match the coordinate system defined for the project, if a transformation formula is available. Theory 2 talks more about projections and coordinate systems.
 
 ### 1.1 Toolbars
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_toolbars.png)
+![QGIS toolbars](../Assets/1_CrashCourse_Exercise/QGIS_toolbars.png)
 
-Here is a brief introduction to the **basic toolbars** in QGIS. The toolbars can be toggled in *View* \> *Toolbars* by ticking the boxes. If you can’t find a toolbar mentioned below, the toolbar might not be toggled on!
+Here is a brief introduction to the **basic toolbars** in QGIS. The toolbars can be toggled in *View* \> *Toolbars* by ticking the boxes. 
+
+> [!TIP]
+> If you can’t find a toolbar mentioned below, the toolbar might not be toggled on!
 
 The **Map Navigation toolbar** lets you zoom and pan the map view.
 
-![Map navigation toolbar](https://raw.githubusercontent.com/rowan8k/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_map_navigation_toolbar.PNG)
+![Map navigation toolbar](../Assets/1_CrashCourse_Exercise/QGIS_map_navigation_toolbar.PNG)
 
 The **Attributes toolbar** includes some of the most common tools that enable for example **selecting** and **deselecting** features, **measuring lines** and getting access to the **attribute table** and **field calculator**.
 
-![Attributes toolbar](https://raw.githubusercontent.com/rowan8k/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_attributes_toolbar.PNG)
+![Attributes toolbar](../Assets/1_CrashCourse_Exercise/QGIS_attributes_toolbar.PNG)
 
- ![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_data_source_manager.png) **Adding data in QGIS:** The **Data Source Manager** offers a handy way to add a vector or raster layer. There are also special buttons for different kinds of database layers and interface services. The figure below offers a closer look at the Data Source Manager. Similar functionality can be found in *Layer* \> *Add Layer*.
+ ![](../Assets/1_CrashCourse_Exercise/QGIS_data_source_manager.png) **Adding data in QGIS:** The **Data Source Manager** offers a handy way to add a vector or raster layer. There are also special buttons for different kinds of database layers and interface services. The figure below offers a closer look at the Data Source Manager. Similar functionality can be found in *Layer* \> *Add Layer*.
 
-![Data Source Manager](https://docs.qgis.org/3.28/en/_images/datasource_manager.png)
+![Data Source Manager](../Assets/QGIS_docs/datasource_manager.png)
+
+*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
+
 If you want to create new empty layers, go to *Layer* \> *Create Layer*. You would use this, for example, if you're creating your own data. 
 
 ### 1.2 Panels
 
-**Panels** offer a single major function. Similarly, to toolbars, they can be toggled from *View* \> *Panels*. Below is an example of three panels (Browser, Layer Style and Statistics) on top of each other.
+**Panels** offer a single major function. Similarly, to toolbars, they can be toggled from *View* \> *Panels*.
 
 The ***Browser panel*** is a tool for browsing, searching, inspecting, copying and loading QGIS resources. Using the Browser panel you can locate, inspect and add data. 
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_browser_panel.png)
+![Browser panel](../Assets/1_CrashCourse_Exercise/QGIS_browser_panel.png)
 
-The ***Layer panel*** lists all the layers in the project and helps you manage their visibility and shape the map. You can access the layers by right clicking them, and toggle their visibility by toggling the check box in the layer panel. 
+The ***Layers panel*** lists all the layers in the project and helps you manage their visibility and shape the map. You can access the layer options by right clicking them, and toggle their visibility with the check box in the Layers panel. 
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_layer_panel.png)
+![Layers panel](../Assets/1_CrashCourse_Exercise/QGIS_layer_panel.png)
 
-The ***Processing Toolbox*** shows the list of all available **algorithms** grouped in different blocks. This is where you will find most of the tools we will be using on this course. If you ever want to do something and you're wondering if it is available in QGIS, this is a good place to start! You can add the *Processing Toolbox* to your view by going to *View* > *Panels* > *Processing Toolbox*.
+The ***Processing Toolbox*** shows the list of all available **algorithms** grouped in different blocks. This is where you will find most of the tools we will be using on this course. You can add the *Processing Toolbox* to your view by going to *View* > *Panels* > *Processing Toolbox*.
 
-![](https://docs.qgis.org/3.4/en/_images/toolbox3.png)
+> [!TIP]
+> If you ever want to do something and you're wondering if it is available in QGIS, the Processing Toolbox search bar is a good place to start!
+
+![Processing Toolbox](../Assets/QGIS_docs/toolbox.png)
+
+*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
 
 ### 1.3 Plugins
 
-Only a fraction of all the possible tools and functions are visible in the default view of QGIS as a lot of functionality is done via **plugins**. You can manage plugins in the QGIS plugin manager: select *Plugins* \> *Manage and install plugins*. Here you can see what plugins are already installed to your repository and install new or update/uninstall current plugins. In some rare cases, you may not be able to find a tool for an exercise because it was not included in your installation. Plugins is a good place to look for it.
+Only a fraction of all the possible tools and functions are visible in the default view of QGIS as a lot of functionality is done via **plugins**. You can manage plugins in the QGIS plugin manager: select *Plugins* \> *Manage and Install Plugins*. Here you can see what plugins are already installed and install new or update/uninstall current plugins. In some rare cases, you may not be able to find a tool for an exercise because it was not included in your installation. Plugins is a good place to look for it.
 
-![Plugins](https://docs.qgis.org/3.28/en/_images/plugin_details.png)
+![Plugins](../Assets/QGIS_docs/plugins_all.png)
+
+*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
 
 Let’s download a very handy plugin called **QuickMapServices**, which gives access to a wide selection of background maps.
 
-1.  Select *Plugins* \> *Manage*
+1.  Select *Plugins* \> *Manage and Install Plugins*
 2.  Select *All* on the left menu and type “QuickMapServices” in the search bar
-3.  Select the QuickMapServices plugin and *Install the plugin*
+3.  Select the QuickMapServices plugin and *Install Plugin*
 4.  You can find the newly installed plugin in the main QGIS window under *Web* \> *QuickMapServices*
 
-(Hungry for more? Further reading on plugins in the QGIS manual: <https://docs.qgis.org/3.22/en/docs/user_manual/plugins/index.html>)
+> [!NOTE]
+> Hungry for more? Further reading on plugins in the QGIS manual: <https://docs.qgis.org/latest/en/docs/user_manual/plugins/index.html>
 
 
 
@@ -121,295 +138,245 @@ Let’s download a very handy plugin called **QuickMapServices**, which gives ac
 
 ### 2.1 Add and explore data
 
-In this warm up exercise, we will be looking at the transit boardings in the Helsinki metropolitan area. You will be creating a choropleth map that shows the number of boardings per area per day.
+In this warm-up exercise you will look at public transit boardings in Helsinki and create a choropleth map of the number of boardings per km² per area.
 
-1. In order to get a proper touch of QGIS and how the different tools work, we will of course need data. Download 1_Exercise_data.zip from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract the contents from the zip. 
+1. **Download the data.** Download `1_Exercise_data.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and **extract** it. 
 
-2. Open the Data Source Manager (see 1.1)
-	- Select *Vector* from the menu
-	- Press the “…” button next to the *Vector Dataset(s)* field
-	- Navigate to the folder where you saved the data for this practical and select the following files from the folder (Click + Ctrl to select multiple items):
-    		- Helsinki_small_areas.shp
-    		- Helsinki_Municipality.shp
-    		- HSL_helsinki_stops.shp
-    		- Waterbodies.shp
-	- Press *Open*
-	- Press *Add*
+2. **Add the data.** Open the Data Source Manager (see 1.1), select *Vector*, press the “…” button next to *Vector Dataset(s)*, and select these files from the extracted folder (Ctrl + click to select several):
+	- `Helsinki_small_areas.shp`
+	- `Helsinki_Municipality.shp`
+	- `HSL_Helsinki_stops.shp`
+	- `Waterbodies.shp`
 
-These data sets are all downloaded from Paituli and Helsinki Region Infoshare data and map services, the data itself is produced by numerous entities (National Land Survey, Helsinki Regional Transport and the City of Helsinki). 
+	Press *Open* and then *Add*.
 
-The shapefiles should now appear on the map canvas. Once you add the layers, the program should automatically change the project’s coordinate system to EPSG:3067, or more commonly known as the ETRS89-TM35FIN (Transverse-Mercator) coordinate reference system, which is a system for projecting spatial data in Finland.
+> [!NOTE]
+> **Why are there several files with the same name?** These layers are stored as **shapefiles**, a common vector format that is really a set of files sharing one name. You only add the `.shp` file in QGIS, but the others must stay next to it in the same folder:
+> - `.shp`: the geometry (the shapes themselves)
+> - `.shx`: an index that links the shapes to their attributes
+> - `.dbf`: the attribute table
+> - `.prj`: the coordinate reference system
+> - `.qpj` / `.cpg`: extra CRS and character encoding information (optional)
+>
+> If you copy or move a shapefile, always move **all** of its files together.
 
-For a start, take your time to move around and get acquainted with the basic tools in QGIS. Try panning around and zooming in and out in the map view. If your layers “get lost” by mistake when zooming, simply right click on the layer in the layers panel you want to retrieve and select *Zoom to layer*.
+The data comes from the Paituli and Helsinki Region Infoshare services, and is produced by the National Land Survey of Finland, Helsinki Regional Transport (HSL) and the City of Helsinki. 
 
-**Whilst moving around, try out the following two tools:**
+The layers now appear on the map canvas. Check the project’s coordinate system in the status bar: it is taken from the first layer you added. This data uses both EPSG:3067 (ETRS-TM35FIN) and EPSG:3879 (ETRS-GK25FIN), both common Finnish coordinate systems, and QGIS reprojects the layers on the fly so that they line up.
 
-![](https://docs.qgis.org/3.28/en/_images/mActionIdentify.png) The **Identify Features** tool is essentially an info-tool that identifies the object(s) selected with it and lists the attribute data available for all the layers in that particular location. If you only want to look at information from a specific layer, use the drop-down menu to specify the layer you want to examine.
+Take some time to pan and zoom around the map. If a layer “gets lost”, right-click it in the Layers panel and select *Zoom to Layer(s)* ![](../Assets/QGIS_docs/mActionZoomToLayer.png). Also try these two tools:
 
-![](https://docs.qgis.org/3.28/en/_images/mActionMeasure.png) The **measure** tool can be used to make simple distance and area calculations on the map, as well as for measuring angles. The tool can calculate both the length of single line segments and the sum of all drawn lines. The measurement unit can be changed from the tool options.
+- ![](../Assets/QGIS_docs/mActionIdentify.png) **Identify Features** shows the attributes of the feature you click on. Use the drop-down menu to choose which layer(s) to identify.
+- ![](../Assets/QGIS_docs/mActionMeasure.png) **Measure** measures distances, areas and angles on the map. The measurement unit can be changed in the tool options.
 
-3. Managing the **layers** is key in GIS. Right now, the added layers are arbitrarily symbolized and ordered, and do not come out very useful or informative. Thus, we need to get our hands dirty.
-	- Start by **changing the order of the layers** by dragging them in the layers panel on the left side of the map view. What do you think could be a good order? For example, the order can be as follows from top to bottom: HSL_Helsinki_stops, Waterbodies, Helsinki_small_areas and Helsinki_Municipality.
- 	- You can also **change the visibility of the layers** by checking or unchecking the tick boxes next to the layer name or by adjusting **transparency**. The latter can be done under the *Style* tab in the *Layer properties* window, which can be accessed by right-clicking on the layer name and selecting *Properties*. This is also where you can change other style properties such as **symbol size and color**, **layer rendering** or create e.g. **choropleth maps** (we will look into these in more detail later on).
+3. **Order the layers.** Managing the **layers** is key in GIS. Right now, the added layers are arbitrarily symbolized and ordered. 
+	- **Change the order of the layers** by dragging them in the Layers panel. What do you think could be a good order? For example, from top to bottom: HSL_Helsinki_stops, Waterbodies, Helsinki_small_areas and Helsinki_Municipality.
+ 	- **Change the visibility of the layers** with the tick boxes next to the layer names, or by adjusting their **opacity** in the *Layer Properties* window (right-click the layer > *Properties*).
  
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_layers.png)
- In addition to editing a layer’s style properties, the Layer properties window can also be used for e.g. examining the **layer’s general information** such as its coordinate system and source, adding **labels** to the map as well as managing **joins** and layer **metadata**.
+![The Layers panel](../Assets/1_CrashCourse_Exercise/QGIS_layers.png)
 
-4. Next, we want to **change the styles and the symbology of the layers**. You can navigate back to the *Symbology* tab in the *Layer Properties* window. The window looks slightly different depending on whether we have a raster or vector file, and what feature type is in question. You can see this for instance by comparing the style tabs of the HSL Stops (point feature) and Waterbodies (polygon feature) layers.
-	- Open the *symbology* properties for the Waterbodies layer
-	- Apart from the color fill and a few ready-made styles, the main view does not offer very sophisticated visualizing options, so it is suggested to click on the *Simple fill*
-	- Press the *Fill color* button and change the color of the layer to blue
-	- If you want a transparent fill, change the *Opacity* under the *Fill color* section
-	- Once you are satisfied with the layer styles, press *Apply* and *OK*
+The *Layer Properties* window has tabs on the left side for the different properties of a layer. This is where you change the **style** (*Symbology*), add **labels**, check the layer’s **coordinate system and source** (*Information* and *Source*), and manage **joins** and **metadata**.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_symbology1.png)
+![The Layer Properties window with the Symbology tab open](../Assets/QGIS_docs/layer_properties_style.png)
 
- 5. It is also possible to **visualize the layers based on the information stored in the attribute table**. This can be done by selecting Categorized or Graduated instead of Single Symbol from the dropdown menu on the top of the page.	
-	
-	- Open the HSL_Helsinki_stops layer symbology
-	- Choose *Graduated* from the dropdown menu
-	- Choose "Boardings" as the value from which the data is gathered
-	- Click *Classify* to add data classification
-	- Set the *Mode* to *Natural breaks (Jenks)* and press *Classify* again to update the classes
-	- Select a fitting *Color ramp* from the drop-down menu
+*Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
+
+4. **Style the layers.** Open the *Symbology* tab in the *Layer Properties* window. The window looks slightly different for raster and vector layers, and for points, lines and polygons. Compare, for example, the HSL_Helsinki_stops (points) and Waterbodies (polygons) layers.
+	- Open the *Symbology* tab of the Waterbodies layer
+	- Click *Simple fill* to see all the styling options
+	- Press the *Fill color* button and change the colour of the layer to blue
+	- If you want a transparent fill, change the *Opacity*
 	- Press *Apply* and *OK*
 
+![Symbology settings for a polygon layer](../Assets/1_CrashCourse_Exercise/QGIS_symbology1.png)
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_symbology2.png)
-
-
-**Now, using the previous tips and tricks as your support, change the styles of all the layers in the project.** Keep in mind what was discussed in the theory before - e.g. could a colourblind person read this map?
-
-6. Next, we shall move the focus from visualization to the **actual data**. Start by examining what data is included in the project and what information is stored in the layers by right clicking on the layer name and selecting *Open Attribute Table*.
-	- Open the *attribute table* of the layer called Helsinki_small_areas. Take a moment to examine the table, what can you see?
-		- The attribute table is similar to data in excel, in a sense that it's data in a table on which you can perform calculations on. The main difference is that in GIS each row corresponds to a spatial feature. 
-		- As you can see, the file consists of a list of the small-sized areas within the city of Helsinki with their corresponding codes and creation dates but little else. Next, we are going to calculate the area for each small area of Helsinki. 
-	- In the *attribute table*, toggle *Editing mode* ![](https://docs.qgis.org/3.28/en/_images/mActionToggleEditing.png) and then click on the *Field Calculator* button ![](https://docs.qgis.org/3.28/en/_images/mActionCalculateField.png)
- 
- 7. Now we’ll **write an expression that calculates the area of each small area of Helsinki in square kilometers**. On the right side of the Expression window is a list of drop-down menus.
-	- Open the *Geometry* drop-down menu
-	- Double-click the *\$area* expression (you can also type *\$area* in the blank *Expression window*)
-	- Just the *\$area* expression would calculate the area in square meters, but we want square kilometers. So we will divide it by 1 000 000. Click or type the division symbol (/), and type 1000000 after the division
-	- Set an informative *Output field name* (For example: Area_km2)
-	- Set the *Output field type* to *Decimal number (real)*, and *Output field length* to 10 and 2 (try the other options and look how this changes the preview value) 
-	- Click *OK*
-	- Finally, click the *Save Edits* button ![](https://docs.qgis.org/3.28/en/_images/mActionSaveEdits.png) and disable *Editing* mode ![](https://docs.qgis.org/3.28/en/_images/mActionToggleEditing.png) to make the changes permanent
-
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/1_CrashCourse_exercise_expression.png)
-
- 8. **Using the field we just created in the attribute table, explore the small areas of Helsinki**. By clicking on attribute table columns, you can sort the data. Which is the tiniest? How about the largest? By clicking on the attribute table on a certain row, for instance Viikki, you select that area and highlight in the map view. You can also select features with expression. Click open *Select features by expression*. Alternatively you can find tools from the *Processing Toolbox*.
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_select_by_expression1.png)
-	- Open the *Field and Values* drop-down menu, which will show all the attribute fields
-	- Double-click on the area field you made earlier (Area_km2)
-	- Type "< 5" to the right of the field in the text field
-	- Click *Select features*
-	- Your selection now includes all the areas under 5 square kilometers in this layer, with selected features being  **highlighted on the map and attribute table**.
-	- Examples of other expressions include:
- 		- "Area_km2" = 5, select the features the area of which is exactly 5 square km
-   		- "Area_km2" > 2 AND "Area_km2" < 5, select the features the area of which is between 2 and 5 square kilometers  
-	- Close the *Select by expression* window and deselect all the features by clicking *Deselect all* ![](https://docs.qgis.org/3.28/en/_images/mActionDeselectAll.png)
-
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_select_by_expression.png)
-
-9. Next, we’re going to create and calculate another field into the Helsinki_small_areas attribute table using the HSL_Helsinki_stops point data. First open the *attribute table* of HSL_Helsinki_stops to familiarize yourself with its contents. The "Boardings" column depicts the number of boardings on stops in Helsinki on average per day. Say we want to learn where the areas are with the most boardings in Helsinki? We have the point locations of boardings and the outlines of the small areas, so we can combine them and find out **We will calculate and visualize the public transit passenger numbers per area for every Helsinki small area using an operation called a spatial join.** 
+ 5. **Style a layer by its attributes.** You can also **visualize a layer based on the values in its attribute table**, by choosing *Categorized* or *Graduated* instead of *Single Symbol* in the drop-down menu at the top.	
 	
-	- Check if the *Processing Toolbox* is active in the top right of the main QGIS window, if not open it by selecting *Processing* > *Toolbox* from the top of the window
-	- Type “Join attributes by location” into the search bar. Select the one that has (Summary) after it.
-		- Read the information about this function, what do you think it does? 
-		- This tool could look different to you depending on the version of your QGIS install. 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_join_attributes_by_location.png)
-	- The parameter window for the algorithm opens and here you have to specify what the algorithm does and with what data
-	- Set the following values:
-		- *Join to features in*: Helsinki_small_areas
-		- *Where the features*: HSL_Helsinki_stops
-		- *Geometric predicate*: contains (What do you think the other options mean?)
-		-  *Field to summarise*: Boardings
-		- *Summaries to calculate*: *Sum*
-		- *Discard records which could not be joined*: Yes
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_join_attributes_by_location1.png)
-	- Click *Run*
-	- A new temporary layer, Joined Layer, was created in the *Layers Panel* and by opening its *attribute table* you should see it’s similar to the Helsinki_small_areas *attribute table*, but with a new field, "Boardings_sum", which is the sum of all the passengers from every bus and train stop within that particular small area of Helsinki.
-	- Right-click the Joined Layer and select *Make permanent* to save the temporary scratch layer for further processing
-		- Temporary layers will be lost when closing QGIS and are best not used for further processing
-		- Make sure to save the data in your project folder when doing this! Double check the location, as QGIS sometimes does weird things and saves it somewhere else. 
-![](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/blob/master/Assets/5_Exercise/5_Exercise_icons_diagram.drawio.png?raw=true)
-	- Save the joined layer, with a sensible name (for example "Helsinki_small_areas_HSL"), and within the folder for your project you made earlier
+	- Open the *Symbology* tab of HSL_Helsinki_stops
+	- Choose *Graduated* and choose "Boardings" as the *Value*
+	- Click *Classify*
+	- Set the *Mode* to *Natural Breaks (Jenks)* and press *Classify* again to update the classes
+	- Select a fitting *Color ramp*
+	- Press *Apply* and *OK*
 
+![Graduated symbology settings](../Assets/1_CrashCourse_Exercise/QGIS_symbology2.png)
 
- 10.   **Now we’ll calculate yet another field** using the *field calculator* by dividing the number of passengers by the square kilometer area of the Helsinki small areas.
-- Calculate this field using the *Field calculator* (don’t forget to toggle editing mode): output field name should be informative e.g. “PassArea”
-- Set *Output field type* to decimal, Set output *field length* to 10 and *precision* to 2
-- Then you must enter the calculation into the Expression field, you can either use the drop-down menus (Fields and values) or simply type it in. The calculation should be similar to this (change if your fields are named differently): "Boardings_sum" / "Area_km2"
--  Click OK. Remember to *Save edits* and *Disable editing mode*.
+**Now, using the previous steps as your support, change the styles of all the layers in the project.** Keep in mind what was discussed in the theory: could a colourblind person read this map?
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_attribute_table.png)
+6. **Explore the attribute table.** Now we move the focus from visualization to the **actual data**. Right-click Helsinki_small_areas and select *Open Attribute Table*. Take a moment to examine the table, what can you see?
+	- The attribute table is similar to a spreadsheet: data in a table on which you can perform calculations. The main difference is that in GIS **each row corresponds to a spatial feature**. 
+	- The table lists the small areas of Helsinki with their codes and creation dates, but little else.
 
-11.  Head to the layer’s *symbology* tab and select **Graduated** from the drop-down menu. **Select the PassArea column as the data source and press Classify**. Try out different classification Modes. What are their differences and which do you think is best for this purpose? Choose which you think is best and visualize the data as desired (you can check ColorBrewer for ideas). You can edit the class bounds and the legend values manually by double clicking on them. Which areas are the most passenger heavy and which are not? Why?
+> [!WARNING]
+> **Do the names show strange characters** (for example `TÃ¶Ã¶lÃ¶` instead of `Töölö`)? The data was saved with a different character encoding than QGIS expects. Fix it by right-clicking the layer > *Properties* > *Source*, and setting *Data source encoding* to **ISO-8859-1**. Press *OK* and reopen the attribute table. Do this for both Helsinki_small_areas and HSL_Helsinki_stops.
+>
+> ![The Source tab with the Data source encoding setting](../Assets/QGIS_docs/vector_source_menu.png)
+>
+> *Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
+ 
+ 7. **Calculate the area of each small area in km².** We will add a new field to the attribute table with an **expression** in the *Field Calculator*.
+	- In the attribute table of Helsinki_small_areas, toggle *Editing mode* ![](../Assets/QGIS_docs/mActionToggleEditing.png) and click the *Field Calculator* button ![](../Assets/QGIS_docs/mActionCalculateField.png)
+	- Set an informative *Output field name*, for example `Area_km2`
+	- Set the *Output field type* to *Decimal number (real)*, and *Output field length* to 10 and *Precision* to 2 (try other options and see how the preview changes)
+	- Write the expression `$area / 1000000` in the *Expression* box. `$area` gives the area of each feature in square meters, so dividing it by 1 000 000 gives square kilometers.
+	- Click *OK*
+	- Click *Save Edits* ![](../Assets/QGIS_docs/mActionSaveEdits.png) and toggle *Editing mode* ![](../Assets/QGIS_docs/mActionToggleEditing.png) off
 
-12. Now it is time for the finishing touches. To make the map easier to interpret, we are going to **add labels** to it.
-	- Right-click the layer we just visualized and go to *Properties* > *Labels*
-	- Select *Single labels* from the drop-down menu to enable labeling
-	- Choose the column from the list that contains the area names (name_fi)
-	- You can edit the label placement and appearance, for example add a halo around it by selecting buffer in the lower section
+> [!TIP]
+> The list in the middle of the Field Calculator holds all the functions and fields you can use, for example `$area` under *Geometry*. Double-clicking an item adds it to the expression, but you can just as well **type the expression yourself**. Using the list is not required: it is mainly useful to discover what is available and to read the help text on the right.
+
+> [!IMPORTANT]
+> **Always save your edits and turn off editing mode.** Until you click *Save Edits*, the changes only exist in QGIS’s memory and are not written to the data file. If QGIS crashes or you close the project without saving, your new field is gone. Leaving editing mode on also makes it easy to change the data by accident.
+
+![Field Calculator with the area expression](../Assets/1_CrashCourse_Exercise/1_CrashCourse_exercise_expression.png)
+
+ 8. **Explore and select data.** Click a column header in the attribute table to sort by it. Which small area is the smallest? And the largest? Clicking the row number of a feature, for example Viikki, **selects** it and highlights it on the map.
+
+> [!TIP]
+> Use *Zoom Map to Selected Rows* ![](../Assets/QGIS_docs/mActionZoomToSelected.png) in the attribute table toolbar (or *View* > *Zoom to Selection* in the main window) to zoom the map to the features you have selected. This is a quick way to find a feature on the map.
+
+You can also **select features with an expression**. Open *Select Features Using an Expression* in the attribute table toolbar.
+
+![Select by expression button](../Assets/1_CrashCourse_Exercise/QGIS_select_by_expression1.png)
+
+- Open the *Fields and Values* group, which shows all the fields of the layer
+- Double-click the area field you made (`Area_km2`) and type `< 5` after it
+- Click *Select Features*: all the areas under 5 km² are now **highlighted on the map and in the attribute table**
+- Other example expressions:
+ 		- `"Area_km2" = 5` selects the areas of exactly 5 km²
+   		- `"Area_km2" > 2 AND "Area_km2" < 5` selects the areas between 2 and 5 km²
+- Close the window and click *Deselect All* ![](../Assets/QGIS_docs/mActionDeselectAll.png)
+
+![The Select by Expression window](../Assets/1_CrashCourse_Exercise/QGIS_select_by_expression.png)
+
+9. **Count the boardings per area with a spatial join.** Open the attribute table of HSL_Helsinki_stops. The "Boardings" field is the average number of boardings per day at each stop. We want to know **which areas have the most boardings**. We have the stop locations and the outlines of the areas, so we can combine the two with a **spatial join**: for each area we sum the boardings of all the stops inside it.
+	
+	- Open the *Processing Toolbox* (*Processing* > *Toolbox*) if it is not open yet
+	- Search for “Join attributes by location” and select the one that has **(Summary)** after it
+		- Read the description on the right: what do you think it does? 
+		- The tool can look slightly different depending on your QGIS version
+
+![Join attributes by location (summary) in the Processing Toolbox](../Assets/1_CrashCourse_Exercise/QGIS_join_attributes_by_location.png)
+
+- Set the following parameters:
+	- *Join to features in*: Helsinki_small_areas
+	- *Where the features*: **contain** (What do you think the other options mean?)
+	- *By comparing to*: HSL_Helsinki_stops
+	- *Fields to summarise*: Boardings
+	- *Summaries to calculate*: *sum*
+	- *Discard records which could not be joined*: ticked
+- Click *Run*
+
+![The parameters of Join attributes by location (summary)](../Assets/1_CrashCourse_Exercise/QGIS_join_attributes_by_location1.png)
+
+- A new layer called *Joined layer* appears in the Layers panel. Its attribute table is like that of Helsinki_small_areas, but with a new field, "Boardings_sum": the total daily boardings of all the stops within that area.
+
+> [!CAUTION]
+> *Joined layer* is a **temporary layer**, shown with the icon below. Temporary layers are lost when you close QGIS, and should not be used for further processing. Right-click the layer and select *Make Permanent*, and save it with a sensible name (for example `Helsinki_small_areas_HSL`) in your exercise folder. Double-check the location, as QGIS sometimes suggests another folder!
+>
+> ![Temporary layer icon](../Assets/5_Exercise/5_Exercise_icons_diagram.drawio.png)
+
+ 10. **Calculate the boardings per km².** Use the *Field Calculator* on the joined layer to divide the number of boardings by the area:
+	- Toggle *Editing mode* and open the *Field Calculator*
+	- *Output field name*: an informative name, for example `PassArea`
+	- *Output field type*: *Decimal number (real)*, *length* 10 and *precision* 2
+	- *Expression*: `"Boardings_sum" / "Area_km2"` (adjust if your fields are named differently)
+	- Click *OK*, then *Save Edits* and toggle *Editing mode* off
+
+![The attribute table with the new field](../Assets/1_CrashCourse_Exercise/QGIS_attribute_table.png)
+
+11. **Make the choropleth.** Open the *Symbology* tab of the joined layer, select **Graduated**, **select the PassArea field as the Value and press Classify**. Try out different classification *Modes*. How do they differ, and which do you think works best here? Choose one and pick a colour ramp (you can check [ColorBrewer](https://colorbrewer2.org/) for ideas). You can edit the class bounds and legend labels by double-clicking them. Which areas have the most boardings per km², and which the fewest? Why do you think that is?
+
+12. **Add labels.** To make the map easier to interpret, we will **label** the areas.
+	- Right-click the joined layer and go to *Properties* > *Labels*
+	- Select *Single Labels* from the drop-down menu
+	- As the *Value*, choose the field that contains the area names (`name_fi`)
+	- Change the label placement and appearance if you like, for example add a halo under *Buffer*
 
 ---
 
 ### 2.2 Creating a map output in QGIS
-The last phase of this practical will concentrate on creating a map output. In this case, we want a choropleth map of small areas, symbolised according to the number of boardings per unit area. **Hint** Think about what layers are important to communicate the result, and what layers you no longer need. A good map only contains the information required. Hide layers that show unnecessary information by unticking them in the layers window.
+The last phase of this practical is creating a map output: a choropleth map of the small areas, symbolised according to the number of boardings per km². 
 
-![enter image description here](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/1_CrashCouse_exercise_layout.png)
+> [!TIP]
+> Think about which layers are needed to communicate the result, and which you no longer need. A good map only contains the information required. Hide unnecessary layers by unticking them in the Layers panel.
 
-1. In QGIS, the map layout is done in a separate window called a **Print layout**. While the main window is for geospatial analysis, you can consider the layout window as more of a graphical editor. Press on the *New Print layout* button ![](https://docs.qgis.org/3.28/en/_images/mActionNewLayout.png) in the *File toolbar* or go to *Project* > *New print layout*. Give a name for the composer in the opening window, and an empty map window should appear on the screen.
+![Example of a map in the print layout](../Assets/1_CrashCourse_Exercise/1_CrashCouse_exercise_layout.png)
 
-2. The next step is to add the content to the screen. Press the *Add map* button ![](https://docs.qgis.org/3.28/en/_images/mActionNewMap.png) in the left side panel and drag from the corners to match the paper orientation. Now, you should see the same view as in the working view. If you want, you can change the paper orientation in the right-side *Composition panel* under the section *Paper and quality*.
+1. In QGIS, the map layout is made in a separate window called a **Print Layout**. While the main window is for geospatial analysis, you can see the layout window as a graphical editor. Press the *New Print Layout* button ![](../Assets/QGIS_docs/mActionNewLayout.png) or go to *Project* > *New Print Layout*, give the layout a name, and an empty page appears.
 
-	You can orientate in two ways in the composer: 
-- To move the window, select *Move item* ![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_move_item.png) or press the keyboard shortcut **V** and drag as desired 
-- To move the content on the map, select *Move item content* ![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/1_CrashCourse_Exercise/QGIS_move_item_content.png) or press the keyboard shortcut C and drag as desired 
+2. **Add the map.** Press *Add Map* ![](../Assets/QGIS_docs/mActionAddMap.png) in the toolbar on the left and drag a rectangle on the page. You should now see the same view as in the main window.
+	- **Page orientation and size**: right-click an empty part of the page and choose *Page Properties*. In the *Item Properties* panel on the right you can set the *Size* (for example A4) and *Orientation* (*Portrait* or *Landscape*).
 
-	***Hint**: If you are not satisfied with your layers for the final map, you can always go back to the main panel and adjust them while you are in the layout manager.*
-	NB! Remember, that **if you make changes in your working view, you need to press ***Refresh view*** ![](https://docs.qgis.org/3.28/en/_images/mActionRefresh.png) in order to see the changes in the print composer view!
+![Page properties](../Assets/QGIS_docs/page_properties.png)
 
-3. A proper map should always have at least these three elements: a **north arrow**, a **scale bar** and a **legend**. All of these can be found in QGIS under the Layout-tab or the left hand-side toolbar in the Print layout. Add the mentioned elements to your map and visualize them as desired.
+- **Moving around**: 
+	- *Move Item* ![](../Assets/1_CrashCourse_Exercise/QGIS_move_item.png) (shortcut **V**) moves the map frame itself on the page
+	- *Move Item Content* ![](../Assets/1_CrashCourse_Exercise/QGIS_move_item_content.png) (shortcut **C**) moves the map inside the frame
+- **Scale**: select the map, and in *Item Properties* > *Main Properties* type a value in *Scale* (for example `90000` for 1:90 000). A round number for the scale makes your scale bar easier to read. You can also scroll the mouse wheel while *Move Item Content* is active to zoom the map inside the frame.
+
+![The map item properties with the Scale setting](../Assets/QGIS_docs/map_mainproperties.png)
+
+*Images: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
+
+> [!NOTE]
+> If you are not satisfied with your layers, you can always go back to the main window and adjust them while the layout is open. Press *Refresh* ![](../Assets/QGIS_docs/mActionRefresh.png) in the layout to see the changes.
+
+3. **Add map elements.** Which elements a map needs depends on its purpose and audience. A map that the reader uses to measure distances or to find their way needs a **scale bar** and a **north arrow**; for a thematic map like this one, where north is up and the area is familiar, they may not be essential. In this exercise, add at least a **legend** and a **title**, plus your **name** (as required for submissions), and decide for yourself whether a scale bar, north arrow and data sources make your map clearer. You can find all of these under *Add Item* or in the toolbar on the left.
 		
-	- ![](https://docs.qgis.org/3.28/en/_images/mActionLabel.png) **Adding a label**: You can change the default text as well as the font and colors of the label from the Item properties window in the lower right corner.
-	- ![](https://docs.qgis.org/3.28/en/_images/mActionScaleBar.png) **Adding a scale bar**: Click where you want to add it and customize it as desired. The size and the colors can be modified from the right-side Item properties panel.
-	- ![](https://docs.qgis.org/3.28/en/_images/mActionAddLegend.png) **Adding a legend**: You probably have to modify the legend a bit so that it looks informative on the map. The modification can be done from the Item properties. 
-		-  *TIP: To remove unnecessary information from the legend of your map, make sure that the *Legend Items* drop down is set to *Manual*. Then remove (using the buttons with + and – symbols) and rename (by double-clicking on the title) items as you wish.*
+	- ![](../Assets/QGIS_docs/mActionLabel.png) **Label**: for the title, your name or the data sources. Change the text, font and colour in *Item Properties*.
+	- ![](../Assets/QGIS_docs/mActionScaleBar.png) **Scale bar**: click where you want to add it. Change its units, segments and style in *Item Properties*.
+	- ![](../Assets/QGIS_docs/mActionAddLegend.png) **Legend**: the default legend lists every layer, so you usually need to edit it in *Item Properties* (see the tip below).
+ 	- ![](../Assets/QGIS_docs/north_arrow.png) **North arrow**: click *Add North Arrow* and click on the layout. Pick another arrow style under *SVG Images* in *Item Properties*.
 
- 	- ![](https://docs.qgis.org/3.28/en/_images/north_arrow.png) **Adding a North arrow or an image**: To do this, press Add North Arrow and click on the layout. If you want to modify the look of the arrow, go to Item properties and open the Search directories tab (see the picture on the right). Click on the desired arrow.
+> [!TIP]
+> **Cleaning up the legend:** select the legend and, in *Item Properties* > *Legend Items*, switch the drop-down from *Automatic* to *Manual* (in older QGIS versions: untick *Auto update*). Now you can remove items with the ➖ button, and rename items by double-clicking them, for example to give the layer an informative title instead of a file name. Ticking *Only show items inside linked maps* hides layers that are not visible in the map.
+>
+> ![Legend Items settings](../Assets/QGIS_docs/legend_items.png)
+>
+> *Image: [QGIS Documentation](https://docs.qgis.org), CC BY-SA 3.0*
 
-4. Once you are satisfied with your map, **save the project** and go to *Layout* > *Export as image* to **save your layout as an image file**. If you want to adjust the export resolution (default is 300 dpi, higher value = higher resolution image and larger file size), you can do that prior to exporting from the Layout panel. **Save your map under your course folder and submit the finished map on Moodle.**
+4. **Export the map.** Once you are satisfied with your map, **save the project** and go to *Layout* > *Export as Image* to **save your layout as an image file**. You can set the export resolution in the *Layout* tab of the panel on the right (default 300 dpi: a higher value gives a sharper image and a larger file). **Save your map in your course folder and submit it on Moodle.**
 
-(Hungry for more? further reading on the print composer in the QGIS manual: https://docs.qgis.org/3.22/en/docs/user_manual/print_composer/index.html)
+> [!IMPORTANT]
+> **Always export your map instead of taking a screenshot.** An export has a fixed and higher resolution, includes exactly the page you designed, and keeps text and lines sharp when zoomed in or printed. A screenshot depends on your screen size and zoom level, is often blurry, and can cut off or include parts of the QGIS window.
 
+> [!NOTE]
+> Hungry for more? Further reading on print layouts in the QGIS manual: <https://docs.qgis.org/latest/en/docs/user_manual/print_layout/index.html>
 
+---
+
+## 3 Check your work before submitting
+
+Go through this list before you submit. If you can tick every box, your submission is complete.
+
+**Data and analysis**
+- [ ] The names in the attribute tables show `ä`, `ö` and `å` correctly
+- [ ] Helsinki_small_areas has an `Area_km2` field, and its values are realistic (most small areas are a few km², none are millions)
+- [ ] Your joined layer is saved as a permanent file in your exercise folder (no temporary layer icon in the Layers panel)
+- [ ] The joined layer has a field with the total boardings per area and a field with the boardings per km²
+- [ ] The central areas (for example Kamppi and Kluuvi) have among the highest boardings per km²
+
+**Map**
+- [ ] The map shows boardings **per km²**, not the total number of boardings
+- [ ] The colours go from light to dark (or follow another logical order), and the classes can be told apart, also by someone who is colourblind
+- [ ] The map has a title and a legend, and the legend has readable labels instead of file names like "Joined layer"
+- [ ] Only layers that help to tell the story are visible
+- [ ] Your name is on the map
+- [ ] The map was exported with *Export as Image* (not a screenshot) and is sharp when you zoom in
+
+## 4 Reflection
+
+Answer the following questions in your reflection. Short answers in your own words are enough: we are interested in what you understood, not in perfect wording.
+
+1. **Project and data:** What is the difference between a QGIS project file (`.qgz`) and the data files you added to it? What would happen if you moved the data folder after saving the project?
+2. **Data types:** The layers in this exercise contain points, polygons and (in the background) lines. Give an example of each type from the exercise, and one real-world feature that you would rather store as a raster. Why?
+3. **Shapefiles:** Why does one layer consist of several files, and what does the `.dbf` file contain?
+4. **Attribute table:** How is an attribute table different from a regular spreadsheet? Describe in your own words what the expression `$area / 1000000` did.
+5. **Spatial join:** Explain the spatial join you did in step 9 as if to a classmate who missed the exercise: which two layers did you combine, what was the spatial relationship, and what was the result?
+6. **Normalisation:** Why did we map boardings **per km²** instead of the total boardings per area? What could go wrong if you mapped the totals instead?
+7. **Map design:** Which classification mode and colours did you choose, and why? Which map elements did you add or leave out, and why?
+8. **Interpretation:** Which areas have the most boardings per km², and what do you think explains this?
+9. **Troubleshooting:** What was the most difficult or confusing step in this exercise, and how did you solve it?
 
 # Congratulations! You are now done with the first part of this course. How are you liking (Q)GIS so far?
- 
-<!--stackedit_data:
-eyJkaXNjdXNzaW9ucyI6eyJ5bmg1Ym9RaU9NVGlsWk1XIjp7In
-RleHQiOiIhW0NvdmVyIHBpY3R1cmVdKGh0dHBzOi8vcmF3Lmdp
-dGh1YnVzZXJjb250ZW50LmNvbS9yb3dhbjhrL2Z1bmRhbWVudG
-Fscy1vZi1naXMv4oCmIiwic3RhcnQiOjg1LCJlbmQiOjg1fSwi
-WkZVcTVSQURqMnZyM0VEeiI6eyJzdGFydCI6MTAzMzIsImVuZC
-I6MTAzNjAsInRleHQiOiIjIyMgMi4xIEFkZCBhbmQgZXhwbG9y
-ZSBkYXRhIn0sIkc4SzZ5Q21NZEVmMElzNGsiOnsic3RhcnQiOj
-ExMTk0LCJlbmQiOjExMzA5LCJ0ZXh0IjoiLSBIZWxzaW5raV9z
-bWFsbF9hcmVhcy5zaHBcbiAgICBcdFx0LSBIZWxzaW5raV9NdW
-5pY2lwYWxpdHkuc2hwXG4gICAgXHRcdC0gSFNMX2hlbHNpbuKA
-piJ9LCJ0Zkl5dWFyaTJBeXYzWDl1Ijp7InN0YXJ0IjoxMzYzNC
-wiZW5kIjoxMzk5NiwidGV4dCI6IlRoZSBsYXR0ZXIgY2FuIGJl
-IGRvbmUgdW5kZXIgdGhlICpTdHlsZSogdGFiIGluIHRoZSAqTG
-F5ZXIgcHJvcGVydGllcyogd2luZG93LOKApiJ9LCJIdFBGSVlH
-c09jYnZ3RHNPIjp7InN0YXJ0IjoxNjQ1MCwiZW5kIjoxNjcwMC
-widGV4dCI6IjYuIE5leHQsIHdlIHNoYWxsIG1vdmUgdGhlIGZv
-Y3VzIGZyb20gdmlzdWFsaXphdGlvbiB0byB0aGUgKiphY3R1YW
-wgZGF0YSoqLiBTdGHigKYifSwiYU9udURtV2JZaWhiYUJLMCI6
-eyJzdGFydCI6MTcyMDYsImVuZCI6MTc1MTYsInRleHQiOiJOZX
-h0LCB3ZSBhcmUgZ29pbmcgdG8gY2FsY3VsYXRlIHRoZSBhcmVh
-IGZvciBlYWNoIHNtYWxsIGFyZWEgb2YgSGVsc2lua2kuIFxuXH
-QtIEnigKYifSwiTzZidDJBdmRTbmlHWG5CVSI6eyJzdGFydCI6
-MTc1MjAsImVuZCI6MTc3MDcsInRleHQiOiI3LiBOb3cgd2XigJ
-lsbCAqKndyaXRlIGFuIGV4cHJlc3Npb24gdGhhdCBjYWxjdWxh
-dGVzIHRoZSBhcmVhIG9mIGVhY2ggc21hbGwgYXJlYeKApiJ9LC
-J2TFZ3NzByUnFvOXVtcUN3Ijp7InN0YXJ0IjoxODMxMywiZW5k
-IjoxODU0MCwidGV4dCI6IkZpbmFsbHksIGNsaWNrIHRoZSAqU2
-F2ZSBFZGl0cyogYnV0dG9uICFbXShodHRwczovL2RvY3MucWdp
-cy5vcmcvMy4yOC9lbi9faW1hZ2XigKYifSwiM3FxNTMzUFViTk
-M3UW95TCI6eyJzdGFydCI6MTg5MTksImVuZCI6MTkwNDQsInRl
-eHQiOiJCeSBjbGlja2luZyBvbiB0aGUgYXR0cmlidXRlIHRhYm
-xlIG9uIGEgY2VydGFpbiByb3csIGZvciBpbnN0YW5jZSBWaWlr
-a2ksIHlvdSBz4oCmIn0sInZzZUVPUmxGT1o4NW1uZloiOnsic3
-RhcnQiOjIwMzMxLCJlbmQiOjIxMDEzLCJ0ZXh0IjoiTmV4dCwg
-d2XigJlyZSBnb2luZyB0byBjcmVhdGUgYW5kIGNhbGN1bGF0ZS
-Bhbm90aGVyIGZpZWxkIGludG8gdGhlIEhlbHNpbmtpX3NtYWxs
-4oCmIn0sIjdkOWowWm9xVmNYNm5QeWgiOnsic3RhcnQiOjI2NT
-k5LCJlbmQiOjI2NzI1LCJ0ZXh0IjoiSWYgeW91IHdhbnQsIHlv
-dSBjYW4gY2hhbmdlIHRoZSBwYXBlciBvcmllbnRhdGlvbiBpbi
-B0aGUgcmlnaHQtc2lkZSAqQ29tcG9zaXRpb+KApiJ9LCJBYnMy
-QnNCOWpBdEhRODZ1Ijp7InN0YXJ0IjoyNzAyMywiZW5kIjoyNz
-I5MiwidGV4dCI6Ii0gVG8gbW92ZSB0aGUgY29udGVudCBvbiB0
-aGUgbWFwLCBzZWxlY3QgKk1vdmUgaXRlbSBjb250ZW50KiAhW1
-0oaHR0cHM6Ly9yYXcuZ2nigKYifSwiZnRFNlJ4Z3VpWGY1WXNu
-QiI6eyJzdGFydCI6Mjc2ODMsImVuZCI6Mjc5NzcsInRleHQiOi
-IzLiBBIHByb3BlciBtYXAgc2hvdWxkIGFsd2F5cyBoYXZlIGF0
-IGxlYXN0IHRoZXNlIHRocmVlIGVsZW1lbnRzOiBhICoqbm9ydG
-ggYXJy4oCmIn0sImNCcjZZQjhRczhVek1sT2MiOnsic3RhcnQi
-OjI4NjY3LCJlbmQiOjI4OTE3LCJ0ZXh0IjoiKlRJUDogVG8gcm
-Vtb3ZlIHVubmVjZXNzYXJ5IGluZm9ybWF0aW9uIGZyb20gdGhl
-IGxlZ2VuZCBvZiB5b3VyIG1hcCwgbWFrZSBzdXJl4oCmIn0sIn
-dRWFAyY2lGN0V6Q0pINWEiOnsic3RhcnQiOjI5MjQzLCJlbmQi
-OjI5NjUyLCJ0ZXh0IjoiNC4gT25jZSB5b3UgYXJlIHNhdGlzZm
-llZCB3aXRoIHlvdXIgbWFwLCAqKnNhdmUgdGhlIHByb2plY3Qq
-KiBhbmQgZ28gdG8gKkxheW91dOKApiJ9fSwiY29tbWVudHMiOn
-siNTdMWGpTekhzemFIY2hKVSI6eyJkaXNjdXNzaW9uSWQiOiJ5
-bmg1Ym9RaU9NVGlsWk1XIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLC
-J0ZXh0IjoiVXBkYXRlIGNvdmVyIHBpY3R1cmUiLCJjcmVhdGVk
-IjoxNjg1OTQzNTg3MzU4fSwiRTlCTmZvaUFtOFNqUXZKRiI6ey
-JkaXNjdXNzaW9uSWQiOiJaRlVxNVJBRGoydnIzRUR6Iiwic3Vi
-IjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiSSBmZWVsIGxpa2UgdG
-hpcyBjb3VsZCBiZSB3cml0dGVuIG1vcmUgY29uY2lzZWx5LCBt
-YXliZSB1c2UgQUkgdG8gZG8gdGhpcy4iLCJjcmVhdGVkIjoxNz
-kxODA3NTEwMjcwfSwiTUZINWFPeDllRTQ5Qkw4VCI6eyJkaXNj
-dXNzaW9uSWQiOiJHOEs2eUNtTWRFZjBJczRrIiwic3ViIjoiZ2
-g6NDAzMDQ3ODgiLCJ0ZXh0IjoiQ2hlY2sgaWYgdGhlcmUgaXMg
-dGFsayBldmVyIGFib3V0IHdoeSB0aGVyZSdzIG11bHRpcGxlIG
-ZpbGVzIHdpdGggdGhlIHNhbWUgbmFtZSBidXQgZGlmZmVyZW50
-IGV4dGVuc2lvbnMsIGlmIG5vdCwgZXhwbGFpbiB0aGF0LiIsIm
-NyZWF0ZWQiOjE3OTE4MDc2MDc1OTF9LCJJd1hZTWdxTEhRalNx
-Z0NKIjp7ImRpc2N1c3Npb25JZCI6InRmSXl1YXJpMkF5djNYOX
-UiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJBZGQgYSBw
-aWN0dXJlIHRvIHRoaXMuIiwiY3JlYXRlZCI6MTc5MTk1OTMyMT
-QyNn0sImhoUGRiQU1UVGFpRTJYanciOnsiZGlzY3Vzc2lvbklk
-IjoiSHRQRklZR3NPY2J2d0RzTyIsInN1YiI6ImdoOjQwMzA0Nz
-g4IiwidGV4dCI6IkFkZCBmaXggb24gZW5jb2RpbmcgKHByb3Bl
-cnRpZXMgPiBzb3VyY2UgPiBJU08gODg1OS0xKSIsImNyZWF0ZW
-QiOjE3OTE5NjAyMDEwMTZ9LCJyemh1OFkxcmt4VDVpYWZxIjp7
-ImRpc2N1c3Npb25JZCI6ImFPbnVEbVdiWWloYmFCSzAiLCJzdW
-IiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJUaGlzIG1pZ2h0IGJl
-IGluIHRoZSB3cm9uZyBwbGFjZT8iLCJjcmVhdGVkIjoxNzkxOT
-YwMzA4MDUwfSwiV1JGU0VuR3RhaFV1YkdCeiI6eyJkaXNjdXNz
-aW9uSWQiOiJPNmJ0MkF2ZFNuaUdYbkJVIiwic3ViIjoiZ2g6ND
-AzMDQ3ODgiLCJ0ZXh0IjoiQWRkIGFuIGV4cGxhbmF0aW9uIHRo
-YXQgdGhlIHVzZSBvZiB0aGUgZHJvcCBkb3duIG1lbnUgaXMgbm
-90IGVzc2VudGlhbC4iLCJjcmVhdGVkIjoxNzkxOTYwMzc0MTE4
-fSwiT3FkNjFHc256bDFZWlBpTCI6eyJkaXNjdXNzaW9uSWQiOi
-J2TFZ3NzByUnFvOXVtcUN3Iiwic3ViIjoiZ2g6NDAzMDQ3ODgi
-LCJ0ZXh0IjoiQWRkIGEgbm90ZSBvbiB3aHkgdGhpcyBpcyBpbX
-BvcnRhbnQiLCJjcmVhdGVkIjoxNzkxOTYwNTk3OTk0fSwiU0VD
-WjVvQlNXeEVUM0RLNCI6eyJkaXNjdXNzaW9uSWQiOiIzcXE1Mz
-NQVWJOQzdRb3lMIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0
-IjoiQWRkIGEgbm90ZSBvbiB6b29tIHRvIHNlbGVjdGlvbiBmdW
-5jdGlvbmFsaXR5IiwiY3JlYXRlZCI6MTc5MTk2MDY3MDAyOH0s
-IkppbFZBRk5WeGw3cWFjYVQiOnsiZGlzY3Vzc2lvbklkIjoidn
-NlRU9SbEZPWjg1bW5mWiIsInN1YiI6ImdoOjQwMzA0Nzg4Iiwi
-dGV4dCI6Ik1ha2UgdGhpcyBlYXNpZXIgdG8gcmVhZCwgbGVzcy
-BvZiBhIGJpZyBibG9jayBvZiB0ZXh0IiwiY3JlYXRlZCI6MTc5
-MTk2MTE4MjYzN30sIlhmeVB1Nk16NGkwRnZPYTYiOnsiZGlzY3
-Vzc2lvbklkIjoiN2Q5ajBab3FWY1g2blB5aCIsInN1YiI6Imdo
-OjQwMzA0Nzg4IiwidGV4dCI6IkZpeCB0aGlzIGluc3RydWN0aW
-9uIiwiY3JlYXRlZCI6MTc5MTk2MjUwMDI1OX0sIlMxcURUQjlV
-cWtVMmUwNWIiOnsiZGlzY3Vzc2lvbklkIjoiQWJzMkJzQjlqQX
-RIUTg2dSIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFk
-ZCBpbnN0cnVjdGlvbiBvbiBob3cgdG8gY2hhbmdlIHNjYWxlIi
-wiY3JlYXRlZCI6MTc5MTk2MjUzMDgzMH0sIlkxMU5tSzBoMm9L
-bEFSTjgiOnsiZGlzY3Vzc2lvbklkIjoiZnRFNlJ4Z3VpWGY1WX
-NuQiIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkZpeCB0
-aGlzLCBub3QgZXZlcnkgbWFwIG5lZWRzIHRoZXNlIiwiY3JlYX
-RlZCI6MTc5MTk2MjYwMDg5NH0sIlE4V3c2NDQ2UEEwWXdyR0ci
-OnsiZGlzY3Vzc2lvbklkIjoiY0JyNllCOFFzOFV6TWxPYyIsIn
-N1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IlVwZGF0ZSB0aGlz
-IiwiY3JlYXRlZCI6MTc5MTk2MjYzMTg3M30sImxwQzU3WEZZZm
-JqeE9jU1MiOnsiZGlzY3Vzc2lvbklkIjoid1FYUDJjaUY3RXpD
-Skg1YSIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFkZC
-BpbXBvcnRhbmNlIG9mIGV4cG9ydGluZyBpbnN0ZWFkIG9mIHNj
-cmVlbnNob3QgZm9yIGV4YW1wbGUiLCJjcmVhdGVkIjoxNzkxOT
-YyNjUyOTE4fX0sImhpc3RvcnkiOlstMTU2NTI3ODg1LC0yMDc3
-NzI0ODg0LC0xNjkxNzQ4NTcyLC03NjkxNjA3NzksNjY4MzYxMj
-czLDExMDg3NDU1Miw0NzM2MTg1NjIsLTU0Njg1MjQ5MCwxOTU0
-MjU5NjksNjk0NDczNjczLC0xOTcwODMxNjIwLDQzNDc4Mjg4NC
-wxMjA0NzYwMTc2LDExNzc1NDY2NTcsOTYwNzIzNzIxLC0xMTUw
-MzgyMjMyLC0xMDUwODE1OTIwLDE1MDkzMjYzMDcsMjE3NDg3OT
-ksMTU0NjkzOTA4NF19
--->
