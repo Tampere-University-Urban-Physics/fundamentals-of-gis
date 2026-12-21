@@ -42,6 +42,8 @@ PPDAC is a problem-solving framework commonly used in data analysis and decision
 
 ![The PPDAC cycle: Problem, Plan, Data, Analysis, Conclusion](../Assets/1_CrashCourse_Theory/GIS_PPDAC_v2.drawio.png)
 
+*Figure 1. The PPDAC cycle: Problem, Plan, Data, Analysis, Conclusion.*
+
 By following the PPDAC framework, you can ensure a structured and systematic approach to problem-solving within the GIS domain. It helps in organising your thoughts, guiding your analysis, and ensuring that your conclusions are based on robust data analysis.
 
 ## Spatial data
@@ -49,11 +51,15 @@ Spatial data refers to **information that is associated with specific locations 
 
 ![The same landscape shown in the real world, as vector data and as raster data](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_vector_vs_raster.png)
 
+*Figure 2. The same landscape shown in the real world, as vector data and as raster data.*
+
 ### Vector data
 
 **Vector data** represents real-world features within the GIS environment. A feature is anything you can see on the landscape. Imagine you are standing on top of a hill. Looking down, you can see houses, roads, trees, rivers, and so on. Each one of these things would be a **feature** when we represent it in a GIS application. Vector features have **attributes**, which consist of text or numerical information that **describes** the features[^1]: how many people live in a building, how tall a tree is, or what the speed limit on a road is.
 
 ![Left: a landscape seen from a hill, with attributes for a building, a tree, a road, a river and a lake. Right: the same features stored as points, lines and polygons](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_vector_data.png)
+
+*Figure 3. Left: a landscape seen from a hill, with attributes for a building, a tree, a road, a river and a lake. Right: the same features stored as points, lines and polygons.*
 
 There are three types of vector data, and the figure above contains all of them:
 
@@ -75,6 +81,8 @@ Because vector data is stored as coordinates, it does not lose resolution when y
 **Raster data** represents the world as a **grid of cells** (also called *pixels*), like a sheet of graph paper laid over the landscape. Imagine you are standing on the same hill as in the last example. Rather than drawing separate features, you write down in every square of the grid what is there, for example the land cover (water, field, built-up area), or a measured value such as the elevation.
 
 ![Left: a land cover raster in which each cell holds one class. Middle: an elevation raster in which each cell holds a height value. Right: a zoom showing the values stored in the cells](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_raster_data.png)
+
+*Figure 4. Left: a land cover raster in which each cell holds one class. Middle: an elevation raster in which each cell holds a height value. Right: a zoom showing the values stored in the cells.*
 
 Key characteristics of raster data are:
 
@@ -104,50 +112,70 @@ A spatial query selects features based on their location or their spatial relati
 
 ![Spatial query: buildings that intersect a flood risk zone are selected](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_1_spatial_query.png)
 
+*Figure 5. Spatial query: buildings that intersect a flood risk zone are selected.*
+
 ### 2. Spatial overlay
 Overlay analysis combines two or more layers into a new layer, for example by keeping only the areas where they overlap (*intersection*), merging them (*union*), or removing one from the other (*difference*). Example: *Which land is zoned for housing but is not part of a protected nature area?* You will use overlay analysis in Exercises 4 and 5.
 
 ![Overlay: a housing zone minus protected nature areas](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_2_overlay.png)
+
+*Figure 6. Overlay: a housing zone minus protected nature areas.*
 
 ### 3. Buffer analysis
 A buffer creates a zone of a set distance around features. Example: *How many homes are within 500 m walking distance of a tram stop, and who would benefit from a new stop?* Buffers are often combined with a spatial query or overlay. You will use buffers in Exercise 4.
 
 ![Buffer: homes within 500 m of a tram stop](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_3_buffer.png)
 
+*Figure 7. Buffer: homes within 500 m of a tram stop.*
+
 ### 4. Network analysis
 Network analysis models movement along a network, such as streets, railways, or pipes. It includes finding the shortest or fastest route, *service areas* (everything that can be reached within a certain time), and the closest facility. Example: *What is the fastest route for an ambulance from the hospital to an accident, and which areas can an ambulance reach within 10 minutes?*
 
 ![Network analysis: the fastest route avoids congested streets](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_4_network.png)
+
+*Figure 8. Network analysis: the fastest route avoids congested streets.*
 
 ### 5. Spatial interpolation
 Interpolation estimates values at locations where nothing was measured, based on the values measured at nearby locations. It turns point measurements into a continuous surface (a raster). Example: *A city has only a few air quality measuring stations. What is the air quality in the neighbourhoods between them?* You will interpolate air quality data in Exercise 7.
 
 ![Spatial interpolation: a continuous surface estimated from seven measuring stations](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_5_interpolation.png)
 
+*Figure 9. Spatial interpolation: a continuous surface estimated from seven measuring stations.*
+
 ### 6. Hot spot analysis
 Hot spot analysis uses statistics to find clusters of high values (*hot spots*) or low values (*cold spots*) that are unlikely to be the result of chance. Example: *Where do bicycle accidents cluster, so that the city knows which junctions to make safer first?*
 
 ![Hot spot analysis: grid cells with statistically significant clusters of bicycle accidents](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_6_hotspot.png)
+
+*Figure 10. Hot spot analysis: grid cells with statistically significant clusters of bicycle accidents.*
 
 ### 7. Density analysis
 Density analysis calculates how many features (or how much of a value) there are per unit of area, often as a smooth surface called a *heatmap*. Unlike hot spot analysis, it shows *where* things are concentrated, but does not test whether this concentration is statistically significant. Example: *Where are restaurants concentrated in the city?* or *What is the population density per district?* You will make a heatmap with Kernel Density Estimation in Exercise 6.
 
 ![Density analysis: a heatmap of restaurant locations](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_7_density.png)
 
+*Figure 11. Density analysis: a heatmap of restaurant locations.*
+
 ### 8. Geocoding and geolocation
 Geocoding converts addresses or place names into coordinates, so that they can be shown on a map; *reverse geocoding* converts coordinates into an address. Geolocation means determining where something is in the real world, for example the position of a phone from GPS, Wi-Fi, or mobile network signals. Example: *A health centre has a list of patient addresses. Geocoding turns them into points, so that it can map how far patients travel.*
 
 ![Geocoding: a list of addresses becomes points on a map](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_8_geocoding.png)
+
+*Figure 12. Geocoding: a list of addresses becomes points on a map.*
 
 ### 9. Spatial regression
 Spatial regression explores how variables are related across space, taking into account that things that are close to each other tend to be more alike (*spatial autocorrelation*). It can be used to explain spatial patterns or to predict values. Example: *How do housing prices relate to the distance to the city centre, and how much extra do people pay to live near a lake?*
 
 ![Spatial regression: housing price per square metre against distance to the city centre](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_9_regression.png)
 
+*Figure 13. Spatial regression: housing price per square metre against distance to the city centre.*
+
 ### 10. Thematic mapping and cartography
 Thematic mapping presents data and analysis results as informative maps, charts, and graphs, so that readers can see spatial patterns at a glance. A common example is a *choropleth map*, in which areas are coloured by a value. Example: *Show the population density of each district for a city council meeting.* You will make a choropleth map in Exercise 1, and a map at the end of every exercise.
 
 ![Thematic map: a choropleth map of population density by district](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_analysis_10_thematic_map.png)
+
+*Figure 14. Thematic map: a choropleth map of population density by district.*
 
 These are some common GIS analysis types, but the field of GIS offers a vast range of analysis techniques and tools that can be tailored to specific needs and applications.
 
@@ -190,6 +218,8 @@ Another important thing to keep in mind is to **make your maps accessible to all
 
 ![QGIS preview mode simulating colour blindness](../Assets/1_CrashCourse_Theory/1_CrashCourse_theory_QGIS_color_blindness.png)
 
+*Figure 15. QGIS preview mode simulating colour blindness.*
+
 > [!TIP]
 > You can get colour advice for your maps from ColorBrewer: <https://colorbrewer2.org/>
 
@@ -198,6 +228,8 @@ Another important thing to keep in mind is to **make your maps accessible to all
 Below is an example of a (purposely made) bad map of air pollution across Great Britain. Have a look and try to list all the things that you think are bad about it.
 
 ![A purposely bad map of air pollution in Great Britain](../Assets/2_Theory/bad_map.png)
+
+*Figure 16. A purposely bad map of air pollution in Great Britain.*
 
 There's a lot going on there, and just by looking at it you may instinctively feel that it doesn't quite make sense. How many of these things did you notice?
 - It does not look good. Not at all.
@@ -213,6 +245,8 @@ We can do better than this. We can choose colours that are appropriate for the d
 Below is a (hopefully) improved version of our ugly map. Notice how the issues we identified have been corrected? Let's aim for good maps.
 
 ![An improved map of air pollution in Great Britain](../Assets/2_Theory/good_map.png)
+
+*Figure 17. An improved map of air pollution in Great Britain.*
 
 
 # Time to get your hands dirty! Move on to the [Crash Course exercise](1_Exercise.md) to get started with (Q)GIS
