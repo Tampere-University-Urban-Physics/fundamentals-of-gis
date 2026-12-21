@@ -4,386 +4,259 @@
 
 *Adapted from the EEB-313 course (Helsinki University) by Rowan van der Kaaden and Jonathon Taylor* 
 
-## OVERVIEW & PURPOSE
+> [!NOTE]
+> **Use of AI:** This material was revised in 2026 with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
 
-A key part of urban planning and geospatial analysis is identifying suitable locations for new developments. For example, you may want to look for suitable locations for schools by school level population and available land. If you work for a business, you may want to identify areas that could be good candidates to open a new store, by residents, their demographics, and connection to transport services. GIS can help support these decisions.
+## Overview & purpose
 
-The Ring Rail Line, also known as “Kehärata”, is a railway line that was opened in 2015 in the Helsinki capital region. The new rail route created a connection between Helsinki-Vantaa Airport and the Helsinki region commuter traffic network by joining the existing Vantaankoski and Main line branches. The approximately 18-kilometer-long Ring Rail line connects to the current rail network at the Vantaankoski and Hiekkaharju stations and the track between Viinikkala and Ruskeasanta goes in an underground tunnel.
+A key part of urban planning and geospatial analysis is identifying suitable locations for new developments. For example, when planning a new school, you may want to know how many school-age children live nearby and where there is free land to build on. If you work for a business, you may want to find areas that could be good candidates to open a new store, based on the residents, their demographics, and their connection to public transport. GIS can help support these decisions.
 
-For the 2015 opening, altogether five new stations were constructed at Leinelä, Helsinki-Vantaa Airport, Aviapolis, Kivistö and Vehkala. Reservations were also made for four additional stations at Petas, Viinikkala, Ruskeasanta and Lapinkylä to be built later in the second phase. Out of these, the Aviapolis and Airport stations are located underground. Similarly, the reserved stations of Ruskeasanta and Viinikkala would be located underground.
+The Ring Rail Line, also known as “Kehärata”, is a railway line that was opened in 2015 in the Helsinki capital region. The new rail route created a connection between Helsinki-Vantaa Airport and the Helsinki region commuter traffic network by joining the existing Vantaankoski and Main line branches. The approximately 18-kilometer-long Ring Rail Line connects to the existing rail network at the Vantaankoski and Hiekkaharju stations, and the track between Viinikkala and Ruskeasanta goes in an underground tunnel.
 
-The Ring Rail line improves the accessibility of the airport area and the suburbs along the route, cut down the journey times for over 12 million airport passengers per annum and it was also estimated to create employment for over 60 000 people.
+For the 2015 opening, altogether five new stations were constructed at Leinelä, Helsinki-Vantaa Airport, Aviapolis, Kivistö and Vehkala. Reservations were also made for four additional stations at Petas, Viinikkala, Ruskeasanta and Lapinkylä, to be built later in a second phase. Of these, the Aviapolis and Airport stations are located underground. Similarly, the reserved stations of Ruskeasanta and Viinikkala would be located underground.
 
-![](https://vayla.fi/documents/25230764/35593193/Keh%C3%A4rata_kartta.jpg/a9017019-18d8-4a4d-a601-88b08a32fe87?t=1451313857883)
-*Legend in English: Pintarata = Overground, Tunneli = tunnel, Asema = station, Asemavaraus = station reservation, Nykyiset asemat = Current stations, Hämeenlinnanväylän parannus = improvement of Hämeenlinnanväylä*
+The Ring Rail Line improves the accessibility of the airport area and the suburbs along the route, cuts down the journey times for over 12 million airport passengers per year, and was estimated to create employment for over 60 000 people.
 
-## OBJECTIVES
-This exercise consists of three main objectives:
-- Gather and prepare data of the ring rail line for processing
-- Use the gathered ring rail line data and provided data to answer questions about the impact of the ring rail line and the airport on the surrounding residents
-- Find an optimal location for a new Airport Hotel & Congress Center to the Helsinki-Vantaa Airport area based on accessibility
+<!-- TODO (Rowan): vayla.fi is blocked in Claude's environment, so this map could not be copied into the repo yet. Save it as Assets/4_Exercise/Keharata_map.jpg and change the link below to ../Assets/4_Exercise/Keharata_map.jpg -->
+![Map of the Ring Rail Line with its overground and tunnel sections, stations and station reservations](https://vayla.fi/documents/25230764/35593193/Keh%C3%A4rata_kartta.jpg/a9017019-18d8-4a4d-a601-88b08a32fe87?t=1451313857883)
+*Map: © Väylävirasto (Finnish Transport Infrastructure Agency). Legend in English: Pintarata = overground, Tunneli = tunnel, Asema = station, Asemavaraus = station reservation, Nykyiset asemat = current stations, Hämeenlinnanväylän parannus = improvement of Hämeenlinnanväylä.*
 
-To complete these you will put the following main skills to use:
-- Data gathering and processing
-- Buffer analysis
-- Overlay analysis
+## Objectives
 
-## DATA USED
+By the end of this exercise, you will be able to:
 
-- Helsinki Regional Transport Authority
-	- https://public-transport-hslhrt.opendata.arcgis.com/
-	- Used as a basis for the Railway data
+- **Find and download open data** yourself, and prepare it for analysis (filter, export, reproject, split features)
+- **Organise a project with many layers** using layer groups and clear layer names
+- **Use buffers** to answer questions about proximity, such as how many people live near a station
+- **Choose and combine overlay tools** (intersection, difference) to find areas that meet several requirements
+- **Decide yourself** which map elements your maps need, based on their purpose
 
+## Data used
+
+- Helsinki Region Transport (HSL): [HSL:n linjat](https://hri.fi/data/en/dataset/hsl-n-linjat) (public transport lines), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+	- You download this yourself in [section 1.1](#11-collecting-and-organising-the-data)
+- `4_Exercise_data.zip`: stations, railways, roads, built-up areas, the airport area, aircraft noise zones, municipality borders, and residents per building in the capital region
+
+<!-- TODO (Rowan): add the sources and licences of the layers in 4_Exercise_data.zip (Väylävirasto? City of Vantaa? HSY/SeutuCD for Capital_region_people?). -->
 
 ## Completion
 
-Complete the exercise and submit a short report containing at least the following:
+Complete the exercise and submit at least the following:
 
-1. Maps of the outcome of the exercise
+1. Two maps of the outcome of the exercise: the Ring Rail Line ([section 1.2](#12-mapping-the-ring-rail-line)) and the suitable areas for the hotel & congress center ([section 1.4](#14-finding-a-location-for-a-new-airport-hotel--congress-center))
 
-	- Remember: all maps should have a legend, a scale bar and a north arrow
+	- This time, you decide which map elements each map needs (see [section 1.5](#15-map-outputs))
 
-	- Use the tips from the Crash Course to improve your map
+2. The Exercise 4 quiz on Moodle (see [section 3](#3-quiz))
 
-2. A short reflection (200-300 words) on this exercise and your map
+Before you submit, check your maps with [section 2](#2-check-your-maps-before-submitting).
 
-## EXERCISE PHASES
+## 1 Exercise phases
 
-### Part 1: The ring rail line visualization
-#### 1.1: Getting the data
-1. Download 4_Exercise_data from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and add it to your QGIS project. 
-	- Go through the data, what does it describe? What order of layers would be good to work with?
-	- **Hint**. This exercise uses a lot of layers. You can help yourself by clearly naming the new layers you create, and keeping notes of what each layer includes. This is good practice for future work too.
+### 1.1 Collecting and organising the data
 
-2. We need to have the Ring Rail Line in geospatial format. HRI offers easy access to open data sources between the cities of Helsinki, Espoo, Vantaa and Kauniainen. You can often find data on the Helsinki-Region Transport’s public transport lines from 2021-2022 on HSL’s website. https://public-transport-hslhrt.opendata.arcgis.com/datasets/HSLHRT::hsln-linjat-4/explore?location=60.470090%2C25.365467%2C9.39
-	- However, because HSL has had a tendency to remove the data, or move it, you can find the HSL data for the ring rail in the downloaded exercise data, HSL%3An_linjat.shp
+1. **Download the exercise data.** Download `4_Exercise_data.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, extract it, and add all the layers to a new QGIS project.
 
-3. Add HSL%3An_linjat.shp to your QGIS project and inspect the features, what do you notice? 
-	- There are still duplicate entries for the Ring Rail Line and there are other entries we do not need and are in the way
-	- We want to end up with only the Ring Rail Line. Go through the attribute table selecting rows and find which entry describes the full ring Rail Line. Export this (Exercise 3, step 4) this to a new layer. You can remove the original layer by right-clicking it and selecting Remove Layer.
+2. **Organise your layers in groups.** This exercise uses a lot of layers, and you will create many more. **Layer groups** keep the Layers panel tidy: a group works like a folder, which you can expand, collapse, and switch on and off at once.
 
-#### 1.2: Making a map visualization of the new ring rail line
-4. For visualization purposes we want to have underground part of the rail as a separate segment. You can do this by splitting the ring rail line feature you exported into multiple features. 
-	 We can use Google Satellite imagery (Hint: Exercise 2) and the overview map of the ring rail line to find the places where we need to split the ring rail line
+	- Press *Add Group* ![](../Assets/QGIS_docs/mActionAddGroup.png) at the top of the Layers panel (or right-click an empty part of the panel > *Add Group*) and give the group a name.
+	- Drag layers into the group, or select several layers (Ctrl + click), right-click and choose *Group Selected*.
+	- Start with, for example, the groups `Input data`, `Ring Rail Line`, `Analysis`, and `Archive`. Put the layers you no longer need in `Archive` and switch the group off, instead of removing them straight away: you may need them again.
 
-	- You might want to change the symbology of your ring rail line to make it more visible for editing
-	- Select your Ring Rail Line layer, toggle on editing, and navigate to Edit > Edit Geometry > Split features
-		- How to Split and Merge Lines in QGIS: https://www.youtube.com/watch?v=vLL4hdDO1zU
-	- Split the line into sections for overground and underground track. This requires zooming in and seeing from the satellite imagery where the track is above ground, and where is is below ground.
-		- Once you have split the track, create a field which describes whether the track is over- or underground so we can use symbology to differentiate these (Attribute table > New Field). This can be either a text (string) or an integer where 0 is underground and 1 is overground.
-	- Don't forget to save your edits and toggle off editing
+> [!TIP]
+> Give every new layer a clear name as soon as you create it (for example `stations_planned_buffer_1km` instead of `Buffered`), and keep short notes of what each layer contains. You will thank yourself in [section 1.4](#14-finding-a-location-for-a-new-airport-hotel--congress-center), and it is good practice for future work too.
 
-5. Now look at the ring_rail_line_stations and railway_stations layers. For the visualization we would only like to have the stations that are part of the ring rail line, and have them seperated by pre-existing, new, and planned stations. 
-	- Let's start by removing the stations that are not part of the ring rail line. Toggle on editing for the railway_stations layer, select the stations we want to remove, and use *Delete Selected* in the editing toolbar (Hint: Exercise 2, section 1.3, step 4) (Don't forget to save edits and toggle off editing). **Hint** it is easier to see these stations if you turn off the Google Maps layer.
-	- Now take a look at the attribute table of the ring_rail_line_stations layer, as you can see there is already a field for which stations are new or planned, so we can use symbology to differentiate these. In this case we can use a Categorized symbology to differentiate their Stage (Planned vs Under construction).
-	- Optionally: Convert the train stations from polygons to points: https://docs.qgis.org/3.16/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html#centroids
-		- In this scase, points scale better, are easier to edit, and easier to add labels to
+3. **Add a basemap while you work.** Add a basemap, for example *OpenStreetMap* or *Google Satellite* under *XYZ Tiles* (Exercise 2) or one from the QuickMapServices plugin (Exercise 1, section 1.3). It helps you see where things are, and you can immediately see whether your layers line up with it. If a layer ends up in the wrong place, check its CRS.
 
-6. Make a visualization to show the ring rail line. Show on your map: where the railway is underground, which stations are new and whatever else you find convenient. 
-	- Use categorized symobology to show the different types of railway (underground vs overground) and stations
-	- Don't forget to add a basemap for reference (**hint:** Use one that contrasts with the data)
-	- Only include the information you want to communicate (e.g. the lines and stations).
-	- Optionally you can add labels to the stations either by digitizing or editing one of the ring rail line features (there’s multiple features with same information). The dataset still contains some extra features, you can keep them for visualization or delete them, as you wish. You can see the route in the Ring Rail Line Brochure PDF (see Moodle).
+4. **Explore the data.** What does each layer describe? Which geometry types and attributes do they have? In which CRS are they? Think of a layer order that makes the map readable while you work.
 
----
+5. **Collect the Ring Rail Line data yourself.** The exercise data does not contain the railway line itself. In real projects, you often have to find data yourself, so you will download it from the open data of Helsinki Region Transport (HSL).
 
-### Part 2: The ring rail line analysis
-#### 2.1: Analyzing the effects on the people in the study area
-As already mentioned, the Ring Rail line improves the commuter traffic network and accessibility of the suburbs along the track, but how does this show on real numbers?
+	- Go to the [HSL:n linjat](https://hri.fi/data/en/dataset/hsl-n-linjat) page in the Helsinki Region Infoshare (HRI) catalogue, and follow the link to the dataset on HSL's open data site.
+	- The dataset contains all of HSL's public transport lines (more than 1000). Use the **filters** on the dataset page to keep only the lines you need: commuter **train** lines, in **one direction**, that are **in use**. Look at the attributes (such as `JL_LAJI`, `VERKKO`, `SUUNTA` and `AIK_VOIM`) and watch the map as you tick values: which values leave only the railway network?
+	- Download the filtered data as a **Shapefile** and save it in your exercise folder.
 
-1. Find out how many are affected by the new stations by calculating how many people live within a radius of 1 kilometer of them, and the new and planned stations combined.
-	- You can do this by doing a buffer analysis using the ring_rail_line_stations and capital_region_people data (which gives a count of residents in the area). Now is a good time to open the Moodle quiz to get the answers to these questions.
-	- Open the *Buffer* tool from the *Processing Toolbox*
-	- Make a 1km buffer around the ring_rail_line_stations
-		- To only make a buffer around the planned stations, select those stations and use the *Selected features only* function in the *Buffer* tool
-	- Don't forget to make the temporary layers from the buffer permanent
-	- Use *Select by Location* to select the entries from the capital_region_people data that intersect with the buffers
-	- Run *Basic Statistics for Fields* (from the *Processing Toolbox*) to get the total amount of residents living within the buffer (Input layer: Capital_region_people, selected feature only, Field to calculate: ASYHT(Persons in total in the building))
-		- Look the output log for the SUM output, this shows the total amount
-	- Repeat the same steps for the new and planned stations combined.
+<!-- TODO (Rowan): the HSL dataset link did not work during your review. Check that the HRI page still links to a working HSL dataset (Claude could not open HSL's site), and update the link if needed. -->
 
-The Ring Rail Line is likely to increase the attraction for the real estate in the nearby area. This, however, will also raise the question of the noise levels caused by the Aircraft traffic around the Helsinki-Vantaa Airport. Thanks to new improved technology the aircraft noise levels have slightly dropped in recent years.
+![The HSL:n linjat dataset on HSL's open data site, with all lines and the Download button](../Assets/4_Exercise/4_Exercise_data.png)
+*The HSL:n linjat dataset on HSL's open data site (screenshot).*
 
-2. Find out how many people approximately live :
-	- ...in or above the 50dB zone in 2006? And 
-	- ...in or above the 55dB zone in 2010?
-	- This time you don't need to create a buffer, as the dB zones already exist
-		- **Hint**: Use the attribute table to select the relevant dB levels
-		- **Hint**: Use *Selected features only* in *Select by location*
+![The dataset filtered to the commuter train lines](../Assets/4_Exercise/4_Exercise_data_selection.png)
+*After filtering you should see only the commuter train lines, about 25 records (screenshot).*
 
+> [!NOTE]
+> The downloaded file may have a strange name like `HSL%3An_linjat.shp`: `%3A` is how a web address writes the character `:` (from *HSL:n linjat*). Give it a clear name, such as `HSL_train_lines.shp` (rename all files of the shapefile, or export it with a new name in QGIS).
 
-*Tip : For the Capital_region_people layer field name metadata, see Appendix in Exercise 4 instructions*
+> [!IMPORTANT]
+> Open data portals change, and datasets are sometimes moved or removed. If you can't find or download the data, download `4_Exercise_HSL_lines.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data) instead. It contains the same train lines as `HSL_train_lines.shp`.
 
 ---
 
-### Part 3: Planning a new airport hotel & congress center near the ring rail line
-1. You work in a team that is supposed to find an optimal location for a new Airport Hotel & Congress Center to the Helsinki-Vantaa Airport area based on accessibility. Your task is to follow the given requirements and make a map visualization of the area(s) to be shown at the company meeting of where the new Hotel & Congress center could possibly be located.
+### 1.2 Mapping the Ring Rail Line
+
+1. **Keep only the Ring Rail Line.** Add your HSL train lines to the project and inspect the features: what do you notice? There are duplicate entries for the Ring Rail Line, and many lines that we don't need. Go through the attribute table, selecting rows one by one, and find the entry that describes the full Ring Rail Line. Export it to a new layer (as in Exercise 3), and move the original layer to your `Archive` group.
+
+> [!IMPORTANT]
+> The HSL data uses a different CRS from the rest of the exercise data. When you export the Ring Rail Line, save it in **ETRS89 / TM35FIN(E,N) (EPSG:3067)**, like the other layers. Why does this matter for the buffers you will make later?
+
+2. **Split the line into overground and underground sections.** For the map we want to show the underground part of the line as separate sections.
+
+	- Use the **Split Features** tool on your Ring Rail Line layer. Where do you find it? Look in the menus and toolbars, or type its name in the search bar at the bottom left of the QGIS window (Ctrl + K). Searching for tools is a skill you will use a lot.
+	- Use the satellite imagery and the map in the [Overview](#overview--purpose) to find where the track goes underground and where it comes back up, and split the line at those points. You might want to give the line a bright symbol first, to see it better while editing.
+	- Add a field that tells whether each section is overground or underground, and fill it in. This can be text (such as `overground` / `underground`) or a number (such as `1` / `0`).
+	- Save your edits and toggle editing off.
+
+> [!TIP]
+> Stuck with splitting? This video shows how it works: [How to Split and Merge Lines in QGIS](https://www.youtube.com/watch?v=vLL4hdDO1zU).
+
+3. **Prepare the stations.** Look at the `Railway_stations` and `Ring_rail_line_stations` layers. For the map we only want the stations on the Ring Rail Line, divided into existing (before 2015), new, and planned stations.
+
+	- Make a layer with only the existing stations that are on the Ring Rail Line. You know two ways to do this: deleting features (Exercise 2) or exporting selected features (Exercise 3). Which one keeps your original data safe? It is easier to see the stations if you switch the satellite imagery off.
+	- `Ring_rail_line_stations` already has a `Stage` field that tells which stations are new and which are planned. Look at its values: the data was made before the line opened in 2015. What would be a better label for these stations in your legend today?
+	- Optional: convert the stations from polygons to points with the *Centroids* tool. At this scale, points are easier to see and to label.
+
+4. **Make the Ring Rail Line map.** The purpose of this map is to show a reader who doesn't know the area **how the Ring Rail Line runs, where it goes underground, and which of its stations are existing, new, or planned**. Plan your map for that purpose:
+
+	- Use your new field and the `Stage` field to symbolise the overground and underground sections and the different kinds of stations.
+	- Choose a basemap that gives context but doesn't compete with your data, for example a light grey basemap from QuickMapServices (such as *CartoDB Positron*) or *OpenStreetMap*. Does satellite imagery work well here?
+	- Only include what helps to tell this story. Do you need the other railways, roads or the airport?
+	- Optionally, label the stations with their names (`Name` field).
+
+You will finish this map in [section 1.5](#15-map-outputs).
+
+---
+
+### 1.3 Who lives near the new stations?
+
+The Ring Rail Line improves the commuter traffic network and the accessibility of the suburbs along the track, but how does this show in real numbers? Find out **how many people live within 1 kilometre** of:
+
+- (a) the **planned** stations only, and
+- (b) **all** Ring Rail Line stations (new and planned stations combined).
+
+Write down your answers: the Moodle quiz asks for them.
+
+1. **Buffer the planned stations.** Use the *Buffer* tool (*Processing Toolbox*) to make a 1 km buffer around the planned stations in `Ring_rail_line_stations`. To buffer only the planned stations, select them first and tick *Selected features only* in the *Buffer* tool.
+
+2. **Count the residents.** `Capital_region_people` contains the number of residents per building.
+
+	- Which buildings are within the buffer? Think back to the geometric predicates in Theory 4: which predicate do you need? Select the buildings with *Select by Location*.
+	- Use *Basic Statistics for Fields* (*Processing Toolbox*) on the selected buildings to get the total number of residents. Which field holds the number of residents? Look it up in the [Appendix](#appendix-capital_region_people-fields). The total is the `SUM` in the results.
+
+3. **Repeat for all stations.** Make a 1 km buffer around **all** Ring Rail Line stations and count the residents again. Keep this buffer: you will need it in [section 1.4](#14-finding-a-location-for-a-new-airport-hotel--congress-center).
+
+> [!TIP]
+> Temporary layers (with the ![](../Assets/QGIS_docs/mIndicatorMemory.png) icon) disappear when you close QGIS. Save the buffers you want to keep as files, with clear names, in your exercise folder.
+
+The Ring Rail Line is likely to make the nearby areas more attractive for housing. This also raises the question of the noise caused by aircraft around Helsinki-Vantaa Airport. Thanks to new technology, the aircraft noise levels have slightly dropped in recent years.
+
+4. **Count the residents in the noise zones.** Find out approximately how many people live:
+
+	- in or above the **50 dB** zone in **2006**, and
+	- in or above the **55 dB** zone in **2010**.
+
+This time you don't need a buffer: the noise zones already exist as polygons in `Aircraft_noise2006` and `Aircraft_noise2010`.
+
+> [!TIP]
+> Select the right noise zones in the attribute table first, and then use *Selected features only* in *Select by Location*.
+
+---
+
+### 1.4 Finding a location for a new airport hotel & congress center
+
+You work in a team that has to find an optimal location for a new **Airport Hotel & Congress Center** in the Helsinki-Vantaa Airport area, based on accessibility. Your task is to follow the requirements below and make a map of the possible location(s), to be shown at the company meeting.
 
 | **The requirements are as follows** |
 |:---|
-|- The Hotel & Congress Center has to be located within the maximum **distance of 2 kilometers from the Airport area** (but not inside it the airport area itself) |
-|- The Hotel & Congress Center has to be easily accessible, thus located **within the radius of 1 kilometer from Ring Rail Line stations** |
-|- It has to be **within the radius of 500 meters from the road network**. |
-|- The Hotel & Congress Center has to be **outside the ≥ 55 dB noise zones** caused by the airport traffic. |
-|- The Hotel & Congress Center **cannot be built on already built up areas**. |
-|- The Hotel & Congress Center requires **at least 5000 m2 of free building space**. |
+| The Hotel & Congress Center has to be located within a maximum **distance of 2 kilometres from the airport area** (but not inside the airport area itself). |
+| The Hotel & Congress Center has to be easily accessible, so it must be located **within a radius of 1 kilometre from Ring Rail Line stations**. |
+| It has to be **within a radius of 500 metres from the road network**. |
+| The Hotel & Congress Center has to be **outside the ≥ 55 dB noise zones** caused by the airport traffic. |
+| The Hotel & Congress Center **cannot be built on already built-up areas**. |
+| The Hotel & Congress Center requires **at least 5000 m² of free building space**. |
 
-This sounds complicated, but can be done step by step, by creating buffers around the airport area, ring rail line stations, and road network, setting the distance based on the requirements. **Hint**: When creating buffers, don't forget to make your outputs permanent in between processing. You can make your life a lot easier if you clearly name the layers that you create.
+> [!TIP]
+> Write the requirements down on a piece of paper (or a note on your computer) and cross them off as you go. It is easy to lose track in a multi-step analysis.
 
-2. First, let's make the buffer around the airport area layer (Hki_Vnt_Airport_Area) using the Buffer tool. Note: In the buffer tool, you can switch the units to km if you want.
+This sounds complicated, but you can do it step by step: first find the areas that are **close enough** to everything (buffers and overlap), then remove the areas that are **not allowed**, and finally remove the areas that are **too small**.
 
+1. **Make the buffers.** You need one buffer for each distance requirement:
 
-3. Next, make the buffer around the Ring Rail Line stations (both planned and under construction). 
+	- 2 km around the airport area (`Hki_Vnt_Airport_Area`). In the *Buffer* tool, you can switch the distance unit to kilometres if you want.
+	- 1 km around all Ring Rail Line stations: you already made this in [section 1.3](#13-who-lives-near-the-new-stations), so reuse it.
+	- 500 m around the roads (`Vantaa_Roads_Euref`).
 
+> [!TIP]
+> The roads layer has thousands of features, so its buffer has thousands of overlapping polygons. Tick *Dissolve result* in the *Buffer* tool to merge them into one polygon: this makes the next steps much faster. Dissolve removes the boundaries between overlapping or adjacent polygons.
 
-4. Then, make the buffer around the roads. **Hint** You can select dissolve the result of the roads buffer to make future steps easier. Dissolve removes boundaries between adjacent polygons or lines that share the same attribute value. You might end up with something that looks like below, depending on the order of your layers and symbologies.
-	
- ![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/4_Exercise/step3_roads_buffer.png)
+![The dissolved 500 m buffer around the roads](../Assets/4_Exercise/step3_roads_buffer.png)
+*Your road buffer could look something like this, depending on the order and symbology of your layers.*
 
-5. For roads, airport area, and ring stations, you are looking for where the layers overlap. Use the *Intersection*  tool to combine intersect these buffers to get the areas which are only within 2km of the airport area, within a 1km radius from the stations, and within 500m from the road network. 
-	- You have to run this intersect with two buffers first, then run the output of that with the final buffer to get the desired result.
+2. **Find where the buffers overlap.** The hotel must be close to the airport **and** to a station **and** to a road, so you are looking for the areas where all three buffers overlap. Look back at the overlay operations in Theory 4: which operation keeps only the areas that are common to all inputs? Find the matching tool in the *Processing Toolbox* and run it.
 
+> [!TIP]
+> Most overlay tools combine two layers at a time, so you would run the tool twice: first with two buffers, then with that result and the third buffer. Many of them also have a *(multiple)* version, which takes all the overlay layers in one run.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/4_Exercise/intersection.png)
-*Your result from using the Intersection tool could look like this*
+![The overlapping area of the three buffers](../Assets/4_Exercise/intersection.png)
+*Your result could look something like this.*
 
-6. Now we need to remove the areas that are not suitable from this layer, namely the airport area itself, the stations themselves, the roads themselves, the 55 dB noise zone, and the build up areas. We can do this using the *Difference* tool, read its description, what does it do? In short, it outputs the parts of the input layer that fall outside the overlay layer. We need to run this for all our areas that we do not want to build the hotel step by step, like we did with the intersect tool before.
-		- **Hint** Use *Selected features only* again where necessary (the aircraft noise goes from 50dB, and you want to be selecting and differencing those only equal to or above 55dB)
-		-**Hint** The roads are polylines, not polygons. Draw a new buffer around the roads with an estimated width of a road to be able to difference them
+3. **Remove the areas that are not allowed.** Go back to the requirements: which areas can the hotel **not** be built on? Remove all of them from your result with the *Difference* tool (called *Erase* in Theory 4). Use the **Difference (multiple)** tool to remove several layers in one run, instead of running *Difference* again for each layer.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/4_Exercise/differences.png)
-*Your result from using the differencing tool could look like this*
+> [!IMPORTANT]
+> - *Difference (multiple)* uses all features of each overlay layer. If you only want some features of a layer (for example only certain noise zones), save those as their own layer first.
+> - The roads are lines, which have no area, so they can't remove anything. If you don't want the hotel on top of a road, make a narrow buffer around the roads, about the width of a road, and use that.
 
-7. Now we should have some kind of idea of the areas that fit most of criteria. The catch? If you use the identify tool or attribute table to select polygons, you will notice that some polygons that look seperate are, in fact, the same polygon that we have split when using the difference tool. This means we can't yet eliminate areas that are too small to build on. Use the Multipart to Singlepart- geoprocessing tool to convert these to seperate polygons. We want to do this to be able to calculate the total area of the combined land. 
+<!-- TODO (Rowan): which noise data should students use here, 2006, 2010 or both? The requirement does not say. -->
 
-8. Once we have the final suitable areas we need to determine which have at least 5000m2 of free building space. You can use the *Extract by Expression* tool (Hint: Crash Course, section 2.1).
+![The suitable areas after removing the areas that are not allowed](../Assets/4_Exercise/differences.png)
+*Your result could look something like this.*
 
-#### 4.: Finalising your maps
+4. **Separate the areas.** You should now have an idea of the areas that fit most of the requirements. The catch: if you use *Identify Features* or the attribute table, you will notice that areas that look separate are in fact one feature, split into pieces by the *Difference* tool (a **multipart** feature). We can't remove areas that are too small until each piece is its own feature. Find a tool that converts multipart features into single-part features, and run it.
 
-1. Make your final map of the suitable areas for the new airport hotel & congress center. Try to make the map as clear and informative as possible and insert the finished map with all the necessary map elements to your current layer and its features. Also finalise your map of the ring rail and the stations.
-  - **Hint** Just include the layers necessary to communicate the results for the maps we want (the ring rail map and the hotel location map).
-  - **Hint** Rename the layers so that they have names that a map reader can understand clearly
-  - **Hint** Remember all the elements of a good map!
+5. **Remove the areas that are too small.** Keep only the areas with at least 5000 m² of free building space. Use the *Extract by Expression* tool with an expression for the area of each feature (you wrote expressions in Exercise 1).
 
+---
 
+### 1.5 Map outputs
 
+Make your two final maps: the **Ring Rail Line** map from [section 1.2](#12-mapping-the-ring-rail-line), and a map of the **suitable areas for the new Airport Hotel & Congress Center** for the company meeting.
 
-<!--stackedit_data:
-eyJkaXNjdXNzaW9ucyI6eyIyTXFpRU16M2ZuTXNxa3NPIjp7In
-N0YXJ0Ijo4ODU5LCJlbmQiOjg5NDAsInRleHQiOiJOb3cgaXMg
-YSBnb29kIHRpbWUgdG8gb3BlbiB0aGUgTW9vZGxlIHF1aXogdG
-8gZ2V0IHRoZSBhbnN3ZXJzIHRvIHRoZXNlIHF1ZXN0aW9u4oCm
-In0sIkQ1RVdoMlJEcnNYOUFJeHAiOnsic3RhcnQiOjQxMiwiZW
-5kIjo0MzUsInRleHQiOiJzY2hvb2wgbGV2ZWwgcG9wdWxhdGlv
-biJ9LCJrd3lURlpxNk9KRmhkWHR6Ijp7InN0YXJ0IjozMDc1LC
-JlbmQiOjMxNDcsInRleHQiOiItIFJlbWVtYmVyOiBhbGwgbWFw
-cyBzaG91bGQgaGF2ZSBhIGxlZ2VuZCwgYSBzY2FsZSBiYXIgYW
-5kIGEgbm9ydGggYXJyb3cifSwiRGNNajh1SXRSbW1Qc3AzMiI6
-eyJzdGFydCI6MzM2OSwiZW5kIjozODkxLCJ0ZXh0IjoiMS4gRG
-93bmxvYWQgNF9FeGVyY2lzZV9kYXRhIGZyb20gdGhlIFtHaXRo
-dWIgcmVwb3NpdG9yeV0oaHR0cHM6Ly9naXRodWIuY29tL1Rhbe
-KApiJ9LCJOUnFZVXpyMXRjT2JyTnRrIjp7InN0YXJ0IjozODkz
-LCJlbmQiOjQ0NzMsInRleHQiOiIyLiBXZSBuZWVkIHRvIGhhdm
-UgdGhlIFJpbmcgUmFpbCBMaW5lIGluIGdlb3NwYXRpYWwgZm9y
-bWF0LiBIUkkgb2ZmZXJzIGVhc3kgYWNj4oCmIn0sInlyQ0NUOX
-VpUnJuaEg2ejgiOnsic3RhcnQiOjQ0ODIsImVuZCI6NDUwMCwi
-dGV4dCI6IkhTTCUzQW5fbGluamF0LnNocCJ9LCJmNW9WMVdud0
-o3Y3hBVng4Ijp7InN0YXJ0Ijo0ODk4LCJlbmQiOjQ5ODAsInRl
-eHQiOiJZb3UgY2FuIHJlbW92ZSB0aGUgb3JpZ2luYWwgbGF5ZX
-IgYnkgcmlnaHQtY2xpY2tpbmcgaXQgYW5kIHNlbGVjdGluZyBS
-ZW1vdmUgTGF54oCmIn0sInp5RFFXR1NzaGZScjFPMUkiOnsic3
-RhcnQiOjU1MDEsImVuZCI6NTYwOSwidGV4dCI6Ii0gU2VsZWN0
-IHlvdXIgUmluZyBSYWlsIExpbmUgbGF5ZXIsIHRvZ2dsZSBvbi
-BlZGl0aW5nLCBhbmQgbmF2aWdhdGUgdG8gRWRpdCA+IEXigKYi
-fSwiRFBIODZ6aVo3SVRsbVJDayI6eyJzdGFydCI6NjQ3NCwiZW
-5kIjo2ODY0LCJ0ZXh0IjoiZXQncyBzdGFydCBieSByZW1vdmlu
-ZyB0aGUgc3RhdGlvbnMgdGhhdCBhcmUgbm90IHBhcnQgb2YgdG
-hlIHJpbmcgcmFpbCBsaW5lLiBUb+KApiJ9LCJBSlA0T01Pd25G
-ZTJSWjF5Ijp7InN0YXJ0Ijo3NDM2LCJlbmQiOjc2MDEsInRleH
-QiOiI2LiBNYWtlIGEgdmlzdWFsaXphdGlvbiB0byBzaG93IHRo
-ZSByaW5nIHJhaWwgbGluZS4gU2hvdyBvbiB5b3VyIG1hcDogd2
-hlcmUgdGhl4oCmIn0sImdMbE82MEZUNjE3Y0ZyRXkiOnsic3Rh
-cnQiOjc3MTQsImVuZCI6NzgwOCwidGV4dCI6Ii0gRG9uJ3QgZm
-9yZ2V0IHRvIGFkZCBhIGJhc2VtYXAgZm9yIHJlZmVyZW5jZSAo
-KipoaW50OioqIFVzZSBvbmUgdGhhdCBjb250cmFzdHPigKYifS
-wiMzlqa3MyMWtWVGdYekZoRCI6eyJzdGFydCI6OTA1NSwiZW5k
-Ijo5MTk2LCJ0ZXh0IjoiLSBUbyBvbmx5IG1ha2UgYSBidWZmZX
-IgYXJvdW5kIHRoZSBwbGFubmVkIHN0YXRpb25zLCBzZWxlY3Qg
-dGhvc2Ugc3RhdGlvbnMgYW5k4oCmIn0sIkpIOHBRSzBmMzM5WU
-M4ZTYiOnsic3RhcnQiOjkzNTksImVuZCI6OTM2OCwidGV4dCI6
-ImludGVyc2VjdCJ9LCJZZFhNRTdqWW5NSWlueTRjIjp7InN0YX
-J0Ijo5NTE3LCJlbmQiOjk2MzcsInRleHQiOiIoSW5wdXQgbGF5
-ZXI6IENhcGl0YWxfcmVnaW9uX3Blb3BsZSwgc2VsZWN0ZWQgZm
-VhdHVyZSBvbmx5LCBGaWVsZCB0byBjYWxjdWxhdGU64oCmIn0s
-ImNhWVNFazZ4enhWSUpJaHkiOnsic3RhcnQiOjk3MTEsImVuZC
-I6OTc3NywidGV4dCI6Ii0gUmVwZWF0IHRoZSBzYW1lIHN0ZXBz
-IGZvciB0aGUgbmV3IGFuZCBwbGFubmVkIHN0YXRpb25zIGNvbW
-JpbmVkLiJ9LCJ4eWlWc1ZDa3NiUG9KN0haIjp7InN0YXJ0Ijox
-MDEwNiwiZW5kIjoxMDQ1NywidGV4dCI6IjIuIEZpbmQgb3V0IG
-hvdyBtYW55IHBlb3BsZSBhcHByb3hpbWF0ZWx5IGxpdmUgOlxu
-XHQtIC4uLmluIG9yIGFib3ZlIHRoZSA1MGRCIHpvbuKApiJ9LC
-JHaUFtaGJJQXppeTZXa1M3Ijp7InN0YXJ0IjoxMTcyNSwiZW5k
-IjoxMjA5OSwidGV4dCI6IlRoaXMgc291bmRzIGNvbXBsaWNhdG
-VkLCBidXQgY2FuIGJlIGRvbmUgc3RlcCBieSBzdGVwLCBieSBj
-cmVhdGluZyBidWZmZXJzIGFyb3XigKYifSwiNXN5d2txa0VnRW
-NoTmJhOCI6eyJzdGFydCI6MTIyODEsImVuZCI6MTIzNzksInRl
-eHQiOiIzLiBOZXh0LCBtYWtlIGEgMWttIGJ1ZmZlciBhcm91bm
-QgdGhlIFJpbmcgUmFpbCBMaW5lIHN0YXRpb25zIChib3RoIHBs
-YW5uZWQgYW5k4oCmIn0sInJxTURDTzR6aElCR0pJc0giOnsic3
-RhcnQiOjEyOTc1LCJlbmQiOjEyOTg3LCJ0ZXh0IjoiSW50ZXJz
-ZWN0aW9uIn0sIlhpTFI4TTBpY2tRSlpCankiOnsic3RhcnQiOj
-EzMTc0LCJlbmQiOjEzMzA3LCJ0ZXh0IjoiLSBZb3UgaGF2ZSB0
-byBydW4gdGhpcyBpbnRlcnNlY3Qgd2l0aCB0d28gYnVmZmVycy
-BmaXJzdCwgdGhlbiBydW4gdGhlIG91dHB1dCBvZuKApiJ9LCI5
-NHFxZlBMc0VGV0dnd3hSIjp7InN0YXJ0IjoxMzU4NywiZW5kIj
-oxMzcxMSwidGV4dCI6Im5hbWVseSB0aGUgYWlycG9ydCBhcmVh
-IGl0c2VsZiwgdGhlIHN0YXRpb25zIHRoZW1zZWx2ZXMsIHRoZS
-Byb2FkcyB0aGVtc2VsdmVzLOKApiJ9LCIybFM4QzJJYnEzQWdS
-dHc1Ijp7InN0YXJ0IjoxMzg4MiwiZW5kIjoxNDAxNiwidGV4dC
-I6IldlIG5lZWQgdG8gcnVuIHRoaXMgZm9yIGFsbCBvdXIgYXJl
-YXMgdGhhdCB3ZSBkbyBub3Qgd2FudCB0byBidWlsZCB0aGUgaG
-90ZWwgc3TigKYifSwiZkFiRFZyUEFKM3JWWkd0TCI6eyJzdGFy
-dCI6MTUyODUsImVuZCI6MTU5MTcsInRleHQiOiIjIyMjIDQuOi
-BGaW5hbGlzaW5nIHlvdXIgbWFwc1xuXG4xLiBNYWtlIHlvdXIg
-ZmluYWwgbWFwIG9mIHRoZSBzdWl0YWJsZSBhcmVhcyBmb3LigK
-YifX0sImNvbW1lbnRzIjp7ImF3dzhMM3FnMHpYR0RNQ1YiOnsi
-ZGlzY3Vzc2lvbklkIjoiMk1xaUVNejNmbk1zcWtzTyIsInN1Yi
-I6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IlZlcmlmeSB0aGF0IHRo
-aXMgcXVpeiBpcyBjb3JyZWN0IiwiY3JlYXRlZCI6MTc3NjkzOT
-YyMzY4Nn0sInlGZzZrU0JkZGJpbWFOZFUiOnsiZGlzY3Vzc2lv
-bklkIjoiRDVFV2gyUkRyc1g5QUl4cCIsInN1YiI6ImdoOjQwMz
-A0Nzg4IiwidGV4dCI6IlVuY2xlYXIiLCJjcmVhdGVkIjoxNzk0
-MjI0NTE4NzI3fSwid0pEOTd6YjlhdUI4VUtwZSI6eyJkaXNjdX
-NzaW9uSWQiOiJrd3lURlpxNk9KRmhkWHR6Iiwic3ViIjoiZ2g6
-NDAzMDQ3ODgiLCJ0ZXh0IjoiVXBkYXRlIiwiY3JlYXRlZCI6MT
-c5NDIyNDY4NzE3M30sIkZlaXhnR2dUOTV1Z01qaVYiOnsiZGlz
-Y3Vzc2lvbklkIjoiRGNNajh1SXRSbW1Qc3AzMiIsInN1YiI6Im
-doOjQwMzA0Nzg4IiwidGV4dCI6IkFkZCBpbnN0cnVjdGlvbnMg
-b24gaG93IHRvIHVzZSBncm91cHMgdG8gb3JnYW5pemUgZGF0YS
-4iLCJjcmVhdGVkIjoxNzk0MjI1MDc1ODIzfSwiQlQ3OUJSNjZ2
-OWh4emVFVCI6eyJkaXNjdXNzaW9uSWQiOiJEY01qOHVJdFJtbV
-BzcDMyIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiYW5k
-IGEgaGludCB0byBhZGQgYSBiYXNlbWFwIHdoaWxlIHlvdSdyZS
-B3b3JraW5nIHRvIG1ha2UgaXQgZWFzeSB0byBzZWUgd2hlcmUg
-dGhpbmdzIGFyZSwgYW5kIHdoZXRoZXIgdGhlIENSUyBhbGlnbn
-MiLCJjcmVhdGVkIjoxNzk0MjI1Mjg4NzExfSwidTJRbzdyYTdr
-N0ZmOFVheiI6eyJkaXNjdXNzaW9uSWQiOiJOUnFZVXpyMXRjT2
-JyTnRrIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiRGF0
-YSBpcyBieSBkZWZhdWx0IGluIHRoZSB6aXAsIHdoaWNoIGlzIH
-Vud2FudGVkIGFzIHdlIHdhbnQgc3R1ZGVudCB0byBsZWFybiBo
-b3cgdG8gY29sbGVjdCBkYXRhIHRoZW1zZWx2ZXMuIFNvIGF0IG
-xlYXN0IHdlIHNob3VsZCBtYWtlIHRoaXMgYSBzZXBhcmF0ZSBk
-b3dubG9hZCBzbyB0aGF0IHN0dWRlbnRzIGZpcnN0IGdvIHRvIE
-hTTCBsaW5rLCBha2EgbWFrZSB0aGUgSFNMIG9wdGlvbiBlYXNp
-ZXIgaW4gdGhlIGZpcnN0IGluc3RhbmNlLiIsImNyZWF0ZWQiOj
-E3OTQyMjU2OTIyNDN9LCI1eE8xYlBaaTZqUzQ2VktXIjp7ImRp
-c2N1c3Npb25JZCI6Ik5ScVlVenIxdGNPYnJOdGsiLCJzdWIiOi
-JnaDo0MDMwNDc4OCIsInRleHQiOiJBbHRob3VnaCB0aGUgSFNM
-IGxpbmsgY3VycmVudGx5IGRvZXMgbm90IHdvcmssIHNvIHdlIH
-Nob3VsZCBmaXggdGhhdCB0b28gb3IgZmluZCBhbm90aGVyIHBs
-YWNlIGluIHRoZSBjb3Vyc2UgdG8gcHJhY3RpY2UgZGF0YSBjb2
-xsZWN0aW9uLiIsImNyZWF0ZWQiOjE3OTQyMjU4MzgxNjN9LCJS
-aDhadDk2NXNMTml6c2dxIjp7ImRpc2N1c3Npb25JZCI6InlyQ0
-NUOXVpUnJuaEg2ejgiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRl
-eHQiOiJGaXggdGhpcyBmaWxlbmFtZSwgc2V0IHRoZSByaWdodC
-BleGFtcGxlLiIsImNyZWF0ZWQiOjE3OTQyMjU4NTEzODV9LCIx
-S0w1Z01RbVpjTzlKckYwIjp7ImRpc2N1c3Npb25JZCI6ImY1b1
-YxV253SjdjeEFWeDgiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRl
-eHQiOiJPciBtb3ZlIHRvIHRoZSBhcmNoaXZlLCBoaW50IGJhY2
-sgdG8gdGhlIGdyb3Vwcy4iLCJjcmVhdGVkIjoxNzk0MjI2MDM3
-MzY2fSwieVhYWVVNdktpT2l5b0dpTCI6eyJkaXNjdXNzaW9uSW
-QiOiJ6eURRV0dTc2hmUnIxTzFJIiwic3ViIjoiZ2g6NDAzMDQ3
-ODgiLCJ0ZXh0IjoiU2hvdWxkIHdlIGF0IHNvbWUgcG9pbnQgc2
-F5IFwidXNlIHRoZSBzcGxpdCBmZWF0dXJlcyB0b29sXCIsIGFu
-ZCB0aGVuIGp1c3QgbWFrZSB0aGVtIHNlYXJjaCBmb3IgaXQgdG
-8gaGF2ZSB0aGVtIGxlYXJuIGhvdyB0byBzZWFyY2ggZm9yIHRo
-ZXNlIHRvb2xzPyIsImNyZWF0ZWQiOjE3OTQyMjYzMzQ3NDV9LC
-IyRXlxbXpFamxHSWdBVHppIjp7ImRpc2N1c3Npb25JZCI6IkRQ
-SDg2emlaN0lUbG1SQ2siLCJzdWIiOiJnaDo0MDMwNDc4OCIsIn
-RleHQiOiJNYWtlIHRoaXMgYSBsaXR0bGUgbGVzcyBoYW5kIGhv
-bGRpbmcsIHRoZXkga25vdyBob3cgdG8gZGVsZXRlIGZlYXR1cm
-VzLCBtYWtlIHRoZW0gZmlndXJlIGl0IG91dC4iLCJjcmVhdGVk
-IjoxNzk0MjI2NTg2MjA2fSwibk83czB0bXJCRDFiWDNvaSI6ey
-JkaXNjdXNzaW9uSWQiOiJBSlA0T01Pd25GZTJSWjF5Iiwic3Vi
-IjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiTWFrZSB0aGUgb2JqZW
-N0aXZlIG9mIHRoaXMgbWFwIGNsZWFyZXIiLCJjcmVhdGVkIjox
-Nzk0MjI2NzA0MDc3fSwidE82YWhUTzl3UFhCNjIyTCI6eyJkaX
-NjdXNzaW9uSWQiOiJnTGxPNjBGVDYxN2NGckV5Iiwic3ViIjoi
-Z2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiQWRkIGEgaGludCBvbiB3aG
-VyZSB0byBmaW5kIGEgc3VpdGFibGUgYmFzZW1hcCIsImNyZWF0
-ZWQiOjE3OTQyMjY3MTI4NDV9LCI3Uml4Smdnc3hnd1pJb1MyIj
-p7ImRpc2N1c3Npb25JZCI6IjM5amtzMjFrVlRnWHpGaEQiLCJz
-dWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJXaGF0IGlzIHRoZS
-BwdXJwb3NlIG9mIHRoaXM/IiwiY3JlYXRlZCI6MTc5NDIyNzMw
-NjM4OH0sIjFzZXpROGUzYVRTUGlZS0giOnsiZGlzY3Vzc2lvbk
-lkIjoiSkg4cFFLMGYzMzlZQzhlNiIsInN1YiI6ImdoOjQwMzA0
-Nzg4IiwidGV4dCI6Ik1ha2UgdGhlbSB0aGluayBhYm91dCB3aG
-F0IGludHNlcnNlY3QgaXMgYWdhaW4uIiwiY3JlYXRlZCI6MTc5
-NDIyNzM5OTIxMH0sIlVaSHpBOVBFSk4zVFNQdUgiOnsiZGlzY3
-Vzc2lvbklkIjoiWWRYTUU3alluTUlpbnk0YyIsInN1YiI6Imdo
-OjQwMzA0Nzg4IiwidGV4dCI6IklzIHRoaXMgdG9vIGhhbmRzIG
-9uPyBTaG91bGQgd2UgbWFrZSB0aGVtIGZpbmQgdGhlIHJlbGV2
-YW50IGZpZWxkIHRoZW1zZWx2ZXM/IiwiY3JlYXRlZCI6MTc5ND
-IyNzQ5NTAxMX0sImhQTkp2UmJlNGVhVzVJWmIiOnsiZGlzY3Vz
-c2lvbklkIjoiY2FZU0VrNnh6eFZJSkloeSIsInN1YiI6ImdoOj
-QwMzA0Nzg4IiwidGV4dCI6IlVuY2xlYXIgdGhhdCB1cCB1bnRp
-bCBub3cgd2Ugd2VyZSBqdXN0IHN1cHBvc2VkIHRvIGRvIHRoZS
-BwbGFubmVkIHN0YXRpb25zPyIsImNyZWF0ZWQiOjE3OTQyMjc1
-NDUzNjB9LCJvdkdpZmRvZXhFVFVNcHAxIjp7ImRpc2N1c3Npb2
-5JZCI6IjJNcWlFTXozZm5Nc3Frc08iLCJzdWIiOiJnaDo0MDMw
-NDc4OCIsInRleHQiOiJwbGFubmVkIGFuZCB1bmRlciBjb25zdH
-J1Y3Rpb24gYW5zd2VyIGlzIGNvcnJlY3QgaW4gbW9vZGxlIiwi
-Y3JlYXRlZCI6MTc5NDIyNzYxMzIxNH0sIkZLRjE5YURYSkMzdW
-dBMHgiOnsiZGlzY3Vzc2lvbklkIjoiMk1xaUVNejNmbk1zcWtz
-TyIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IlBsYW5uZW
-QgaXMgYWxzbyBjb3JyZWN0IiwiY3JlYXRlZCI6MTc5NDIyNzc2
-MzQzOX0sIjFPWDJ2RHdyd0ZsdWVrSlIiOnsiZGlzY3Vzc2lvbk
-lkIjoieHlpVnNWQ2tzYlBvSjdIWiIsInN1YiI6ImdoOjQwMzA0
-Nzg4IiwidGV4dCI6IkNvbmZpcm1lZCB0aGF0IHRoZSBtb29kbG
-UgcXVpemVzIGZvciB0aGVzZSBhcmUgYWxzbyBjb3JyZWN0Iiwi
-Y3JlYXRlZCI6MTc5NDIyODEwODc0NX0sIjBDRmJPNXJ2dlZvSW
-dVZlkiOnsiZGlzY3Vzc2lvbklkIjoiR2lBbWhiSUF6aXk2V2tT
-NyIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFkZCBhIG
-5vdGUgdG8ga2VlcCB0aGUgaW5zdHJ1Y3Rpb25zIG9uIHRoZSBz
-aWRlLCBmb3IgZXhhbXBsZSBvbiBhIHBpZWNlIG9mIHBhcGVyLC
-BhbmQgY3Jvc3MgdGhlbSBvZmYgYXMgeW91IGdvLiIsImNyZWF0
-ZWQiOjE3OTQyMjgzMjM1Nzh9LCJCeDJrYjFkZDJkZW5iaWs2Ij
-p7ImRpc2N1c3Npb25JZCI6IjVzeXdrcWtFZ0VjaE5iYTgiLCJz
-dWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJDaGFuZ2UgdGhpcy
-B0byBpbnN0cnVjdCB0byB1c2UgdGhlIGJ1ZmZlciBtYWRlIGVh
-cmxpZXIuIiwiY3JlYXRlZCI6MTc5NDIyODMzNzY3M30sIjRWVE
-5paWE3anRwZzhWblkiOnsiZGlzY3Vzc2lvbklkIjoicnFNRENP
-NHpoSUJHSklzSCIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dC
-I6Ikxlc3MgaGFuZHMgb24sIG1ha2UgdGhlbSBmaWd1cmUgb3V0
-IHdoYXQgdG9vbCB0aGV5IG5lZWQgc29tZWhvdywgcmVmZXIgdG
-hlbSBiYWNrIHRvIHRoZSB0aGVvcnkuIFNvbWV0aGluZyBsaWtl
-LCBcImlmIHlvdSBsb29rIGJhY2sgaW4gdGhlIHRoZW9yeSwgd2
-hhdCB0b29sIGRvIHlvdSB0aGluayB5b3UgbWlnaHQgbmVlZCB0
-byBmaW5kIG91dCB3aGVyZSB0aGVzZSBsYXllcnMgb3ZlcmxhcD
-8iLCJjcmVhdGVkIjoxNzk0MjI4NTM0MTg5fSwiMHlPdzlXTWpR
-NHBpb2w1UyI6eyJkaXNjdXNzaW9uSWQiOiJYaUxSOE0waWNrUU
-paQmp5Iiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiQWRk
-IHRoYXQgeW91IGNhbiBhbHNvIHVzZSB0aGUgaW50ZXJzZWN0aW
-9uIChtdWx0aXBsZSkgdG9vbCIsImNyZWF0ZWQiOjE3OTQyMjg2
-MDE4MzF9LCJqbE1YNzZ3ZnUxWFVwU1F5Ijp7ImRpc2N1c3Npb2
-5JZCI6Ijk0cXFmUExzRUZXR2d3eFIiLCJzdWIiOiJnaDo0MDMw
-NDc4OCIsInRleHQiOiJNYXliZSB0b28gaGFuZHMgb24sIG1ha2
-UgdGhlbSBnbyBiYWNrIHRvIHRoZSByZXF1aXJlbWVudHMgaW5z
-dGVhZC4iLCJjcmVhdGVkIjoxNzk0MjI4Nzk4MzYzfSwicXlXWE
-RxWFJkaDA2NVZMWSI6eyJkaXNjdXNzaW9uSWQiOiIybFM4QzJJ
-YnEzQWdSdHc1Iiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0Ij
-oiRXNwZWNpYWxseSBoZXJlIGFkZCBpbnN0cnVjdGlvbiB0byB1
-c2UgdGhlIERpZmZlcmVuY2UgKE11bHRpcGxlKSB0b29sLiIsIm
-NyZWF0ZWQiOjE3OTQyMjkwMzc5OTd9LCJ6SXpST29WV0trNlFL
-Q3BLIjp7ImRpc2N1c3Npb25JZCI6ImZBYkRWclBBSjNyVlpHdE
-wiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJVcGRhdGUg
-dGhpcyB0byBjb3JyZXNwb25kIHdpdGggcHJvcGVyIG1hcCBtYW
-tpbmcgZ3VpZGVsaW5lcyIsImNyZWF0ZWQiOjE3OTQyMjk0NTY1
-NzN9fSwiaGlzdG9yeSI6Wy02MzU4MTczMjEsMTQ4OTg3NTc2NS
-wtNTczNDQ2MzE1LC05NTc4MzAyOTYsLTYzODU3MTc3NSwtODYx
-NjMxNDk5LC04ODU2MzYxNjcsNDMzNzI5ODAwLDI5OTAxMzI1LD
-EwODczODMzMDgsLTEwMjgyODExOTMsLTYzNjg3MzY3NywtNDI0
-MjI2NSwtMjAxNTg4MDY2NCwyMjM4NDI2ODgsLTE1MDY5Mzg3MT
-YsLTc2MjkyNzgyMCwxNTE0ODc3NTk0LDEyNTI4NDk0MzksMTYy
-ODUwMjM2MF19
--->
+This time, **you decide which map elements each map needs**. Before you start each map, write down in one sentence what it is for and who will read it. Then, for every element (title, legend, scale bar, north arrow, basemap, labels, data sources, inset map, …), ask yourself: does it help this reader to understand this map? Think back to the map design guidelines in Exercises 1 to 3.
+
+A few things to consider:
+
+- Only include the layers that help to communicate the result. Which layers did you need for the analysis, but not for the map? Is it useful to show the requirements (such as stations, roads or noise zones) on the hotel map, so that the reader understands why these areas were chosen?
+- Rename the layers so that a reader understands them, and check the legend for file names.
+- Your name and the data sources belong on every map.
+
+---
+
+## 2 Check your maps before submitting
+
+Look at each exported map as if you were seeing it for the first time, and as the reader you wrote down in section 1.5.
+
+- [ ] Does the map do what you wrote it was for?
+- [ ] Is every element on the map there for a reason, and is nothing missing that the reader needs?
+- [ ] Can the reader tell the different categories apart (overground and underground, existing, new and planned stations, suitable areas)?
+- [ ] Are all text and labels readable, and are your name and the data sources on the map?
+
+## 3 Quiz
+
+After submitting your maps, complete the **Exercise 4 quiz on Moodle**. It asks for the numbers of residents you calculated in section 1.3, and has multiple choice and open questions about buffers, overlay tools, collecting and preparing data, and the choices you made in your analysis and maps. Keep your QGIS project and your notes at hand.
+
+## Appendix: Capital_region_people fields
+
+The main fields of `Capital_region_people` (one point per building):
+
+<!-- TODO (Rowan): please check these field descriptions against the metadata of the dataset. -->
+
+| Field | Description |
+|:--|:--|
+| `KUNTA` | Municipality code (`049` Espoo, `091` Helsinki, `092` Vantaa, `235` Kauniainen) |
+| `ASYHT` | Persons in total in the building |
+| `MIEHET`, `NAISET` | Men, women |
+| `RUOTS` | Swedish-speaking residents |
+| `ULKOKANS` | Foreign citizens |
+| `MUUNKIEL` | Residents with a native language other than Finnish or Swedish |
+| `IKA0` … `IKA85YLI` | Residents by age (single years up to 24, then 5-year groups, `IKA85YLI` = 85 and over) |
+
+# Well done! You have used buffers and overlays to answer real planning questions. Many location decisions start with an analysis just like this one.
