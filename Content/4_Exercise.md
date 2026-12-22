@@ -241,7 +241,7 @@ Look at each exported map as if you were seeing it for the first time, and as th
 
 ## 3 Quiz
 
-After submitting your maps, complete the **Exercise 4 quiz on Moodle**. It asks for the numbers of residents you calculated in section 1.3, and has multiple choice and open questions about buffers, overlay tools, collecting and preparing data, and the choices you made in your analysis and maps. Keep your QGIS project and your notes at hand.
+After submitting your maps, complete the **Exercise 4 quiz on Moodle**. It asks for the numbers of residents you calculated in section 1.3, and has multiple choice and open questions about [Theory 4](4_Theory.md) and about this exercise: buffers, overlay tools, collecting and preparing data, and the choices you made in your analysis and maps. Keep your QGIS project and your notes at hand.
 
 ## Appendix: Capital_region_people fields
 
