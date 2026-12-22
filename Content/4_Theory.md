@@ -35,7 +35,7 @@ When buffers of different features overlap, you can **dissolve** them into one a
 > [!IMPORTANT]
 > The **Buffer** tool uses the units of the layer's coordinate reference system (CRS) and calculates on a flat plane. In a projected CRS such as ETRS-TM35FIN (EPSG:3067) the distance is in metres. In a geographic CRS such as WGS84 (EPSG:4326) it is in degrees, so a distance of `1000` would mean 1000 degrees. Even a small value in degrees does not give the same distance in every direction, because in Finland a degree of longitude is only about half as long as a degree of latitude. Reproject your data first if needed (see [Theory 2](2_Theory.md)).
 >
-> Measuring is different: the QGIS **Measure** tool and the `$length` and `$area` expressions can calculate distances and areas on the ellipsoid, so they also give correct results in metres for data in WGS84.
+> Measuring is different: the QGIS **Measure** tool and the `$length` and `$area` expressions calculate distances and areas on the ellipsoid when one is set in the project (*Project* > *Properties* > *General*, which is the default), so they also give results in metres for data in WGS84.
 
 > [!NOTE]
 > A buffer measures distance "as the crow flies", in a straight line in every direction. The area you can actually reach in, for example, 10 minutes of walking along streets is smaller and has an irregular shape. Such zones are called **service areas** or **isochrones**, and they are made with network analysis, not with a buffer.
