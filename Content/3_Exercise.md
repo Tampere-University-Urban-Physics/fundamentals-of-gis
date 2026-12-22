@@ -167,7 +167,7 @@ Each cell now has a class from 1 to 4 for education and for income, but in two d
 	- *Join field* and *Target field*: `id_nro`
 	- *Joined fields*: tick it and choose only your income class field (for example `inc_quan`)
 
-	Open the attribute table of the education layer: the income classes are now next to the education classes. Cells without valid income data get an empty (`NULL`) value.
+	Open the attribute table of the education layer: the income classes are now next to the education classes. In this data, the cells without data are the same for both themes, so both layers contain the same cells and every cell should get an income class. With other data, cells that are missing from the join layer would get an empty (`NULL`) value.
 
 <!-- TODO (Rowan): screenshot of the Add Vector Join dialog with grid_income as join layer, id_nro as join and target field, and only inc_quan ticked. Save as Assets/3_Exercise/QGIS_vector_join.png and add: ![Joining the income classes to the education layer](../Assets/3_Exercise/QGIS_vector_join.png) -->
 
@@ -238,6 +238,6 @@ Look at each exported map as if you were seeing it for the first time.
 
 ## 3 Quiz
 
-After submitting your maps, complete the **Exercise 3 quiz on Moodle**. It has multiple choice and open questions about [Theory 3](3_Theory.md) and about this exercise: grid data, cleaning up data, proportions, quantiles, conditional statements, your results and the choices you made for your maps. Keep your QGIS project and your notes from section 1.5 at hand.
+After submitting your maps, complete the **Exercise 3 quiz on Moodle**. It has multiple choice and open questions about [Theory 3](3_Theory.md) and about this exercise: grid data, cleaning up data, proportions, quantiles, conditional statements, joining layers, your results and the choices you made for your maps. Keep your QGIS project and your notes from section 1.5 at hand.
 
 # Well done! You have mapped where social disadvantage concentrates in the Helsinki metropolitan area. What else would you want to know before calling an area segregated?
