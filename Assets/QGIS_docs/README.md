@@ -8,7 +8,7 @@ so that the course does not depend on links to an external website.
 
 | File | Original location in QGIS-Documentation |
 |--|--|
-| `mAction*.png`, `mGeorefRun.png`, `north_arrow.png` | `static/common/` |
+| `mAction*.png`, `mIcon*.png`, `mGeorefRun.png`, `north_arrow.png` | `static/common/` |
 | `datasource_manager.png` | `docs/user_manual/managing_data_source/img/` |
 | `plugins_all.png` | `docs/user_manual/plugins/img/` |
 | `toolbox.png` | `docs/user_manual/processing/img/` |

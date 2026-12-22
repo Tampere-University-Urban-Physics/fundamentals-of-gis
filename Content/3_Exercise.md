@@ -6,30 +6,36 @@ By Tuomas Väisänen, Sara Todorovic, Tatu Leppämäki & Markus Jylhä for USP-3
 
 *Updated by Rowan van der Kaaden*
 
-## OVERVIEW & PURPOSE
-The theme for this exercise is socio-spatial differentiation & social segregation for which we will be looking at the Helsinki metropolitan area’s population dynamics.  One of the key components of the city is as Shakespeare so eloquently put in Coriolanus, “What is the city, but the people?”.
+> [!NOTE]
+> **Use of AI:** This material was revised with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
 
-You will be using the Statistics Finland’s Grid Database 2016 about the social structure in 250x250m grid cells. Our task today is to study socio-spatial differentiation and pinpoint low-education and low-income grid cells.
+## Overview & purpose
+The theme for this exercise is socio-spatial differentiation & social segregation, for which we will be looking at the population of the Helsinki metropolitan area. One of the key components of the city is, as Shakespeare so eloquently put it in Coriolanus, “What is the city, but the people?”.
 
-To do this, the data needs some clean-up, some fields need to be calculated and the lowest quartiles for income and education have to be found. You will be learning to use the conditional statement functionality. The results are once again to be visualized on a map and to be reflected on.
+You will be using Statistics Finland’s Grid Database 2016, which describes the social structure of the population in 250 x 250 m grid cells. Our task is to study socio-spatial differentiation and **pinpoint the grid cells with a low level of education and a low income level**.
 
-## OBJECTIVES
-1. Examining the socio-economic structure of the Helsinki Metropolitan Region and pinpointing the areas with the lowest educational & income level on a map
+To do this, the data needs some clean-up, some fields need to be calculated, and the lowest quartiles for income and education have to be found. You will learn to use **conditional statements** in expressions. The results are once again visualized on maps.
 
-2. Familiarizing yourself with raster data and data classification
+## Objectives
 
-3. Familiarizing yourself with using expressions and conditional statements
-	- Using more complex expressions
-	- Using conditional statements to reclassify field values
+By the end of this exercise, you will be able to:
 
-## DATA USED/NEEDED
+- **Map the socio-economic structure** of the Helsinki metropolitan area and pinpoint the areas with the lowest level of education and income
+- **Explain why grid data looks like a raster but is stored as vector data**, and what that means for how you process it
+- **Clean up data** with missing values, and explain why this is needed
+- **Calculate proportions** and **classify data into quantiles**
+- **Use conditional statements** (`CASE WHEN … THEN … END`) to reclassify field values
 
-1. Statistics Finland’s Grid Database 2016
-	- Our data set covers the area of the Helsinki metropolitan region.
-	
+## Data used
+
+- Statistics Finland’s Grid Database 2016 (`Helsinki_MetReg_YKR_Grid_2016_crs3067.shp`)
+	- Covers the Helsinki metropolitan area (Helsinki, Espoo, Vantaa and Kauniainen) in 250 x 250 m grid cells, in ETRS89 / TM35FIN(E,N) (EPSG:3067).
 	- See: https://stat.fi/en/services/statistical-data-services/geographic-data/grid-database
-	
-	- The attribute table’s field names are in Finnish, but there’s a pdf included in the course data with the translations, explanations for the field names and longer descriptions (in English, Finnish, and Swedish).
+	- The field names are in Finnish, but the data folder includes PDF files with the field names, explanations and longer descriptions in English, Finnish and Swedish (`rttk2016_tluettelo_en.pdf` lists all fields, `rttk2016_kuvaus_en.pdf` describes the data).
+	- © Statistics Finland, Grid Database 2016, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> [!NOTE]
+> **Raster or vector?** The grid looks like a raster: a regular pattern of equally sized squares, like pixels in an image. But it is stored as a **vector** layer: every cell is a separate square **polygon** with its own row in the attribute table, holding more than 100 fields. A raster has one value per cell in each band and no attribute table. So even though it looks like a raster, you process this data with vector tools: selections, the field calculator and graduated symbology (see *Raster or vector?* in [Theory 3](3_Theory.md#raster-or-vector)).
 
 ## Completion
 
@@ -37,244 +43,196 @@ Complete the exercise and submit at least the following:
 
 1. Maps of the outcome of the exercise
 
-	- Remember: all maps should have a legend, a scale bar and a north arrow
+	- Use what you learned in Exercises 1 and 2 to decide yourself which map elements your maps need
 
-	- Use the tips from the Crash Course to improve your map
+2. The Exercise 3 quiz on Moodle (see [section 3](#3-quiz))
 
-2. A short reflection (200-300 words) on this exercise and your map
+Before you submit, check your maps with [section 2](#2-check-your-map-before-submitting).
 
-## EXERCISE PHASES
+## 1 Exercise phases
 
-### 1.1. Getting familiar with the data
+### 1.1 Getting familiar with the data
 
-1. Download 3_Exercise_data.zip from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract the contents from the zip. Add the data to your GIS project.
+1. **Download the data.** Download `3_Exercise_data.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data), save it in a folder for this exercise, and extract the contents from the zip. Add `Helsinki_MetReg_YKR_Grid_2016_crs3067.shp` to a new QGIS project.
 
-2. **Go through the attribute table and use the pdf-files to decipher the meanings of each field**. The attribute table consists of a few themes (recognizable by the prefixes) and slightly over 100 fields.
-	- The fields we’re using depict the following:
-		- **ko_perus**: Inhabitants with no qualification after basic-level studies, education theme’s prefix ko_
-		- **hr_pi_tul**: Inhabitants belonging to the lowest income category, Inhabitants’ income theme’s prefix hr_
-		- Under each theme, eg. education (prefix ko_) the first field has the total value of each grid cell (feature) in that field. We’ll need these total fields in the analysis:
-			- Level of education: **ko_ika18y ** (Total number of people in grid cell, aged 18 or over)
-			- Level of income: **hr_tuy** (Total number of people in grid cell, aged 18 or over)
-			- Note: ko_ika18y and hr_tuy both contain the same values. However, for clarity you might want to use the one with the same prefix as the one you are comparing it to.
-	- Background map.
-		- You can use for example satellite imagery like we did in Exercise 2, or OpenStreetMaps, which you can add using the same steps as for google satellite imagery. 
+2. **Decipher the fields.** Open the attribute table ![](../Assets/QGIS_docs/mActionOpenTable.png) and use the PDF files to find out what the fields mean. The fields are grouped in themes, recognizable by their prefix (for example `he_` for inhabitants, `ko_` for education, `hr_` for income). The first field of each theme holds the total for that theme in the grid cell. In this exercise we use:
 
-Remember that if you first bring in your data (from the practical folder), the background map should project automatically to the right coordinate system.
+| Theme | Field | Meaning |
+|--|--|--|
+| Education (`ko_`) | `ko_perus` | Inhabitants with no qualification after basic-level studies |
+| | `ko_ika18y` | Total: inhabitants aged 18 or over |
+| Income (`hr_`) | `hr_pi_tul` | Inhabitants belonging to the lowest income category |
+| | `hr_tuy` | Total: inhabitants aged 18 or over |
 
---- 
+> [!NOTE]
+> `ko_ika18y` and `hr_tuy` contain the same values. For clarity, use the total with the same prefix as the field you compare it to.
 
-### 1.2. Cleaning up the data
+3. **Add a background map.** A background map helps the reader to recognise the area. Add your grid layer **first**, so that the project uses its CRS (EPSG:3067); the background map is then reprojected to fit automatically. You have several options:
 
-1. As you browsed the attribute table of the data, you might’ve noticed that **some fields have the value -1. This is because the population within the grid cell is so small that providing the value would violate data privacy protection laws. You’ll have to clean up the data**, there are a few ways to do this but here we are focusing on selections.
-	- -1 is a placeholder value for NoData or NotAvailable and not an actual value. It does not mean that there are actually -1 people in the cell...
-	- The Basic-level studies field (ko_perus) depicts the amount of people whose highest achieved level of education is basic-level studies. It has values of -1 for those grids that have less than 10 people over 18 years old (ko_ika18y).
-	- Same applies for the low-income variables hr_pi_tul and hr_tuy.
+	- **OpenStreetMap**: in the Browser panel, double-click *OpenStreetMap* under *XYZ Tiles*.
+	- **Other XYZ tiles**, like the *Google Satellite* imagery from Exercise 2: right-click *XYZ Tiles* > *New Connection*, give it a name and paste the URL of the tile service. For example, a light grey map that works well under colourful data: `https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png` (CARTO Positron, © OpenStreetMap contributors © CARTO).
+	- **QuickMapServices (QMS)**, the plugin you installed in Exercise 1, has many more background maps. Open the *Search QMS* panel with its icon (it opens below your toolbox), search for a map and press *Add*.
 
-2. **You could use select by expression** to select the features that have values in the two wanted fields (ko_perus, hr_pi_tul) that are 0 or greater AND have people living in them (ko_ika18y, hr_tuy):
-![enter image description here](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Exercise/3_Exercise_datacleanup_expression.png)
-	- Hint: Crash Course 2.1 step 8
-	- After the selection, save the selected features as a new shapefile (Right click layer with selection > *Export* > *Save selected features as…*).
-		- Don't forget to give the new file an informative name and save it in your folder! 
+![The Search QMS button](../Assets/3_Exercise/3_Exercise_QMS_1.png)
 
-	*Tip: If you are confused with the formula, try reading it aloud: “Select the features where X is greater than 0 AND Y is greater or equal than 0, AND…”*
+![The Search QMS panel with some background maps](../Assets/3_Exercise/3_Exercise_QMS_2.png)
 
-3. **You should end up with a new layer without any -1 values in the four wanted fields.**
-4. Optionally, you can export the -1 values to a separate layer too to depict the "no value" areas in the final map. 
-	- Hint: There is a way to invert your selection, see if you can find it!  
+> [!NOTE]
+> Background maps are online services: they can be slow, limited to certain scales, or disappear. Some services in QMS no longer work. If a map stays empty, try another one. Remember to credit the background map on your final map.
+
+> [!TIP]
+> Which background map suits a map of education and income levels? A busy satellite image competes with your data, while a light grey map lets it stand out.
 
 ---
 
-### 1.3. Calculating the proportions
+### 1.2 Cleaning up the data
 
-1. **In the newly created layer, use the *field calculator* to calculate new fields with the percentage of the population of different education or income levels**
-	- Calculate the proportions of the wanted fields 
-		- Make sure to use the correct variables when calculating. To get the percentage, we want to divide by the total number field of each theme in the calculation.
-			- Level of education: ko_ika18y (Aged 18 or over, total)
-			- Level of income: hr_tuy (Aged 18 or over, total)
-		- For example: to calculate the share of residents with only a basic-level studies in grid cells: (ko_perus / ko_ika18y) * 100 (Studied value divided by total value gives the share, *100 makes the result as %). For income, use the hr_pi_tul and hr_tuy fields.
-		- Make sure the field type is set to decimal numbers and make the values have at least 2 decimal numbers (precision).
-		- Name the fields accordingly. Note: Shapefile allows only 10 characters in the field name and no spaces.
-	- Hint: Crash Course 2.1 step 7
+1. **Find the problem.** As you browsed the attribute table, you might have noticed that **some fields have the value `-1`**. This does not mean that −1 people live in the cell: `-1` is a placeholder for "no data". When fewer than 10 adults live in a grid cell, Statistics Finland hides the values, because with so few people it would be easy to find out the education or income of individual people (data privacy protection). In our fields, the cells with 1 to 9 adults have `-1` in `ko_perus` and `hr_pi_tul`.
 
-2. **You should end up with two new fields that all have percentage values.**
+2. **Why clean up?** QGIS does not know that `-1` means "no data": it treats it as a number. If we leave these cells in, `-1` ends up in our calculations: `-1 / 5 * 100` gives a proportion of −20 %, which is impossible. These false values also shift the class boundaries we calculate in section 1.4, so **every** cell could end up in the wrong class. There is a second problem: cells where nobody aged 18 or over lives have `0` in `ko_ika18y`, and **dividing by zero** is not possible. So for our analysis, we only want the cells that have a real value (`0` or more) **and** at least one adult living there. See *Data preparation* in [Theory 3](3_Theory.md#data-preparation) for more background.
 
---- 
+3. **Check where data is missing.** We do two analyses, one for education and one for income. Do both themes have `-1` in the same cells? Use *Select by Expression* ![](../Assets/QGIS_docs/mIconExpressionSelect.png) (see Exercise 1, step 2.1 if you don't remember how) to select the cells with `"ko_perus" = -1` and note how many features are selected (shown at the top of the attribute table and in the status bar). Then do the same for `hr_pi_tul`, and finally for both at once with `AND`. If all three numbers are the same, the missing data is in exactly the same cells for both themes, so you can clean up both themes in one go and keep everything in one layer.
 
-### 1.4. Quantiles and reclassification
+> [!NOTE]
+> This is not true for every dataset. If the missing values are in different cells for different themes, cleaning them all up at once throws away valid data for one theme just because another theme is missing there. Then you clean up each theme separately, in its own layer.
 
-1. **Our newly created proportion fields are tempting, but let’s take it to the next level with
-quantiles**
-	- In the Layer Properties Symbology-tab and under the *Graduated* symbols you can find different classification modes.
-	- When classifying data with *Equal Count* as the classification method and setting the number of classes to four, each class is called a quartile.
-		- Thus, each class has the same number of entries (hence equal count)
+4. **Select the valid cells.** Select the cells that have valid data for both themes. For education, the expression is:
 
-2. **We’re going to have to utilize QGIS’s visualization tools to find out the class boundaries for
-quantiles within QGIS.** You could also use any statistical analysis application (Excel, LibreCalc,
-SPSS etc.) to find out the boundaries.
-	- So, open the *symbology* tab of the layer, select *graduated*, select the correct field
-		- E.g., Basic-level education proportion
-	-  Switch mode to *Quantiles (Equal Count)* and drop the number of classes from 5 down to 4. Click *Classify*
-		- Make notes about the class boundaries because you’re going to use them soon. For Basic-level education they look something like this:
-![enter image description here](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Exercise/3_Exercise_data_classification_edu.png)
-		- Do the same for the remaining proportion field (level of income percentage) and make notes about the class boundaries for that field as well.
+	```
+	"ko_ika18y" > 0 AND "ko_perus" >= 0
+	```
 
-3. **Now that we have the boundaries for the two classifications, it’s time to reclassify the data
-into four classes.**
-	- Open the *attribute table* and *field calculator*, we’re creating new fields for the reclassified values using a slightly more complex conditional statement this time. 
-		- Note! Do all the analyses in the same layer so that you get the new columns in the same layer.
-	- The logic behind the numbering of the classes should be the same across all the reclassifications. In this instance our logic can be as follows: class 1 is the lowest (e.g. lowest share of inhabitants with no qualification after basic-level studies) and class 4 is the highest quartile (e.g. highest share of inhabitants with no qualification after basic level studies).
-	- Let’s use the conditional statement first for basic-level education proportions. This is where you use the class boundary notes. The expression looks something like this:
-![enter image description here](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Exercise/3_Exercise_reclassification.png)
-	- NOTE: Use a dot as a decimal separator instead of comma.
-	- Check the *attribute table* that the values are correct (click the new column field name to order the values in order to see the highest and lowest values, you should only have numbers 1, 2, 3 and 4).
-		- If the fields turn out empty , check that “Only update X selected features” is ticked off in the field calculator.
-	- Do the same for the remaining proportion field.
-		- Again, read the expression aloud if you don’t understand it!
+	Extend it yourself with the same conditions for the income fields (`hr_tuy` and `hr_pi_tul`).
 
-4. **Now that you’ve reclassified the proportions into classes 1, 2, 3 or 4 it’s time to find the low
-education & low-income areas in Helsinki metropolitan region.**
-	
-	- Select the grid squares that have been given the classification 4 in both of the reclassified fields
-		- Do you remember how to select attributes based on their value? Hint: check section 1.2 in this exercise.
-	- Save the selection as a new layer and give it an informative name
-	- Compose a map of the results
+5. **Extract the selection into a new layer.** Right-click the grid layer > *Export* > *Save Selected Features As…* and save the selected cells as a new shapefile with an informative name (for example `grid_cleaned.shp`) in your exercise folder. This way the original data stays untouched, and you do the rest of the exercise in this new layer.
+
+> [!TIP]
+> If an expression confuses you, read it aloud: “Select the features where `ko_ika18y` is greater than 0 AND `ko_perus` is greater than or equal to 0.”
+
+6. **Optional: keep the "no data" cells.** The cells you did **not** select are the ones without data. Do you want to show them in your final map? *Invert Feature Selection* ![](../Assets/QGIS_docs/mActionInvertSelection.png) selects them, and you can save them as a separate layer (right-click > *Export* > *Save Selected Features As…*).
 
 ---
 
-### 1.5. Map outputs
+### 1.3 Calculating the proportions
 
-1. Time to make your maps! Think of which maps would be good to describe this analysis. What information do you want to communicate? **Hints:**
-	- Make two maps with graduated symbology showing quantiules, one for income and one for education
-	- Make a map highlighting grid squares where both income level and education are classed 4 to highlight issues with social segregation
-	- Think about whether you should include the data we removed earlier(-1 entries), would it be valuable to the viewer of the map? Is the map accurate without them? How would you visualize them? Justify your choices in the reflection.
+A count like "40 people without further education" means little on its own: 40 out of 50 adults is a lot, 40 out of 2000 is not. So we calculate **proportions**: the percentage of adults in each grid cell with only basic-level education or with a low income.
 
-Don't forget to include the requirements for a good map (See Crash Course)! 
+1. **Calculate the education proportion.** In your new layer, open the *Field Calculator* ![](../Assets/QGIS_docs/mActionCalculateField.png) and create a new field:
 
-2. Optional: You can use the plugin we installed during the Crash Course, QuickMapServices (QMS), to get more basemap options
-	- You can open the *Search QMS* panel using this icon, it should open below your toolbox:
-![enter image description here](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Exercise/3_Exercise_QMS_1.png)
-	-  Here are some examples of basemaps you could use:
-![enter image description here](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Exercise/3_Exercise_QMS_2.png)
-	- Note: These are online sources, which means they might be slow and/or limited to certain scales
+	- *Output field name*: for example `educa_perc` (a shapefile allows only 10 characters and no spaces in field names)
+	- *Output field type*: *Decimal number (real)*, with a *Precision* of at least 2
+	- *Expression*: the number we study divided by the total of its theme, times 100 to get a percentage:
 
+	```
+	("ko_perus" / "ko_ika18y") * 100
+	```
+
+2. **Calculate the income proportion yourself** in the same layer (use the fields `hr_pi_tul` and `hr_tuy`), for example as `inc_perc`.
+
+3. **Check the result.** Open the attribute table and sort your new fields by clicking their headers. All values should be percentages between `0` and `100`. No value should be negative or empty.
+
+---
+
+### 1.4 Quantiles and reclassification
+
+Our proportion fields are useful, but we want to know which cells are **among the lowest-educated and lowest-income in the region**. For that, we divide the cells into **quantiles**: classes that each contain the same number of cells. With four classes, the quantiles are called **quartiles**: each holds a quarter of the cells. See *Data classification* in [Theory 3](3_Theory.md#data-classification) for what quantiles are and how they compare to other classification methods.
+
+1. **Find the class boundaries for education.** Open the layer's *Properties* > *Symbology*, choose **Graduated**, and select your education proportion field as the *Value*. Set the *Mode* to **Equal Count (Quantile)**, set the number of *Classes* to `4` and press *Classify*. Write down the class boundaries: you will need them in the next step. For the education proportion they look something like this:
+
+![The four quartile classes of the education proportion](../Assets/3_Exercise/3_Exercise_data_classification_edu.png)
+
+2. **Find the class boundaries for income.** Do the same for your income proportion field and write down its boundaries too.
+
+> [!TIP]
+> You could also find these boundaries with a statistics application (Excel, LibreOffice Calc, SPSS…), but the *Graduated* symbology is the quickest way within QGIS.
+
+3. **Decide on the class numbers.** We now store the quartiles as numbers in new fields, so that we can select and combine them. Use the same logic for every reclassification: **class 1** is the quartile with the **lowest** proportion, **class 4** the quartile with the **highest** proportion. For education, class 4 holds the cells with the highest share of inhabitants with only basic-level education.
+
+4. **Reclassify the education proportion.** Open the *Field Calculator* again and create a new field, for example `edu_quan`, of type *Whole number (integer)*. Use a **conditional statement** with your class boundaries. It checks each `WHEN` from top to bottom and gives the cell the value after `THEN` for the first condition that is true:
+
+![The reclassification of the education proportion in the Field Calculator](../Assets/3_Exercise/3_Exercise_reclassification.png)
+
+> [!NOTE]
+> - Use a **dot** as the decimal separator (`13.64`), not a comma.
+> - Read the expression aloud if you don't understand it: “When `educa_perc` is smaller than 13.64, then 1; when it is 13.64 or more and smaller than 20, then 2…”
+
+5. **Reclassify the income proportion** in the same way into a new field, for example `inc_quan`, with your income class boundaries.
+
+6. **Check the result.** Sort the new fields in the attribute table. They should only contain the values `1`, `2`, `3` and `4`, and each class should hold roughly the same number of cells.
+
+---
+
+### 1.5 Finding the low-education & low-income areas
+
+Now that each cell has a class from 1 to 4 for both themes, you can combine them. Which cells belong to the highest quartile for the share of people with only basic-level education **and** for the share of people with a low income?
+
+1. **Select these cells** with *Select by Expression*, using your two reclassified fields. You have written expressions like this in section 1.2: this time, write it yourself.
+
+2. **Save the selection as a new layer** with an informative name in your exercise folder.
+
+3. **Explore the result.** Where are these cells? Are they spread out or clustered in certain neighbourhoods? Compare them with the education and income quartiles on their own. Make notes: you need them in the quiz.
+
+---
+
+### 1.6 Map outputs
+
+1. **Make your maps.** Think about which maps describe this analysis best, and what you want to communicate with them. You could for example make:
+
+	- two maps with graduated symbology showing the quartiles, one for income and one for education
+	- a map highlighting the grid cells that are in class 4 for both income and education, to show where social segregation may be an issue
+
+2. **Decide how to show missing data.** Should your maps show the cells without data (the `-1` cells you left out)? Would they be valuable for the reader? Is the map accurate without them? How would you visualize them?
+
+3. **Choose the map elements yourself.** In Exercises 1 and 2 you learned which elements a map can have and why. This time, decide for yourself which elements each map needs, based on what it shows and who will read it. For example: does a reader of these maps need to measure distances or find their way? Which sources do you need to credit?
+
+> [!TIP]
+> When you make several maps in one project, the map in each layout normally shows whatever is visible in the main window. To keep a layout showing the right layers, select the map in the layout and tick **Lock layers** in *Item Properties* once its layers are set.
+
+4. **Reuse your layout.** Your maps share the same page size, title position, legend style and so on, so you don't need to start each layout from scratch:
+
+	- **Duplicate a layout** within the same project: in the layout window, choose *Layout* > *Duplicate Layout…* and give the copy a new name. Then change only what is different, such as the layers, title and legend.
+	- **Save a layout as a template** that you can reuse in other projects and exercises: choose *Layout* > *Save as Template…* and save the `.qpt` file in your course folder. To use it, open *Project* > *Layout Manager*, choose *Specific* under *New from Template*, select your `.qpt` file and press *Create…*.
+
+> [!TIP]
+> A template saves the layout itself (page, items, styles), not your layers. Make a template of the map layouts that you like: you can use it as a starting point for the maps in the next exercises.
 
 ---
 
 ### Optional: Refining the analysis 
 
-1. The analysis we’ve done above is quite coarse. You can refine it by using the following fields:
-	- te_vuok_as (Households living in rental dwellings, Household life theme’s prefix te_)
-		- Household life: te_taly (Households, total)
-	- pt_tyott (Unemployed, Main type of activity theme’s prefix pt_)
-		- Main type of activity: pt_tyovy (Labour force, total)
+The analysis above is quite coarse: education and income alone don't tell the whole story. You can refine it with these fields:
 
-2.  You should use the original grid data and not the one you’ve been working with. Why?
-		- You’ll have an untampered dataset and won’t lose any progress you’ve made with education and income data due to unfortunate errors. 
-		- Note: The education and income fields’ total number fields have the population 18 years old and older (can you think of why?), but the totals for household and unemployment fields use different metrics: Total number of households and total number of available workforces.
-		- Before tampering with the original grid file, you should save it as a new file, so you have a clean backup to fall back on. 
+| Theme | Field | Meaning |
+|--|--|--|
+| Household life (`te_`) | `te_vuok_as` | Households living in rental dwellings |
+| | `te_taly` | Total: households |
+| Main type of activity (`pt_`) | `pt_tyott` | Unemployed |
+| | `pt_tyovy` | Total: labour force |
 
-3. When you’ve reclassified the proportions to the quartiles, you can join the layers using the id_nro field. Joining the layers means that you combine data from different layers. The layers to be joined need to have an attribute that is shared (here id_nro field), which is used as the spatial relationship of the layers. 
-	- You can select which fields to join, so you don’t have to join all the fields, just the
-reclassified fields for rented dwellings and unemployment.
+1. **Start again from the original grid data**, not from the layers you made above. This way you work with an untampered dataset, and you don't lose the work you did for education and income if something goes wrong.
 
-4. Compose a map of the results
-	- How do the refined results differ from the coarser results?
-	- Are these refined results enough to delineate segregated areas?
-		- Would you need additional data? What data?
+> [!NOTE]
+> The totals for education and income are the inhabitants aged 18 or over (why do you think that is?), but the totals for these themes are different: the number of households and the labour force. Check how `-1` is used in these fields before you clean them up.
 
- 
+2. **Clean up the data, calculate the proportions and reclassify them into quartiles**, like you did above. Check first whether the missing data is in the same cells as before.
 
+3. **Join the new classes to your earlier layer.** A **join** combines the attributes of two layers, using a field that both have in common. Both layers come from the same grid, so every cell has the same `id_nro`. In your earlier layer, open *Properties* > *Joins*, press ➕, choose your new layer as the *Join layer* and `id_nro` as the *Join field* and *Target field*. Under *Joined fields*, choose only the reclassified fields for rental dwellings and unemployment.
 
+4. **Make a map of the results.** How do the refined results differ from the coarser ones? Are they enough to delineate segregated areas? Would you need additional data, and what data?
 
-<!--stackedit_data:
-eyJkaXNjdXNzaW9ucyI6eyJXTXp3bHpLekNFSnJmSVFmIjp7In
-N0YXJ0IjoyMDY5LCJlbmQiOjIxNDEsInRleHQiOiItIFJlbWVt
-YmVyOiBhbGwgbWFwcyBzaG91bGQgaGF2ZSBhIGxlZ2VuZCwgYS
-BzY2FsZSBiYXIgYW5kIGEgbm9ydGggYXJyb3cifSwiNnZRdmRw
-MHJhaDl2OFA2UiI6eyJzdGFydCI6MzYxOSwiZW5kIjozNzgwLC
-J0ZXh0IjoiLSBZb3UgY2FuIHVzZSBmb3IgZXhhbXBsZSBzYXRl
-bGxpdGUgaW1hZ2VyeSBsaWtlIHdlIGRpZCBpbiBFeGVyY2lzZS
-AyLCBvciBPcGVuU+KApiJ9LCJrT0x4eEJ0UXBRaTVEQXpRIjp7
-InN0YXJ0Ijo0MjE5LCJlbmQiOjQyNTEsInRleHQiOiJZb3XigJ
-lsbCBoYXZlIHRvIGNsZWFuIHVwIHRoZSBkYXRhIn0sIkt3bnpq
-bnhQeElyVXdxS0UiOnsic3RhcnQiOjQ3NzgsImVuZCI6NTU4Ny
-widGV4dCI6IjIuICoqWW91IGNvdWxkIHVzZSBzZWxlY3QgYnkg
-ZXhwcmVzc2lvbioqIHRvIHNlbGVjdCB0aGUgZmVhdHVyZXMgdG
-hhdCBoYXZlIHZhbHXigKYifSwiSEJyT05jdlZ6VUx5cFBkeCI6
-eyJzdGFydCI6ODQ2MiwiZW5kIjo5NDAwLCJ0ZXh0IjoiMy4gKi
-pOb3cgdGhhdCB3ZSBoYXZlIHRoZSBib3VuZGFyaWVzIGZvciB0
-aGUgdHdvIGNsYXNzaWZpY2F0aW9ucywgaXTigJlzIHRpbWUgdG
-/igKYifSwiejFGcEpXZ1doendWQUhMdyI6eyJzdGFydCI6MTA3
-MzMsImVuZCI6MTA4MzAsInRleHQiOiItIE1ha2UgdHdvIG1hcH
-Mgd2l0aCBncmFkdWF0ZWQgc3ltYm9sb2d5IHNob3dpbmcgcXVh
-bnRpdWxlcywgb25lIGZvciBpbmNvbWUgYW5k4oCmIn0sIjdUSW
-5QVnFhRXl0YkFQOFoiOnsic3RhcnQiOjExMjAyLCJlbmQiOjEx
-Mjc3LCJ0ZXh0IjoiRG9uJ3QgZm9yZ2V0IHRvIGluY2x1ZGUgdG
-hlIHJlcXVpcmVtZW50cyBmb3IgYSBnb29kIG1hcCAoU2VlIENy
-YXNoIENvdXJzZSkhIn0sIlZJU1BmUTVBODdGMGR4QmYiOnsic3
-RhcnQiOjEwNTY2LCJlbmQiOjEwNTg2LCJ0ZXh0IjoiIyMjIDEu
-NS4gTWFwIG91dHB1dHMifSwiUHdwak1qNlJPMFdYSVc4QSI6ey
-JzdGFydCI6MTI3MiwiZW5kIjoxMzM4LCJ0ZXh0IjoiMi4gRmFt
-aWxpYXJpemluZyB5b3Vyc2VsZiB3aXRoIHJhc3RlciBkYXRhIG
-FuZCBkYXRhIGNsYXNzaWZpY2F0aW9uIn0sIlZYSGhaaTNaMHJ3
-dUJWcW8iOnsic3RhcnQiOjcwMTgsImVuZCI6NzA1NywidGV4dC
-I6IiMjIyAxLjQuIFF1YW50aWxlcyBhbmQgcmVjbGFzc2lmaWNh
-dGlvbiJ9LCIxWUpCME1FV1pBdmo0SjhwIjp7InN0YXJ0IjoxMD
-A3OCwiZW5kIjoxMDI0MywidGV4dCI6IjQuICoqTm93IHRoYXQg
-eW914oCZdmUgcmVjbGFzc2lmaWVkIHRoZSBwcm9wb3J0aW9ucy
-BpbnRvIGNsYXNzZXMgMSwgMiwgMyBvciA0IGl04oCZ4oCmIn19
-LCJjb21tZW50cyI6eyJxWkxIQkZrNldiU0kxNnk4Ijp7ImRpc2
-N1c3Npb25JZCI6IldNendsekt6Q0VKcmZJUWYiLCJzdWIiOiJn
-aDo0MDMwNDc4OCIsInRleHQiOiJVcGRhdGUgdGhpcyBvbmNlIE
-kgdXBkYXRlZCBtYXAgcmVxdWlyZW1lbnRzIHNlY3Rpb25zIiwi
-Y3JlYXRlZCI6MTc5MjQ4MTExNjI2Nn0sInpOTXlzUlczNnZTZ3
-BWVVMiOnsiZGlzY3Vzc2lvbklkIjoiNnZRdmRwMHJhaDl2OFA2
-UiIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFkZCBpbn
-N0cnVjdGlvbnMgaG93IHRvIGFkZCBvdGhlciB0eXBlcyBvZiBt
-YXBzIiwiY3JlYXRlZCI6MTc5MjQ4NzU3NTUxMn0sInM4enAxSE
-5mQkZZUFNseFIiOnsiZGlzY3Vzc2lvbklkIjoia09MeHhCdFFw
-UWk1REF6USIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6Ik
-5vIGV4cGxhbmF0aW9uIHdoeT8iLCJjcmVhdGVkIjoxNzkyNDg3
-NjUzMTE3fSwiTzRYWGxqclZsaXlsMHN4USI6eyJkaXNjdXNzaW
-9uSWQiOiJLd256am54UHhJclV3cUtFIiwic3ViIjoiZ2g6NDAz
-MDQ3ODgiLCJ0ZXh0IjoiU2VsZWN0aW5nIHRoZW0gYWxsIGF0IG
-9uY2Ugd29ya3MgZm9yIHRoZSBmaW5hbCByZXN1bHRzLCBjZWxs
-cyB0aGF0IGhhdmUgYm90aCB0aGUgbG93ZXN0IHF1YXJ0aWxlLC
-BidXQgbm90IGZvciB0aGUgc2VwYXJhdGUgYW5hbHlzZXMgd2hp
-Y2ggd2UgYXJlIGRvaW5nIHRvbywgSSB0aGluayB0aGlzIHNob3
-VsZCBiZSBzZXBhcmF0ZWQuIiwiY3JlYXRlZCI6MTc5MjQ4Nzgy
-ODY0Nn0sIm9NOHJCTFpkSGt3YzVXOGMiOnsiZGlzY3Vzc2lvbk
-lkIjoiSEJyT05jdlZ6VUx5cFBkeCIsInN1YiI6ImdoOjQwMzA0
-Nzg4IiwidGV4dCI6Ik1ha2UgdGhpcyBlYXNpZXIgdG8gcmVhZC
-IsImNyZWF0ZWQiOjE3OTI0ODkzOTMwMDV9LCJuQjQ5cGNTZlVF
-NGZ5Y3o1Ijp7ImRpc2N1c3Npb25JZCI6InoxRnBKV2dXaHp3Vk
-FITHciLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJcIllv
-dSBjb3VsZFwiIG5vdCBcIk1ha2VcIiIsImNyZWF0ZWQiOjE3OT
-I0ODk1MTMxODJ9LCJPRmdYZmd0eWRVMTlpMVg5Ijp7ImRpc2N1
-c3Npb25JZCI6IjdUSW5QVnFhRXl0YkFQOFoiLCJzdWIiOiJnaD
-o0MDMwNDc4OCIsInRleHQiOiJVcGRhdGUiLCJjcmVhdGVkIjox
-NzkyNDg5NTI1MzEyfSwidE5GV2t5bGdKWHhuWVpiSCI6eyJkaX
-NjdXNzaW9uSWQiOiJWSVNQZlE1QTg3RjBkeEJmIiwic3ViIjoi
-Z2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiQWRkIHNlY3Rpb24gb24gaG
-93IHRvIG1ha2UgdGVtcGxhdGVzIiwiY3JlYXRlZCI6MTc5MjQ4
-OTU0MTY2MH0sImIxaHhEQWd4OFhieFJMbU8iOnsiZGlzY3Vzc2
-lvbklkIjoiUHdwak1qNlJPMFdYSVc4QSIsInN1YiI6ImdoOjQw
-MzA0Nzg4IiwidGV4dCI6IkFkZCBleHBsYW5hdGlvbiBob3cgdG
-hpcyBpcyByYXN0ZXIgYW5kIHZlY3RvciBkYXRhIGluIGEgd2F5
-IiwiY3JlYXRlZCI6MTc5MjQ4OTU5NzM0MH0sImVDeVdlS1BWZ0
-Q5ODNxZHkiOnsiZGlzY3Vzc2lvbklkIjoiVlhIaFppM1owcnd1
-QlZxbyIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFkZC
-ByZWZlcmVuY2UgdG8gd2hhdCBxdWFudGlsZXMgYXJlIiwiY3Jl
-YXRlZCI6MTc5MjQ5MDA2NzQwMn0sIml2emc0YXBaM29XaTBOZD
-IiOnsiZGlzY3Vzc2lvbklkIjoiMVlKQjBNRVdaQXZqNEo4cCIs
-InN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IlRoaXMgc2hvdW
-xkIGJlIDEuNSBJIHRoaW5rIiwiY3JlYXRlZCI6MTc5MjQ5MDEz
-NzI5NX19LCJoaXN0b3J5IjpbNTE5MjIyNDMsMTUwNDEwNTg3OS
-wxOTc1MzI3Nzk4LDg2NTQ0NTU2NywtMTExMDU1MTUyLC0yMDI1
-OTU1MjQ0LC0yMTQzMTc3NjE3LC05NzQ1MDE5NjQsMTAzNDcyNT
-k5LDE0NjkxMjQ0ODEsLTY5NDg5MDQzMyw2MDY0NDQyMTEsMjAz
-MzAwNjUyMywtNjU0NjQzMzA5LC0xNTkxMzAxMjg0LC0xODAwNj
-Y0MzUsOTY3MDk0MDU5LDU4NTY3NTk4MSwtMTk3NDI4MzQzNSwt
-MjA1ODkzOTc2NV19
--->
+---
+
+## 2 Check your map before submitting
+
+Look at each exported map as if you were seeing it for the first time.
+
+- [ ] Can a reader tell what each map shows and where it is, without reading this exercise?
+- [ ] Do the classes and colours match the story you want to tell, and is it clear how cells without data are shown?
+- [ ] Did you choose the map elements on purpose, and is nothing missing or unnecessary?
+- [ ] Is all text readable, and is your name on the map?
+
+## 3 Quiz
+
+After submitting your maps, complete the **Exercise 3 quiz on Moodle**. It has multiple choice and open questions about [Theory 3](3_Theory.md) and about this exercise: grid data, cleaning up data, proportions, quantiles, conditional statements, your results and the choices you made for your maps. Keep your QGIS project and your notes from section 1.5 at hand.
+
+# Well done! You have mapped where social disadvantage concentrates in the Helsinki metropolitan area. What else would you want to know before calling an area segregated?
