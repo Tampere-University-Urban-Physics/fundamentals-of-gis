@@ -70,7 +70,7 @@ You may use generative AI tools to **support your learning** in this course. AI 
 > [!TIP]
 > Tampere University students can use the **AI chatbot provided by the university** with their TUNI credentials. It is approved by the university and meets its data protection requirements. AI also uses a lot of energy: for quick questions, the course materials or a search engine are often enough.
 
-**How we used AI.** Parts of the course materials were revised in 2026 with the help of generative AI. Each section where this was done says so in a note at the top, together with what the AI was used for. AI also helped draft this section on the use of AI. The teachers reviewed all changes and are responsible for the content.
+**How we used AI.** Parts of the course materials were revised with the help of generative AI. Each section where this was done says so in a note at the top, together with what the AI was used for. AI also helped draft this section on the use of AI. The teachers reviewed all changes and are responsible for the content.
 
 This follows the Tampere University [guidelines on AI as a support for learning](https://www.tuni.fi/en/it-services/handbook/artificial-intelligence/ai-in-studies/ai-support-learning). If you are unsure whether a certain use of AI is allowed, ask in the chat.
 
