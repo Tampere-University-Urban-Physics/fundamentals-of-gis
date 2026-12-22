@@ -8,7 +8,7 @@ so that the course does not depend on links to an external website.
 
 | File | Original location in QGIS-Documentation |
 |--|--|
-| `mAction*.png`, `mIcon*.png`, `north_arrow.png` | `static/common/` |
+| `mAction*.png`, `mIcon*.png`, `mGeorefRun.png`, `north_arrow.png` | `static/common/` |
 | `datasource_manager.png` | `docs/user_manual/managing_data_source/img/` |
 | `plugins_all.png` | `docs/user_manual/plugins/img/` |
 | `toolbox.png` | `docs/user_manual/processing/img/` |
@@ -16,3 +16,4 @@ so that the course does not depend on links to an external website.
 | `vector_source_menu.png` | `docs/user_manual/working_with_vector/img/` |
 | `map_mainproperties.png`, `legend_items.png` | `docs/user_manual/print_layout/layout_items/img/` |
 | `page_properties.png` | `docs/user_manual/print_layout/img/` |
+| `mercator_projection.png`, `plate_carree_projection.png`, `projection_families.png`, `utm_zones.png` | `docs/gentle_gis_introduction/img/` |
