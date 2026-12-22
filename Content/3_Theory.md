@@ -37,6 +37,12 @@ Understanding socio-spatial differentiation helps to find areas with higher leve
 
 The photo series [*Unequal Scenes*](https://www.theguardian.com/cities/gallery/2016/jun/23/south-africa-divided-cities-apartheid-photographed-drone) by Johnny Miller shows what segregation can look like from above: drone photos of South African cities, where informal settlements and wealthy neighbourhoods lie side by side, often separated by only a road or a fence[^1].
 
+![Drone photo of Kya Sands and Bloubosrand in Johannesburg: an informal settlement and a wealthy suburb separated by a single road.](https://i.guim.co.uk/img/media/2f4f21ad8cfc3328301f1f250c322dc60977e9fc/0_0_3984_2232/master/3984.jpg?width=1900&quality=85&auto=format&fit=max&s=8806dda696925420d60bc36b1a138263)
+
+*Kya Sands/Bloubosrand, from Unequal Scenes: Segregation of urban spaces in South Africa by Johnny Miller. Photograph: Johnny Miller/Millefoto/Rex/Shutterstock*[^1]
+
+<!-- This photo is a licensed Shutterstock image, so it is shown from The Guardian's server and not copied into this repository. -->
+
 ### How GIS helps
 
 GIS is a powerful tool to analyse and understand socio-spatial differentiation. By **combining spatial data with social and demographic data**, GIS lets researchers and planners study the relationship between social groups and the places they live in. Step by step, this often goes as follows (Figure 3):
