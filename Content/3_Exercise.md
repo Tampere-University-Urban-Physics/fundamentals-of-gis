@@ -89,17 +89,22 @@ Before you submit, check your maps with [section 2](#2-check-your-map-before-sub
 
 1. **Find the problem.** As you browsed the attribute table, you might have noticed that **some fields have the value `-1`**. This does not mean that −1 people live in the cell: `-1` is a placeholder for "no data". When fewer than 10 adults live in a grid cell, Statistics Finland hides the values, because with so few people it would be easy to find out the education or income of individual people (data privacy protection). In our fields, the cells with 1 to 9 adults have `-1` in `ko_perus` and `hr_pi_tul`.
 
-2. **Why clean up?** QGIS does not know that `-1` means "no data": it treats it as a number. If we leave these cells in, `-1` ends up in our calculations: `-1 / 5 * 100` gives a proportion of −20 %, which is impossible. These false values also shift the class boundaries we calculate in section 1.4, so **every** cell could end up in the wrong class. There is a second problem: cells where nobody aged 18 or over lives have `0` in `ko_ika18y`, and **dividing by zero** is not possible. So for each analysis, we only want the cells that have a real value (`0` or more) **and** at least one adult living there. See *Data preparation* in [Theory 3](3_Theory.md#data-preparation) for more background.
+2. **Why clean up?** QGIS does not know that `-1` means "no data": it treats it as a number. If we leave these cells in, `-1` ends up in our calculations: `-1 / 5 * 100` gives a proportion of −20 %, which is impossible. These false values also shift the class boundaries we calculate in section 1.4, so **every** cell could end up in the wrong class. There is a second problem: cells where nobody aged 18 or over lives have `0` in `ko_ika18y`, and **dividing by zero** is not possible. So for our analysis, we only want the cells that have a real value (`0` or more) **and** at least one adult living there. See *Data preparation* in [Theory 3](3_Theory.md#data-preparation) for more background.
 
-3. **Select the valid cells for education.** We do two separate analyses, one for education and one for income, and each one only needs its own two fields. So we clean up the data separately for each analysis. Use *Select by Expression* ![](../Assets/QGIS_docs/mIconExpressionSelect.png) on the grid layer (see Exercise 1, step 2.1 if you don't remember how). For education, the expression is:
+3. **Check where data is missing.** We do two analyses, one for education and one for income. Do both themes have `-1` in the same cells? Use *Select by Expression* ![](../Assets/QGIS_docs/mIconExpressionSelect.png) (see Exercise 1, step 2.1 if you don't remember how) to select the cells with `"ko_perus" = -1` and note how many features are selected (shown at the top of the attribute table and in the status bar). Then do the same for `hr_pi_tul`, and finally for both at once with `AND`. If all three numbers are the same, the missing data is in exactly the same cells for both themes, so you can clean up both themes in one go and keep everything in one layer.
+
+> [!NOTE]
+> This is not true for every dataset. If the missing values are in different cells for different themes, cleaning them all up at once throws away valid data for one theme just because another theme is missing there. Then you clean up each theme separately, in its own layer.
+
+4. **Select the valid cells.** Select the cells that have valid data for both themes. For education, the expression is:
 
 	```
 	"ko_ika18y" > 0 AND "ko_perus" >= 0
 	```
 
-4. **Extract the selection into a new layer.** Right-click the grid layer > *Export* > *Save Selected Features As…* and save the selected cells as a new shapefile with an informative name (for example `grid_education.shp`) in your exercise folder. This way the original data stays untouched, and the new layer only contains cells with valid education data.
+	Extend it yourself with the same conditions for the income fields (`hr_tuy` and `hr_pi_tul`).
 
-5. **Do the same for income.** Write the expression for the income fields (`hr_tuy` and `hr_pi_tul`) yourself, and extract the selected cells into a second new layer, for example `grid_income.shp`.
+5. **Extract the selection into a new layer.** Right-click the grid layer > *Export* > *Save Selected Features As…* and save the selected cells as a new shapefile with an informative name (for example `grid_cleaned.shp`) in your exercise folder. This way the original data stays untouched, and you do the rest of the exercise in this new layer.
 
 > [!TIP]
 > If an expression confuses you, read it aloud: “Select the features where `ko_ika18y` is greater than 0 AND `ko_perus` is greater than or equal to 0.”
@@ -112,7 +117,7 @@ Before you submit, check your maps with [section 2](#2-check-your-map-before-sub
 
 A count like "40 people without further education" means little on its own: 40 out of 50 adults is a lot, 40 out of 2000 is not. So we calculate **proportions**: the percentage of adults in each grid cell with only basic-level education or with a low income.
 
-1. **Calculate the education proportion.** In your education layer, open the *Field Calculator* ![](../Assets/QGIS_docs/mActionCalculateField.png) and create a new field:
+1. **Calculate the education proportion.** In your new layer, open the *Field Calculator* ![](../Assets/QGIS_docs/mActionCalculateField.png) and create a new field:
 
 	- *Output field name*: for example `educa_perc` (a shapefile allows only 10 characters and no spaces in field names)
 	- *Output field type*: *Decimal number (real)*, with a *Precision* of at least 2
@@ -122,9 +127,9 @@ A count like "40 people without further education" means little on its own: 40 o
 	("ko_perus" / "ko_ika18y") * 100
 	```
 
-2. **Calculate the income proportion yourself** in your income layer (use the fields `hr_pi_tul` and `hr_tuy`), for example as `inc_perc`.
+2. **Calculate the income proportion yourself** in the same layer (use the fields `hr_pi_tul` and `hr_tuy`), for example as `inc_perc`.
 
-3. **Check the result.** Open the attribute tables and sort your new fields by clicking their headers. All values should be percentages between `0` and `100`. No value should be negative or empty.
+3. **Check the result.** Open the attribute table and sort your new fields by clicking their headers. All values should be percentages between `0` and `100`. No value should be negative or empty.
 
 ---
 
@@ -132,18 +137,18 @@ A count like "40 people without further education" means little on its own: 40 o
 
 Our proportion fields are useful, but we want to know which cells are **among the lowest-educated and lowest-income in the region**. For that, we divide the cells into **quantiles**: classes that each contain the same number of cells. With four classes, the quantiles are called **quartiles**: each holds a quarter of the cells. See *Data classification* in [Theory 3](3_Theory.md#data-classification) for what quantiles are and how they compare to other classification methods.
 
-1. **Find the class boundaries for education.** Open the education layer's *Properties* > *Symbology*, choose **Graduated**, and select your education proportion field as the *Value*. Set the *Mode* to **Equal Count (Quantile)**, set the number of *Classes* to `4` and press *Classify*. Write down the class boundaries: you will need them in the next step. For the education proportion they look something like this:
+1. **Find the class boundaries for education.** Open the layer's *Properties* > *Symbology*, choose **Graduated**, and select your education proportion field as the *Value*. Set the *Mode* to **Equal Count (Quantile)**, set the number of *Classes* to `4` and press *Classify*. Write down the class boundaries: you will need them in the next step. For the education proportion they look something like this:
 
 ![The four quartile classes of the education proportion](../Assets/3_Exercise/3_Exercise_data_classification_edu.png)
 
-2. **Find the class boundaries for income.** Do the same for the income proportion in your income layer and write down its boundaries too.
+2. **Find the class boundaries for income.** Do the same for your income proportion field and write down its boundaries too.
 
 > [!TIP]
 > You could also find these boundaries with a statistics application (Excel, LibreOffice Calc, SPSS…), but the *Graduated* symbology is the quickest way within QGIS.
 
 3. **Decide on the class numbers.** We now store the quartiles as numbers in new fields, so that we can select and combine them. Use the same logic for every reclassification: **class 1** is the quartile with the **lowest** proportion, **class 4** the quartile with the **highest** proportion. For education, class 4 holds the cells with the highest share of inhabitants with only basic-level education.
 
-4. **Reclassify the education proportion.** Open the *Field Calculator* of the education layer again and create a new field, for example `edu_quan`, of type *Whole number (integer)*. Use a **conditional statement** with your class boundaries. It checks each `WHEN` from top to bottom and gives the cell the value after `THEN` for the first condition that is true:
+4. **Reclassify the education proportion.** Open the *Field Calculator* again and create a new field, for example `edu_quan`, of type *Whole number (integer)*. Use a **conditional statement** with your class boundaries. It checks each `WHEN` from top to bottom and gives the cell the value after `THEN` for the first condition that is true:
 
 ![The reclassification of the education proportion in the Field Calculator](../Assets/3_Exercise/3_Exercise_reclassification.png)
 
@@ -151,7 +156,7 @@ Our proportion fields are useful, but we want to know which cells are **among th
 > - Use a **dot** as the decimal separator (`13.64`), not a comma.
 > - Read the expression aloud if you don't understand it: “When `educa_perc` is smaller than 13.64, then 1; when it is 13.64 or more and smaller than 20, then 2…”
 
-5. **Reclassify the income proportion** in the same way, in the income layer, into a new field, for example `inc_quan`, with your income class boundaries.
+5. **Reclassify the income proportion** in the same way into a new field, for example `inc_quan`, with your income class boundaries.
 
 6. **Check the result.** Sort the new fields in the attribute table. They should only contain the values `1`, `2`, `3` and `4`, and each class should hold roughly the same number of cells.
 
@@ -159,19 +164,11 @@ Our proportion fields are useful, but we want to know which cells are **among th
 
 ### 1.5 Finding the low-education & low-income areas
 
-Each cell now has a class from 1 to 4 for education and for income, but in two different layers. Which cells belong to the highest quartile for the share of people with only basic-level education **and** for the share of people with a low income? To answer that, you first need both classes in one layer.
+Now that each cell has a class from 1 to 4 for both themes, you can combine them. Which cells belong to the highest quartile for the share of people with only basic-level education **and** for the share of people with a low income?
 
-1. **Join the income classes to the education layer.** A **join** combines the attributes of two layers, using a field that both have in common. Both layers come from the same grid, so every cell has the same `id_nro` in both. Open the education layer's *Properties* > *Joins*, press ➕, and set:
+1. **Select these cells** with *Select by Expression*, using your two reclassified fields. You have written expressions like this in section 1.2: this time, write it yourself.
 
-	- *Join layer*: your income layer
-	- *Join field* and *Target field*: `id_nro`
-	- *Joined fields*: tick it and choose only your income class field (for example `inc_quan`)
-
-	Open the attribute table of the education layer: the income classes are now next to the education classes. In this data, the cells without data are the same for both themes, so both layers contain the same cells and every cell should get an income class. With other data, cells that are missing from the join layer would get an empty (`NULL`) value.
-
-<!-- TODO (Rowan): screenshot of the Add Vector Join dialog with grid_income as join layer, id_nro as join and target field, and only inc_quan ticked. Save as Assets/3_Exercise/QGIS_vector_join.png and add: ![Joining the income classes to the education layer](../Assets/3_Exercise/QGIS_vector_join.png) -->
-
-2. **Select the cells** that are in class 4 for both themes with *Select by Expression*. You have written expressions like this in section 1.2: this time, write it yourself. Then save the selection as a new layer with an informative name in your exercise folder.
+2. **Save the selection as a new layer** with an informative name in your exercise folder.
 
 3. **Explore the result.** Where are these cells? Are they spread out or clustered in certain neighbourhoods? Compare them with the education and income quartiles on their own. Make notes: you need them in the quiz.
 
@@ -219,9 +216,9 @@ The analysis above is quite coarse: education and income alone don't tell the wh
 > [!NOTE]
 > The totals for education and income are the inhabitants aged 18 or over (why do you think that is?), but the totals for these themes are different: the number of households and the labour force. Check how `-1` is used in these fields before you clean them up.
 
-2. **Extract the valid cells for each theme into new layers, calculate the proportions and reclassify them into quartiles**, like you did above.
+2. **Clean up the data, calculate the proportions and reclassify them into quartiles**, like you did above. Check first whether the missing data is in the same cells as before.
 
-3. **Join the new classes to your earlier layer** with the shared `id_nro` field, like you did in section 1.5. You only need to join the reclassified fields for rental dwellings and unemployment.
+3. **Join the new classes to your earlier layer.** A **join** combines the attributes of two layers, using a field that both have in common. Both layers come from the same grid, so every cell has the same `id_nro`. In your earlier layer, open *Properties* > *Joins*, press ➕, choose your new layer as the *Join layer* and `id_nro` as the *Join field* and *Target field*. Under *Joined fields*, choose only the reclassified fields for rental dwellings and unemployment.
 
 4. **Make a map of the results.** How do the refined results differ from the coarser ones? Are they enough to delineate segregated areas? Would you need additional data, and what data?
 
@@ -238,6 +235,6 @@ Look at each exported map as if you were seeing it for the first time.
 
 ## 3 Quiz
 
-After submitting your maps, complete the **Exercise 3 quiz on Moodle**. It has multiple choice and open questions about [Theory 3](3_Theory.md) and about this exercise: grid data, cleaning up data, proportions, quantiles, conditional statements, joining layers, your results and the choices you made for your maps. Keep your QGIS project and your notes from section 1.5 at hand.
+After submitting your maps, complete the **Exercise 3 quiz on Moodle**. It has multiple choice and open questions about [Theory 3](3_Theory.md) and about this exercise: grid data, cleaning up data, proportions, quantiles, conditional statements, your results and the choices you made for your maps. Keep your QGIS project and your notes from section 1.5 at hand.
 
 # Well done! You have mapped where social disadvantage concentrates in the Helsinki metropolitan area. What else would you want to know before calling an area segregated?
