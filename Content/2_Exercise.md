@@ -80,13 +80,11 @@ In the downloaded data, there is a file, `nokia_areena_plan.tif`, that was saved
 
 2. **Open the Georeferencer.** From the main window, choose *Layer* > *Georeferencer*. In the *Georeferencer* window, choose *File* > *Open Raster* and select `nokia_areena_plan.tif`. 
 
-<!-- TODO (Rowan): screenshot of the Georeferencer window with nokia_areena_plan.tif open and 4+ GCPs in the GCP table. Save as Assets/2_Exercise/QGIS_georeferencer_window.png and add: ![The Georeferencer window with the arena plan and the GCP table at the bottom](../Assets/2_Exercise/QGIS_georeferencer_window.png) -->
-
 3. **Plan your control points.** Georeferencing works with **ground control points (GCPs)**. A GCP is a pair of coordinates for the same location: where it is in the image (in pixels), and where it is on the map (in metres in our CRS). From these pairs, QGIS calculates how to shift, rotate, scale and stretch the image so that it fits the map. Before you start clicking, look at the plan and the map side by side and choose your points:
 
 	- **Choose features that exist in both** the plan and your map layers, and that you can pinpoint exactly: corners of buildings that already existed, road intersections, or railway crossings. The new buildings in the plan are **not** good GCPs, because they are not in your map data yet!
 	- **Spread them out** over the whole image, for example one near each corner. Points that are close together fit that area well, but the rest of the image can still be off.
-	- **Use at least four.** Each transformation type needs a minimum number of GCPs (the *Projective* transformation we use needs four). More points than the minimum let QGIS average out small clicking errors and show you how well each point fits.
+	- **Use five or six.** Each transformation type needs a minimum number of GCPs: the *Projective* transformation we use needs four. With exactly four, QGIS fits the image through all of them exactly, so it can't show you if one was clicked in the wrong place. Extra points let QGIS average out small clicking errors and show you how well each point fits.
 
 4. **Add the GCPs.** For each point:
 
@@ -95,20 +93,24 @@ In the downloaded data, there is a file, `nokia_areena_plan.tif`, that was saved
 	- Click the same location on the main QGIS map canvas. The *Georeferencer* reappears with the coordinates filled in. Press OK.
 	- Repeat for the other points. Each GCP appears in the *GCP table* at the bottom of the window.
 
+![The Georeferencer window with the arena plan and GCPs in the GCP table](../Assets/2_Exercise/QGIS_georeferencer_GCPs.png)
+
+*The GCP table in this screenshot shows the default linear transformation, before Projective was chosen in step 5, so the dX and dY values are still large.*
+
 5. **Set up the transformation.** Press *Transformation Settings* ![](../Assets/2_Exercise/QGIS_georeferencer_settings.png) in the *Georeferencer* toolbar, and set:
 
 	- *Transformation type*: **Projective**. The transformation type is the mathematical method used to fit the image to your GCPs. *Projective* can shift, rotate, scale and also correct a "tilted" image (for example a plan that was scanned or photographed at a slight angle), while keeping straight lines straight. Simpler types (such as *Helmert*) only shift, rotate and scale; more flexible types (such as *Thin Plate Spline*) bend the image locally to fit every GCP exactly.
 	- *Target CRS*: the project CRS, ETRS89 / TM35FIN(E,N)
-	- *Output file*: an informative name, for example `arena_plan_modified.tif`, in your exercise folder
+	- *Output file*: an informative name, for example `nokia_areena_plan_modified.tif` (the name QGIS suggests), in your exercise folder
 
-<!-- TODO (Rowan): screenshot of the Transformation Settings window with this exercise's settings (Projective, EPSG:3067, arena_plan_modified.tif, Set target resolution unticked). Save as Assets/2_Exercise/QGIS_transformation_settings.png and add: ![The Transformation Settings for this exercise](../Assets/2_Exercise/QGIS_transformation_settings.png) -->
+![The Transformation Settings for this exercise](../Assets/2_Exercise/QGIS_transformation_settings.png)
 
 > [!WARNING]
 > Make sure **Set target resolution** is **not** ticked. QGIS then calculates a suitable pixel size from your GCPs. If you set a resolution by hand in the wrong units, the output can become enormous or a few pixels in size.
 
 Press OK.
 
-6. **Check the residuals.** The *GCP table* now shows a *Residual* for each point: how far (in pixels) that point is from where the transformation puts it. If one point has a much larger residual than the others, it was probably clicked in the wrong place. Select it and delete or move it.
+6. **Check the residuals.** The *GCP table* now shows the *Residual* for each point with the transformation you chose: how far (in pixels) that point is from where the transformation puts it. If one point has a much larger residual than the others, it was probably clicked in the wrong place. Select it and delete or move it. If all residuals are 0, you have exactly four points: add one or two more to be able to check them.
 
 7. **Run the georeferencing.** Press *Start Georeferencing* ![](../Assets/QGIS_docs/mGeorefRun.png) in the *Georeferencer* toolbar. QGIS shows the progress and writes the new raster to your output file.
 
@@ -157,8 +159,6 @@ Now we will **remove a building that no longer exists, add the arena and the oth
 	- CRS (below *Additional dimensions*): ETRS89 / TM35FIN(E,N), the same as the other layers
 	- A new field: there is already a default field called `id`. Under *New Field*, write `road_locat` as the *Name* (it will hold the name of the road where the stop is) and set the *Type* to *Text (string)*. Press *Add to Fields List*.
 
-<!-- TODO (Rowan): screenshot of the New Shapefile Layer window for tampere_bus_stops (Point, EPSG:3067, fields id and road_locat). Save as Assets/2_Exercise/QGIS_new_shapefile_layer.png and add: ![The New Shapefile Layer window for the bus stops](../Assets/2_Exercise/QGIS_new_shapefile_layer.png) -->
-
 Press OK. You have now made an **empty point layer**: it has a file, a CRS and two attribute fields (`id` and `road_locat`), but no features yet. In the next step you fill it by digitizing one point per bus stop, and you fill in the fields with information from the roads layer.
 
 > [!TIP]
@@ -171,6 +171,8 @@ Press OK. You have now made an **empty point layer**: it has a file, a CRS and t
 	- Select the tampere_bus_stops layer again and choose *Add Point Feature* ![](../Assets/QGIS_docs/mActionCapturePoint.png). You don't need to close the *Identify Results* panel.
 	- Click on the red dot. Fill in an `id` (`1` for the first stop, `2` for the second…) and the road name in `road_locat`. Press OK.
 	- Repeat this for each bus stop, then save your layer edits and toggle editing off.
+
+![Adding a bus stop: the attribute form with the road name found with Identify Features](../Assets/2_Exercise/QGIS_add_bus_stop.png)
 
 > [!NOTE]
 > GIS data on bus stops is already available from the City of Tampere and from OpenStreetMap. Here we make our own layer to practice how new data is created.
@@ -195,8 +197,6 @@ Press OK. You have now made an **empty point layer**: it has a file, a CRS and t
 	- Your **name**.
 
 	Leave out anything that does not help to tell this story.
-
-<!-- TODO (Rowan): add a screenshot of a correctly georeferenced plan on top of the buildings and roads layers, so that students can compare their result in step 1.2.9. -->
 
 ---
 
