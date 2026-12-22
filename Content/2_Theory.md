@@ -57,7 +57,7 @@ A **geographic coordinate system** describes a location on the round Earth with 
 Both are given in degrees. Sailors used to write them in degrees, minutes and seconds (60 minutes in a degree, 60 seconds in a minute), for example 61°29′53″ N. Nowadays we mostly use **decimal degrees**, for example `61.498` N, `23.761` E for the centre of Tampere.
 
 > [!IMPORTANT]
-> Degrees are angles, not distances. One degree of latitude is always about 111 km, but one degree of longitude gets shorter towards the poles: at the equator it is about 111 km, in Tampere (61.5° N) only about 53 km. This is why you should not measure distances or areas in a CRS that uses degrees.
+> Degrees are angles, not distances. One degree of latitude is always about 111 km, but one degree of longitude gets shorter towards the poles: at the equator it is about 111 km, in Tampere (61.5° N) only about 53 km. So a distance or area **in degrees** has no fixed size in metres. You can still measure in metres in a CRS that uses degrees, as long as the tool calculates along the round Earth (see [section 1.5](#15-why-crs-matters-1-combining-data)).
 
 ### 1.4 Coordinate reference systems (CRS)
 
@@ -78,7 +78,7 @@ Two CRSs that you will see a lot in this course are:
 
 *Figure 4. The UTM zones. ETRS-TM35FIN uses zone 35 for all of Finland. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
-**Why is WGS84 not always the best choice?** WGS84 is fine for storing and sharing data, but less so for making maps or doing analysis, especially far from the equator. When you show it on a flat map, QGIS simply plots longitude as X and latitude as Y (the so-called Plate Carrée projection, below). Because a degree of longitude gets shorter towards the poles, everything at high latitudes is stretched in the east-west direction: in Finland, shapes look about twice as wide as they are. And because its units are degrees, lengths, areas and buffers are not in metres. A local projected CRS like ETRS-TM35FIN keeps distortion in Finland very small and works in metres, which is why we use it for most data in this course.
+**Why is WGS84 not always the best choice?** WGS84 is fine for storing and sharing data, but less so for making maps or doing analysis, especially far from the equator. When you show it on a flat map, QGIS simply plots longitude as X and latitude as Y (the so-called Plate Carrée projection, below). Because a degree of longitude gets shorter towards the poles, everything at high latitudes is stretched in the east-west direction: in Finland, shapes look about twice as wide as they are. And because its units are degrees, tools that calculate on a flat plane, such as **Buffer**, work in degrees instead of metres. A local projected CRS like ETRS-TM35FIN keeps distortion in Finland very small and works in metres, which is why we use it for most data in this course.
 
 ![The world in WGS84, shown with longitude as X and latitude as Y](../Assets/QGIS_docs/plate_carree_projection.png)
 
@@ -92,10 +92,10 @@ This causes problems when:
 
 - **The CRS of a layer is missing or wrong.** If QGIS thinks the WGS84 coordinates above are metres in ETRS-TM35FIN, it reads them as a point a few dozen metres from the origin of that CRS and draws Tampere near the equator in Central Africa, almost 7 000 km from where it should be. If your data ends up somewhere completely unexpected, a missing or wrong CRS is usually the reason.
 - **Layers are combined in an analysis.** QGIS reprojects layers "on the fly" so that they look right on the screen, but many processing tools compare the raw coordinates of the input layers. If the layers are in different CRSs, the result can be empty or wrong without any error message.
-- **You measure something.** Distances, areas and buffers are calculated in the units of the CRS: degrees in WGS84, metres in ETRS-TM35FIN. On top of that, every projection distorts lengths and areas in its own way.
+- **You measure or analyse something.** QGIS can measure in two ways. The **Measure** tool and the field calculator's `$length` and `$area` calculate along the ellipsoid by default, so they give metres and square metres even for a layer in WGS84. But many processing tools, such as **Buffer**, calculate on a flat plane in the units of the layer's CRS: in WGS84 a buffer distance of `100` means 100 degrees, not 100 metres. In a projected CRS like ETRS-TM35FIN those units are metres, but every projection distorts lengths and areas a little in its own way.
 
 > [!IMPORTANT]
-> Always check which CRS your layers and your project use, and **reproject** layers to the same CRS before you analyse them. Reprojecting uses the known mathematical relationship between two CRSs to recalculate all coordinates into the new CRS. Only **set** (assign) a CRS when it is missing or wrong, because that changes the meaning of the coordinates without moving them.
+> Always check which CRS your layers and your project use, and **reproject** layers to the same projected CRS in metres, suitable for your area, before you analyse them. Reprojecting uses the known mathematical relationship between two CRSs to recalculate all coordinates into the new CRS. Only **set** (assign) a CRS when it is missing or wrong, because that changes the meaning of the coordinates without moving them.
 
 ### 1.6 Why CRS matters (2): measuring long distances
 
