@@ -7,7 +7,7 @@ By Jonathon Taylor
 *Updated by Rowan van der Kaaden* 
 
 > [!NOTE]
-> **Use of AI:** This material was revised in 2026 with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
+> **Use of AI:** This material was revised with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
 
 ## Overview & purpose
 This exercise uses data from a historical event in London, which many people consider to be the original use of mapping to understand disease transmission. In the 1800s, London was a rapidly growing city, with huge amounts of migration from rural England to the city. However, the city lacked modern infrastructure, and disease and over-crowding were rife.
