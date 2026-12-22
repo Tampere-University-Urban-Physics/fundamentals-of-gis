@@ -193,8 +193,6 @@ Now that each cell has a class from 1 to 4 for both themes, you can combine them
 	- **Duplicate a layout** within the same project: in the layout window, choose *Layout* > *Duplicate Layout…* and give the copy a new name. Then change only what is different, such as the layers, title and legend.
 	- **Save a layout as a template** that you can reuse in other projects and exercises: choose *Layout* > *Save as Template…* and save the `.qpt` file in your course folder. To use it, open *Project* > *Layout Manager*, choose *Specific* under *New from Template*, select your `.qpt` file and press *Create…*.
 
-<!-- TODO (Rowan): screenshot of the Layout Manager with "New from Template" > "Specific" and a .qpt file selected. Save as Assets/3_Exercise/QGIS_layout_manager_template.png and add: ![Creating a new layout from a template in the Layout Manager](../Assets/3_Exercise/QGIS_layout_manager_template.png) -->
-
 > [!TIP]
 > A template saves the layout itself (page, items, styles), not your layers. Make a template of the map layouts that you like: you can use it as a starting point for the maps in the next exercises.
 
