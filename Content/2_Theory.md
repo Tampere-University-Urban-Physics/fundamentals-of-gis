@@ -4,196 +4,186 @@
 
 *By Rowan van der Kaaden. Updated by Jonathon Taylor*
 
-## Map projections and Coordinate Reference Systems (CRS)
+> [!NOTE]
+> **Use of AI:** This material was revised with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and create diagrams. The course teacher reviewed and edited all changes and is responsible for the content.
 
-In the previous exercise, you played around with projections a bit. What is a map projection? The Earth is round. Well, not perfectly round, as it is wider at the equator because of the forces of the earth's rotation, so more of an ellipsoid. To be technical, it is a bumpy ellipsoid (because of mountains and other bumpy things) that we call a geoid.
+## This theory section in a nutshell
 
-A map projection is used to portray part of the geoid on a flat surface, for example a piece of paper or a computer screen. If you have ever had to wrap a round present with wrapping paper, you will know that round surfaces don't translate that well to flat pieces of paper/a computer screen. This is why we need projections. The basic idea of projection is to project the shape of the earth (or a specific area that is big enough to be round and bumpy) onto a flat plane like the 2D maps you see on your computer screens or an atlas. Due to the original shape of the earth, a rough sphere, we will always get some kind of distortion when we project it onto a flat plane. This is shown well here: https://unchartedterritories.tomaspueyo.com/p/maps-distort-how-we-see-the-world 
+Before you can make a map or run an analysis, you need data that you can trust and that lines up correctly on the Earth. This section covers three topics that all deal with that:
 
+1. **Map projections and coordinate reference systems (CRS):** how locations on a round Earth are described with numbers, and why your layers must agree on this.
+2. **Digitizing:** how to make new data yourself when the data you need does not exist or is outdated.
+3. **Georeferencing:** how to give a picture or scanned map a location on the Earth, so that you can use it in GIS, for example to digitize from it.
 
-![](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2f76b16e-edbe-4bc7-8781-f87f389ba29e_1224x1036.png)
+The [summary](#summary-how-it-all-fits-together) at the end shows how these topics connect. In Exercise 2 you will use all of them to update a map of the Nokia Arena area in Tampere. Where GIS data comes from, in which file formats, and how critical you should be about it, is covered in Theory 3.
 
+## 1 Map projections and coordinate reference systems (CRS)
 
+In Exercise 1 you already saw that a QGIS project has a coordinate system, shown in the bottom right corner, and that QGIS can draw layers with different coordinate systems on top of each other. This section explains what is behind that.
 
-There are numerous different projections that are used, and they all lead to some kind of distortion in some way. Depending on the purpose of the map, some distortions are acceptable, others are not; they can all lead to differences in area, shape, direction, or distance shown, with different projections prioritising some things over others. There are different models for projections which are useful for describing, understanding, and developing map projections (such as plane, cylinder, and cone). 
+### 1.1 The shape of the Earth
 
+The Earth is round. Well, not perfectly round: because of its rotation it is a bit wider at the equator than from pole to pole, so its shape is closer to a slightly flattened sphere, an **ellipsoid**. GIS uses such a mathematical ellipsoid as a simple model of the Earth's shape.
 
-![Map Projection Families](https://docs.qgis.org/3.4/en/_images/projection_families.png)
+The real Earth is not that smooth. Because mass is not spread evenly inside the Earth, gravity differs from place to place. The **geoid** is the shape that the sea surface would take under the influence of gravity alone (without tides, waves and currents), continued under the continents. It is a lumpy surface that differs up to about 100 m from the ellipsoid, and it is used as the reference for heights ("metres above sea level"). Mountains and valleys are not part of the geoid: they are the terrain on top of it.
 
+### 1.2 Map projections
 
+A **map projection** is used to show (part of) the round Earth on a flat surface, such as a piece of paper or a computer screen. If you have ever wrapped a round present, you know that a round surface does not translate well to a flat sheet. A projection is a mathematical method that turns positions on the ellipsoid into positions on a flat plane. Because the Earth is round, **every projection distorts something**: area, shape, distance or direction. A projection can keep some of these correct, but never all of them at the same time.
 
-A Geographic coordinate system is a way of describing a location on a round/ellipsoid/geodetic object. You are probably familiar with this coordinate system through longitude and latitude. Consider a point in the centre of the Earth. Draw a line from the centre of the earth to the equator. And another line from the centre of the earth to a location you are interested in. The angle between these two lines that goes North/South is called Latitude. The angle East/West is called Longitude. And both are given in degrees (because that's how we've measured angles in the past). So, the North Pole has a latitude of 90 degrees north, the equator has a latitude of 0 degrees. For longitude, the Greenwich Meridian in southeast London is usually the 0 degree reference point (if you are in London, you can visit it!). In the olden days, if you were sailing around the world exploring, you may have measured longitude and latitude in degrees, minutes, and seconds (with 60 minutes in a degree, and 60 seconds in a minute). Nowadays, we tend to use decimal degrees.
+The Mercator projection below, for example, keeps shapes and directions correct locally (which made it popular for navigation), but it makes areas far from the equator look much bigger than they are: Greenland looks about as big as Africa, while Africa is in reality about 14 times bigger. Tomas Pueyo shows many more examples in [Maps distort how we see the world](https://unchartedterritories.tomaspueyo.com/p/maps-distort-how-we-see-the-world).
 
-**Coordinate Reference Systems (CRS)** are frameworks that define how geographic locations are represented and referenced in a coordinate system. There are many different CRS which use different Earth shape models and projection methods. The specific CRS used often depends on the region where the data is located and has been specifically developed to reflect the curvature of the Earth in this location. For example, a global CRS is WGS84 (the code is EPSG:4326), which has latitude and longitude. But, if you use local maps, you may be more used to seeing the Finnish ETRS-TM35FIN (EPSG:3067) (Shown in the picture below), where map locations in CRS are given in metres where the X direction represents the location East/West and the Y direction the location North/South.
+![The Mercator projection](../Assets/QGIS_docs/mercator_projection.png)
 
-When we are working with different kind of data, it is common that we have layers that are in different CRS. **Thus, it is important to check that the layers and the project are in the same CRS!** Most GIS data that we get comes with some CRS, if we decide to do something in some other projection, you can reproject data into a different CRS. This transformation is based on a known mathematical relationship between different CRS, where the location information is converted from one CRS to another.
+*Figure 1. The Mercator projection. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
+There are many different projections, and which distortions are acceptable depends on the purpose of the map. Projections are often grouped by the shape of the surface that the Earth is projected onto: a **plane** (azimuthal projections), a **cylinder** (cylindrical projections, like Mercator) or a **cone** (conic projections).
 
-![ETRS=TM35FIN](https://upload.wikimedia.org/wikipedia/fi/1/15/ETRSTM35FIN.png)
+![Map projection families: cylindrical, conic and planar (azimuthal)](../Assets/QGIS_docs/projection_families.png)
 
+*Figure 2. The three families of map projections. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
-Why does using the CRS matter? Have you even flown a long distance, for example to Asia or North America from Finland? You may have wondered why you have flown so far North/South. I mean, shouldn't you just be going in a straight line based on the planar distance (or the blue line below)?
+### 1.3 Geographic coordinates: latitude and longitude
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/2_Theory/planar.png)
+A **geographic coordinate system** describes a location on the round Earth with two angles, which you probably know as latitude and longitude. Imagine a point in the centre of the Earth. Draw one line from the centre to the equator, and another line from the centre to the location you are interested in:
 
-Well, as established - the world is not planar, it is geodesic. Using planar distances is fine for short distances, but in fact the shortest distance between two points is the geodesic distance. Hence, using planar coordinate systems can introduce errors as you look across larger distances. When you travel long distances in an airplane, you are in fact travelling the shortest route - in this case, we would call this the great circle route.
+- The angle between these lines in the north-south direction is the **latitude**. The equator has a latitude of 0°, and the North Pole has a latitude of 90° north.
+- The angle in the east-west direction, measured from a reference line that runs from pole to pole, is the **longitude**. This reference line, the **prime meridian** (0°), runs through Greenwich in London.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/2_Theory/geodesic.png)
+![Latitude and longitude as angles measured from the centre of the Earth](../Assets/2_Theory/latitude_longitude.png)
 
-Hungry for more? Coordinate Reference Systems are described in more detail in the QGIS documentation:https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html
+*Figure 3. Latitude (φ) and longitude (λ) of a point, measured from the centre of the Earth.*
 
-You can also search for Youtube videos on this topic:
-- CRS in QGIS: https://www.youtube.com/watch?v=EKKXXAahu3w
-- Why all world maps are wrong: https://www.youtube.com/watch?v=kIID5FDi2JQ
-- How do Map Projections work? https://www.youtube.com/watch?v=NAzy4S4EOwc )
+Both are given in degrees. Sailors used to write them in degrees, minutes and seconds (60 minutes in a degree, 60 seconds in a minute), for example 61°29′53″ N. Nowadays we mostly use **decimal degrees**, for example `61.498` N, `23.761` E for the centre of Tampere.
 
+> [!IMPORTANT]
+> Degrees are angles, not distances. One degree of latitude is always about 111 km, but one degree of longitude gets shorter towards the poles: at the equator it is about 111 km, in Tampere (61.5° N) only about 53 km. This is why you should not measure distances or areas in a CRS that uses degrees.
 
+### 1.4 Coordinate reference systems (CRS)
 
-## Spatial data sources
+A **coordinate reference system (CRS)** defines how the coordinates of your data relate to real places on the Earth. A CRS combines:
 
-Spatial data is available through various sources, some of which are restricted, but a good amount is freely available. Common providers of spatial data are governmental institutions, local governments (cities and municipalities), education institutes, crowd sourced data, among others. Even some commercial companies provide open data. But there is also data that is restricted, for example because of commercial motivation, but also privacy or other reasons. It is however good to practice **open science** with GIS as well to make the data and research as accessible as possible.   
+- a **datum**: the model of the Earth (the ellipsoid) and how it is fixed to the real Earth, for example WGS84 or ETRS89;
+- a **coordinate system**: what the numbers mean, for example degrees of latitude and longitude, or metres east and north;
+- for a **projected CRS** only: the **map projection** that turns the round Earth into a flat plane.
 
-Data can also come in a variety of formats. Vector data can be saved in formats such as a shapefile (.shp) which is a proprietary format from ArcGIS. If you want to work with Google Earth, then you would use the Google vector formats of .kml or .kmz. And there are many other forms, too. Raster data can be saved as a geoTiff (.tiff) file, .jpeg2000, netCDF or others. Sometimes, geospatial data is saved in a geopackage, which can have different vectors and rasters in the same file. QGIS is pretty good at knowing how to open these many different file formats.
+So a projection is one part of a projected CRS. Every CRS has a code, such as `EPSG:4326`, which you can search for in QGIS. There are thousands of CRSs: many countries and regions have their own, designed to keep the distortion small in that area.
 
-Saving data on your own laptop can be convenient, but it also takes up memory and doesn't get updated unless you do this yourself (spatial data changes often). Sometimes saving the data on your own laptop might not be permitted. So, often you may connect to an external database (for example online) which is used to store large amounts of GIS data, and which should be updated by the provider.
+Two CRSs that you will see a lot in this course are:
 
-Examples of data sources are:
-| Provider | Data | Note |
-|--|--|--|
-| City of Tampere | https://kartat.tampere.fi/oskari/?lang=en | Various datasets related to the city |
-| Paituli | https://paituli.csc.fi/ | Collection of various Finnish data providers, mostly governmental institutes |
-| Protected planet | https://www.protectedplanet.net/country/BRA | Worldwide collection of protected areas  |
-| OpenStreetMap | https://www.openstreetmap.org/about | Community maintained data |
-| Natural Earth | https://www.naturalearthdata.com/ | Various international datasets |
+- **WGS84** (`EPSG:4326`): a global **geographic** CRS with latitude and longitude in degrees. GPS and many web services use it, so a lot of data is shared in it.
+- **ETRS-TM35FIN** (`EPSG:3067`): the **projected** CRS for nationwide data in Finland. It uses the Transverse Mercator projection of UTM zone 35 (central meridian 27° E), stretched to cover the whole of Finland, and gives coordinates in metres: X (easting) runs east-west and Y (northing) south-north. Finnish cities also use the more local ETRS-GK systems, such as ETRS-GK25 (`EPSG:3879`) in the data of Exercise 1.
 
-Data can often be accessed by downloading the dataset locally and importing the data, as we have done in the crash course. However, some providers allow you to download data directly to your GIS software using an online connection. While this has some benefits for the user and provider, it can cause issues when there's any connection issues. Some examples of online data access methods are:
-- WMS/WMTS (For raster data viewing)
-- WFS
-- WCS
-- XYZ
+![UTM zones of the world, with Finland in zones 34 to 36](../Assets/QGIS_docs/utm_zones.png)
 
-It is important when choosing your data to **be critical of the data you use!** Ask questions like:
-- **Who** provides this data?
-- How **accurate** is it?
-- How **old** is it?
+*Figure 4. The UTM zones. ETRS-TM35FIN uses zone 35 for all of Finland. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
-And be particularly careful when joining data from different sources! As these for example might not be on the same scale, CRS, units, or accuracy. 
+**Why is WGS84 not always the best choice?** WGS84 is fine for storing and sharing data, but less so for making maps or doing analysis, especially far from the equator. When you show it on a flat map, QGIS simply plots longitude as X and latitude as Y (the so-called Plate Carrée projection, below). Because a degree of longitude gets shorter towards the poles, everything at high latitudes is stretched in the east-west direction: in Finland, shapes look about twice as wide as they are. And because its units are degrees, lengths, areas and buffers are not in metres. A local projected CRS like ETRS-TM35FIN keeps distortion in Finland very small and works in metres, which is why we use it for most data in this course.
 
-## Digitizing
+![The world in WGS84, shown with longitude as X and latitude as Y](../Assets/QGIS_docs/plate_carree_projection.png)
 
-Where does GIS data come from? We can go out and collect it ourselves, like surveyors do. Maybe we attach a GPS system to a bird, and use that to track location for nature conservation. Or maybe, we trace over a building outline from an aerial photograph. Or, perhaps we have some spatial data (like a plan for a new development) but it is not able to be analyzed because the drawing doesn't have the coordinate information yet? Or, if the data we need isn't already available or outdated? That's when we start gathering or making our own data, and where digitizing comes in.  
+*Figure 5. WGS84 coordinates plotted directly as X and Y (Plate Carrée). Note how stretched the areas near the poles are. Image: QGIS Documentation, © QGIS Project, CC BY-SA 3.0.*
 
-When some kind of urban development happens, the data we use in GIS needs to be updated. Someone has to go in and update the changes to the roads, buildings, and others. This can be done by digitizing the changes, which is the process of **converting geographic data into digital form**. 
+### 1.5 Why CRS matters (1): combining data
 
-For this exercise we are going to use the Nokia Arena development in Tampere. As you can see below, there have been a significant number of changes with this project.
+When we work with data from different sources, it is common that layers are in different CRSs. The same place then has completely different coordinates in each layer. For example, the centre of Tampere is about (`23.76`, `61.50`) in WGS84, but about (`327 000`, `6 822 000`) in ETRS-TM35FIN. These numbers only mean something together with their CRS.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/2_Theory/GIS_theory1_example.png)
+This causes problems when:
 
-And if we look at the data set we are working with, you can see that some of the demolished buildings are still present and new buildings are lacking. 
+- **The CRS of a layer is missing or wrong.** If QGIS thinks the WGS84 coordinates above are metres in ETRS-TM35FIN, it reads them as a point a few dozen metres from the origin of that CRS and draws Tampere near the equator in Central Africa, almost 7 000 km from where it should be. If your data ends up somewhere completely unexpected, a missing or wrong CRS is usually the reason.
+- **Layers are combined in an analysis.** QGIS reprojects layers "on the fly" so that they look right on the screen, but many processing tools compare the raw coordinates of the input layers. If the layers are in different CRSs, the result can be empty or wrong without any error message.
+- **You measure something.** Distances, areas and buffers are calculated in the units of the CRS: degrees in WGS84, metres in ETRS-TM35FIN. On top of that, every projection distorts lengths and areas in its own way.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/2_Theory/QGIS_theory1_nokia_outdated.png)
+> [!IMPORTANT]
+> Always check which CRS your layers and your project use, and **reproject** layers to the same CRS before you analyse them. Reprojecting uses the known mathematical relationship between two CRSs to recalculate all coordinates into the new CRS. Only **set** (assign) a CRS when it is missing or wrong, because that changes the meaning of the coordinates without moving them.
 
-In practice, updating this new development would consist of removing the old buildings from the data, and digitizing the new buildings, which would mean making new buildings in the data by **tracing** the buildings from some kind of reference picture. We can use GIS to edit different layers, selecting and deleting vector features that we no longer want, and add new features (and attributes) that we do want.
+### 1.6 Why CRS matters (2): measuring long distances
 
-In this case we could potentially use the google imagery of the area, as this has already been updated. But this is not always the case, and satellite imagery is not the most accurate if the resolution is not high enough. To get the most accuracy, we would survey the area and record the locations using high-accuracy equipment. But for our purpose we don't require high accuracy and we will use the following project plan as a source for the digitizing. 
+Have you ever flown a long distance, for example from Finland to Asia or North America? You may have wondered why the plane flew so far north. Shouldn't it just fly in a straight line, like the blue line on the map below?
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/2_Theory/GIS_theory1_plan.png)
+![A straight line between two cities on a flat map](../Assets/2_Theory/planar.png)
 
-This source is however missing geographic data, as it is just a picture taken from a PDF. To align this picture with our geographic data, we need to apply a process called georeferencing - where we add spatial information to something to enable it to be located on earth. 
+*Figure 6. A straight line between two cities on a flat map (blue).*
 
-## Georeferencing
+<!-- TODO (Rowan): add credit for planar.png and geodesic.png if they come from an external source. -->
 
-Georeferencing is essentially giving data without any CRS, a CRS. But more specifically, it is the process of **associating geographic data (coordinates) to a digital or physical object**, such as a map, image, or dataset, in our case a project plan. The goal of georeferencing is to establish a spatial reference for the object, enabling it to be positioned correctly within a coordinate system - essentially, applying spatial data to something that currently lacks it. It is essential for integrating different sources of geospatial data, enabling them to be overlaid and analyzed together. By assigning geographic coordinates or a coordinate system to an object, it becomes possible to accurately locate and spatially relate features, points, or areas represented within that object.
+That straight line is only straight because of the projection of this map. On the round Earth, the shortest route between two points is the **geodesic**: the shortest path between two points along the curved surface of the Earth (on a sphere this is part of a **great circle**, a circle around the Earth whose centre is the centre of the Earth, like the equator). On most flat maps the geodesic looks curved, like the red line. Planes fly this great circle route because it is the shortest.
 
-In practice, georeferencing involves identifying a set of control points on the object and matching them to corresponding locations on a reference map or in some form of software, such as QGIS. These control points represent identifiable features, such as road intersections or landmarks. A specific algorithm is then used by the GIS software to transform the object to get it to match the reference system. This transformation can include rotating, stretching, or skewing the image you are referencing. Control points can be corners of easily identifiable buildings, or other features, and the more control points, and the more accurately they are placed, the better the match.
+![The geodesic (great circle) route between the same cities](../Assets/2_Theory/geodesic.png)
 
-In our case we can use the buildings that remained unchanged and are on the project plan for reference to georeference the project plan, which we can then use to digitize the new buildings. 
+*Figure 7. The geodesic or great circle route between the same cities (red).*
 
-# Time to get your hands dirty! Move on to the [2nd exercise](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/blob/master/Content/2_Exercise.md) to apply this new knowledge
+So this is where projections and CRSs meet: a projected CRS makes the Earth flat so that we can calculate with simple X and Y coordinates (**planar** calculations), and the projection decides how much the distances on that flat map differ from the real ones. Over a city or a country, a suitable local CRS keeps this error very small. Over long distances, or in a CRS that does not fit the area, planar measurements can be far off, and you should measure along the ellipsoid instead (QGIS calls this **ellipsoidal** measurement).
 
-<!--stackedit_data:
-eyJkaXNjdXNzaW9ucyI6eyJlQU0wdlF3ekxIbXoxYUNoIjp7In
-N0YXJ0IjoyMjYsImVuZCI6MjkzLCJ0ZXh0IjoiSW4gdGhlIHBy
-ZXZpb3VzIGV4ZXJjaXNlLCB5b3UgcGxheWVkIGFyb3VuZCB3aX
-RoIHByb2plY3Rpb25zIGEgYml0LiJ9LCJ6Mm92djZDYTlDQnBJ
-ek9iIjp7InN0YXJ0IjoyMTYzLCJlbmQiOjMyMjIsInRleHQiOi
-JBIEdlb2dyYXBoaWMgY29vcmRpbmF0ZSBzeXN0ZW0gaXMgYSB3
-YXkgb2YgZGVzY3JpYmluZyBhIGxvY2F0aW9uIG9uIGEgcm91bm
-QvZWxs4oCmIn0sInh2N2Z1dGtreXFJdU12V1oiOnsic3RhcnQi
-OjM2MzAsImVuZCI6Mzk5OCwidGV4dCI6IkZvciBleGFtcGxlLC
-BhIGdsb2JhbCBDUlMgaXMgV0dTODQgKHRoZSBjb2RlIGlzIEVQ
-U0c6NDMyNiksIHdoaWNoIGhhcyBsYXRpdHVkZeKApiJ9LCI0MW
-lDR1hJMlpaSXMzSjhTIjp7InN0YXJ0IjozMjI0LCJlbmQiOjM2
-MjksInRleHQiOiIqKkNvb3JkaW5hdGUgUmVmZXJlbmNlIFN5c3
-RlbXMgKENSUykqKiBhcmUgZnJhbWV3b3JrcyB0aGF0IGRlZmlu
-ZSBob3cgZ2VvZ3JhcGhp4oCmIn0sIlFUVnc0NmNGR3lHZkhsTV
-EiOnsic3RhcnQiOjQwMDAsImVuZCI6NDUwMSwidGV4dCI6Ildo
-ZW4gd2UgYXJlIHdvcmtpbmcgd2l0aCBkaWZmZXJlbnQga2luZC
-BvZiBkYXRhLCBpdCBpcyBjb21tb24gdGhhdCB3ZSBoYXZlIGxh
-eWXigKYifSwiaWtqdXJJMHJlMlZzdGZVNyI6eyJzdGFydCI6NT
-A1OCwiZW5kIjo1MDY2LCJ0ZXh0IjoiZ2VvZGVzaWMifSwiUmRW
-YlFoNzdMMUtWVUNWNyI6eyJzdGFydCI6NDU4NiwiZW5kIjo0OD
-c1LCJ0ZXh0IjoiV2h5IGRvZXMgdXNpbmcgdGhlIENSUyBtYXR0
-ZXI/IEhhdmUgeW91IGV2ZW4gZmxvd24gYSBsb25nIGRpc3Rhbm
-NlLCBmb3IgZXhhbXBsZeKApiJ9LCJuNkl5b1FsV1NNQloyQWZo
-Ijp7InN0YXJ0Ijo2NjU0LCJlbmQiOjcyMTYsInRleHQiOiJEYX
-RhIGNhbiBhbHNvIGNvbWUgaW4gYSB2YXJpZXR5IG9mIGZvcm1h
-dHMuIFZlY3RvciBkYXRhIGNhbiBiZSBzYXZlZCBpbiBmb3JtYX
-Rz4oCmIn0sIllFV0I2ZWFJck9GSjdRczUiOnsic3RhcnQiOjg1
-NzcsImVuZCI6ODYzMSwidGV4dCI6Ii0gV01TL1dNVFMgKEZvci
-ByYXN0ZXIgZGF0YSB2aWV3aW5nKVxuLSBXRlNcbi0gV0NTXG4t
-IFhZWiJ9LCIwNVl3Wk1FUlNqOG5yalNPIjp7InN0YXJ0Ijo5Nz
-I1LCJlbmQiOjk4NDIsInRleHQiOiJUaGlzIGNhbiBiZSBkb25l
-IGJ5IGRpZ2l0aXppbmcgdGhlIGNoYW5nZXMsIHdoaWNoIGlzIH
-RoZSBwcm9jZXNzIG9mICoqY29udmVydGlu4oCmIn0sIlZPU3Q1
-TWl4TjJRNGRVbUYiOnsic3RhcnQiOjExNzM0LCJlbmQiOjExNz
-UxLCJ0ZXh0IjoiIyMgR2VvcmVmZXJlbmNpbmcifX0sImNvbW1l
-bnRzIjp7InNwaGkyREdVWnQ0bGc1NmciOnsiZGlzY3Vzc2lvbk
-lkIjoiZUFNMHZRd3pMSG16MWFDaCIsInN1YiI6ImdoOjQwMzA0
-Nzg4IiwidGV4dCI6IkNvcnJlY3Q/IiwiY3JlYXRlZCI6MTc5MT
-k2MzE0NjE1MX0sIlNQVXZzbUp0a2gxYkRkaTMiOnsiZGlzY3Vz
-c2lvbklkIjoiejJvdnY2Q2E5Q0JwSXpPYiIsInN1YiI6ImdoOj
-QwMzA0Nzg4IiwidGV4dCI6IkFkZCBhIGZpZ3VyZSB0byB0aGlz
-LiIsImNyZWF0ZWQiOjE3OTE5NjMyNzg5Nzh9LCJuNlIxclRnYU
-JtZjJPWHkyIjp7ImRpc2N1c3Npb25JZCI6Inh2N2Z1dGtreXFJ
-dU12V1oiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJBZG
-QgZXhwbGVuYXRpb24gd2h5IHVzaW5nIFdHUzg0IG1pZ2h0IG5v
-dCBiZSBiZXN0LCB3aHkgaXQgY2FuIGNhdXNlIG1vcmUgZGlzdG
-9ydGlvbi4iLCJjcmVhdGVkIjoxNzkxOTYzNTY0NDI1fSwiRmh1
-ZDBqaUdCdDJIN1A5UCI6eyJkaXNjdXNzaW9uSWQiOiI0MWlDR1
-hJMlpaSXMzSjhTIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0
-IjoiQWRkIGEgZmlndXJlIHRvIHRoaXMuIiwiY3JlYXRlZCI6MT
-c5MTk2MzU3MjU4MH0sIlYyWDVVVzdtY0pubzVsRzEiOnsiZGlz
-Y3Vzc2lvbklkIjoiUVRWdzQ2Y0ZHeUdmSGxNUSIsInN1YiI6Im
-doOjQwMzA0Nzg4IiwidGV4dCI6IkV4cGxhaW4gbW9yZSB3aHkg
-Y29uZmxpY3RpbmcgQ1JTIGNhdXNlIGlzc3Vlcy4iLCJjcmVhdG
-VkIjoxNzkxOTYzNjIyNTE4fSwiVkJ3Y3gwTjFMZkJ3b3ltSiI6
-eyJkaXNjdXNzaW9uSWQiOiJpa2p1ckkwcmUyVnN0ZlU3Iiwic3
-ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiRXhwbGFpbiB0aGlz
-IHRlcm0uIiwiY3JlYXRlZCI6MTc5MTk2MzY3MzEyNH0sIm5tVT
-IwdEhHbUJNc0RPU0IiOnsiZGlzY3Vzc2lvbklkIjoiUmRWYlFo
-NzdMMUtWVUNWNyIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dC
-I6IlRoaXMgaXMgYWJvdXQgcHJvamVjdGlvbnMsIG5vdCBDUlMg
-cmlnaHQ/IElmIHNvLCBleHBsYWluIHRoZSBjb25uZWN0aW9uIG
-1vcmUuIiwiY3JlYXRlZCI6MTc5MTk2MzY5NDk3MH0sIllsM053
-cmVWQWNJMGZVZFYiOnsiZGlzY3Vzc2lvbklkIjoibjZJeW9RbF
-dTTUJaMkFmaCIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6
-IlRhbGsgYSBiaXQgbW9yZSBhYm91dCB0aGUgZGlmZmVyZW50IG
-ZpbGUgZm9ybWF0cy4iLCJjcmVhdGVkIjoxNzkxOTY0MDQ1MjMx
-fSwiWThKcUwwb3lkdlBpb0NxRCI6eyJkaXNjdXNzaW9uSWQiOi
-JZRVdCNmVhSXJPRko3UXM1Iiwic3ViIjoiZ2g6NDAzMDQ3ODgi
-LCJ0ZXh0IjoiQWRkIGEgYml0IG1vcmUgaW5mbyIsImNyZWF0ZW
-QiOjE3OTE5NjQxMDQ1NDB9LCIwZE1Zb01GdFk0RllTVzhmIjp7
-ImRpc2N1c3Npb25JZCI6IjA1WXdaTUVSU2o4bnJqU08iLCJzdW
-IiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJUaGlzIHNlbnRlbmNl
-IGRvZXNuJ3QgbWFrZSBzZW5zZS4iLCJjcmVhdGVkIjoxNzkxOT
-Y0MjQ1OTExfSwiZVJncHlWamFWNmdDUHRZMSI6eyJkaXNjdXNz
-aW9uSWQiOiJWT1N0NU1peE4yUTRkVW1GIiwic3ViIjoiZ2g6ND
-AzMDQ3ODgiLCJ0ZXh0IjoiQWRkIGEgZmlndXJlIHRvIHRoaXMu
-IiwiY3JlYXRlZCI6MTc5MTk2NDU2ODYzMn19LCJoaXN0b3J5Ij
-pbOTcyMTQ1NTc1LC04MDgyMjkwNDYsMTU4NTM0MDAxOCwtNzM1
-NzY3NTAwLC0xMzAxNTY2OTUzLDE4Nzc0MDc2MTQsLTIwMzY5Nz
-MzNDcsLTc3MDgwMjU2MSwyMTQ0OTg0MjAsODk5MTA3NTEsMTQw
-NTU3NTA0Niw1NjY0MDQ1NDQsNzM2NDkzOTc0LDEwOTI0MzM3MD
-VdfQ==
--->
+> [!TIP]
+> Hungry for more? Coordinate reference systems are explained in more detail in the [QGIS documentation](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html). You can also watch these videos:
+> - [CRS in QGIS](https://www.youtube.com/watch?v=EKKXXAahu3w)
+> - [Why all world maps are wrong](https://www.youtube.com/watch?v=kIID5FDi2JQ)
+> - [How do map projections work?](https://www.youtube.com/watch?v=NAzy4S4EOwc)
+
+## 2 Digitizing
+
+Where does GIS data come from in the first place? Sometimes we collect it in the field ourselves, like surveyors do, or we attach a GPS tracker to a bird to follow its movements. But often the data we need does not exist yet, or it is outdated. For example, we may have a plan for a new development, but only as a drawing, without coordinates. Then we have to make the data ourselves, and that is where digitizing comes in.
+
+**Digitizing** is the process of creating digital vector data (points, lines and polygons) from another source, such as a paper map, an aerial or satellite image or a building plan. In GIS this is usually done on screen: you show the source as a background layer and **trace** the features you need, and then fill in their attributes.
+
+When something is built or demolished, the data we use in GIS needs to be updated: someone has to edit the roads, buildings and other features that changed. For Exercise 2 we use the Nokia Arena development in Tampere. As you can see below, the area changed a lot with this project.
+
+![The Nokia Arena area in 2017 and 2023](../Assets/2_Theory/GIS_theory1_example.png)
+
+*Figure 8. The Nokia Arena area in Tampere in 2017 and 2023. Imagery: Google.*
+
+<!-- TODO (Rowan): confirm the source and credit of GIS_theory1_example.png (it looks like Google Maps imagery). -->
+
+If we look at the dataset we work with, you can see that some demolished buildings are still there and that the new buildings are missing.
+
+![The outdated building data of the Nokia Arena area in QGIS](../Assets/2_Theory/QGIS_theory1_nokia_outdated.png)
+
+*Figure 9. The building data of the Nokia Arena area in QGIS: demolished buildings are still there and new ones are missing.*
+
+To update this data, we remove the old buildings and digitize the new ones by tracing them from a reference picture. In GIS we can edit layers, select and delete features that no longer exist, and add new features (and their attributes).
+
+Which reference should we trace from? We could use satellite imagery of the area, which has already been updated. But imagery is not always up to date, and its resolution and positional accuracy may not be good enough. For the highest accuracy, we would survey the area with high-accuracy equipment. For our purpose we do not need that, so we use the following project plan as a source for digitizing.
+
+![The project plan of the Nokia Arena area](../Assets/2_Theory/GIS_theory1_plan.png)
+
+*Figure 10. Project plan of the Nokia Arena area. Source: City of Tampere (WSP).*
+
+This plan, however, has no location information: it is just a picture saved from a PDF. To line it up with our other data, we first need to **georeference** it.
+
+> [!NOTE]
+> A normal picture, such as a `.png` or `.jpg` saved from a PDF, has no location information. GIS does not know where it belongs on the Earth, so it first needs to be georeferenced. Raster formats made for GIS, such as GeoTIFF, store the location and CRS inside the file.
+
+## 3 Georeferencing
+
+**Georeferencing** is the process of giving an image or dataset that has no location information, such as a scanned map, an aerial photo or our project plan, a position on the Earth in a known CRS. After georeferencing, every pixel of the image has map coordinates, so it can be shown on top of other data and used for digitizing or analysis.
+
+> [!NOTE]
+> Georeferencing is not the same as **setting** a CRS. Setting a CRS only tells GIS how to read coordinates that the data already has. A picture does not have any coordinates yet: georeferencing calculates them.
+
+Georeferencing works with **ground control points (GCPs)**: points that you can recognise both on the image and on a map that already has coordinates, such as building corners, road intersections or other landmarks. For each control point, you click the location on the image and then the same location on the reference map. The GIS software then calculates a **transformation** that moves, rotates, scales and, depending on the method, stretches or bends the image so that the control points match as well as possible.
+
+![Ground control points link the same features on the image and the reference map](../Assets/2_Theory/georeferencing_control_points.png)
+
+*Figure 11. Ground control points link the same features on the image and on the reference map.*
+
+A few things decide how good the result is:
+
+- **The number and spread of control points.** The simplest common transformations need at least 3 control points, but more points, spread over the whole image (not all in one corner), give a better and more reliable result.
+- **How accurately you place them.** Choose sharp, clear features that have not changed between the image and the reference map.
+- **The transformation type.** A simple (linear) transformation keeps straight lines straight and suits scanned plans and maps. More flexible transformations can correct warped images but need more points and can distort the image where there are no points.
+
+After the transformation, QGIS shows for each control point how far the transformed point is from where it should be (the **residual**). Large residuals usually mean that a point was placed in the wrong spot.
+
+In our case we can use the buildings that did not change and that are on both the project plan and the building data as control points. Once the plan is georeferenced, we can use it to digitize the new buildings.
+
+## Summary: how it all fits together
+
+These three topics are steps on the way to data that you can use:
+
+- **CRS is important to take into account with all data.** Every dataset only lines up with others and gives correct measurements when its CRS is known and the layers you combine use the same CRS. Choose a CRS that suits your area and purpose, and reproject when needed.
+- **Digitizing and georeferencing may be necessary to get the data you need.** When the data you need does not exist or is outdated, you can create it yourself by digitizing. If your source, such as a plan or an old map, has no location information, you first georeference it, which gives it coordinates in a CRS so it lines up with the rest of your data.
+
+In Theory 3 you will learn where to find existing data, in which formats it comes, and how to judge whether you can trust it.
+
+# Time to get your hands dirty! Move on to the [2nd exercise](2_Exercise.md) to apply this new knowledge

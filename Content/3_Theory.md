@@ -4,195 +4,261 @@
 
 *By Rowan van der Kaaden*
 
+> [!NOTE]
+> **Use of AI:** This material was revised with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, and add images. The course teacher reviewed and edited all changes and is responsible for the content.
+
 ## Background information
-Socio-spatial differentiation refers to the **unequal distribution of social groups and resources across space**. It recognizes that cities and other geographic areas are not homogeneous entities, but rather consist of diverse neighborhoods, districts, or zones that are characterized by distinct social, economic, and cultural features. These areas can be differentiated based on factors such as income levels, educational attainment, employment opportunities, housing conditions, access to amenities and services, and racial or ethnic composition.
 
-This spatial segregation can lead to disparities in quality of life, opportunities, and social interactions between different social groups. Socio-spatial differentiation often reflects patterns of social inequality and segregation within a society. Certain groups may concentrate in specific areas due to historical, economic, or cultural factors, while others may be excluded or marginalized from accessing certain spaces or resources.
+### What is socio-spatial differentiation?
 
-Understanding socio-spatial differentiation is important for analyzing and addressing social inequalities and urban development challenges. It helps identify areas that may be experiencing higher levels of deprivation or exclusion, and informs policies and interventions aimed at promoting more inclusive and equitable spatial patterns within cities and regions.
+**Socio-spatial differentiation** is the **unequal distribution of social groups and resources across space**. Cities and regions are not the same everywhere: they consist of neighbourhoods, districts or zones that each have their own social, economic and cultural features. Areas can differ in, for example:
 
-![Segregation of urban spaces in South Africa](https://i.guim.co.uk/img/media/2f4f21ad8cfc3328301f1f250c322dc60977e9fc/0_0_3984_2232/master/3984.jpg?width=1900&quality=85&auto=format&fit=max&s=8806dda696925420d60bc36b1a138263)[^1]*Kya Sands/Bloubosrand from Unequal Scenes: Segregation of urban spaces in South Africa by Johnny Miller Photograph: Johnny Miller/Millefoto/Rex/Shutterstock*
+- income levels and employment opportunities
+- educational attainment
+- housing conditions
+- access to amenities and services, such as health care, schools or green space
+- ethnic or language composition
 
-GIS is a powerful tool that can be used to analyze and understand socio-spatial differentiation. By **integrating spatial data with social and demographic information**, GIS enables researchers and planners to examine the relationships between different social groups and the spaces they occupy.
+![Three maps of the same fictional city, showing the share of low-income residents, the share of residents with only basic education, and green space within walking distance. Each map shows a different pattern.](../Assets/3_Theory/3_Theory_socio-spatial_differentiation.png)
 
-GIS can provide visual representations of socio-spatial patterns, allowing for the identification of concentrations, disparities, and spatial dynamics within a given area. It can map variables such as income levels, educational attainment, or racial composition, allowing for the visualization of spatial variations and patterns of social differentiation. GIS can also integrate additional layers of information, such as transportation networks, amenities, and services, to better understand the spatial dimensions of social inequality and access to resources.
+*Figure 1. One fictional city, three indicators. The city differs from area to area in many ways at once, and the patterns do not always overlap.*
 
-With GIS, it is possible to conduct spatial analyses and modeling to assess the impacts of socio-spatial differentiation on various aspects of urban life. For example, researchers can examine the relationship between neighborhood characteristics and health outcomes, educational opportunities, or crime rates. GIS can also assist in identifying areas of social exclusion, helping policymakers target interventions and resources to address spatial inequalities and promote more inclusive development.
+### Spatial segregation
 
-Furthermore, GIS allows for the monitoring and evaluation of policies and interventions aimed at reducing socio-spatial differentiation. By analyzing spatial data over time, planners can assess the effectiveness of urban development strategies and determine whether they contribute to more equitable spatial patterns and improved social outcomes.
+When social groups are not only different but also **live apart from each other**, we speak of **spatial segregation**. Certain groups may concentrate in specific areas because of historical, economic or cultural factors, while others may be excluded from certain spaces or resources. Segregation can lead to differences in quality of life, opportunities and social contacts between groups.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Theory/3_Theory_socio-spatial_differentiation_analysis_example.png)*Geographical distribution of relative wellbeing in the Tampere City Region in 2017. The map depicts the two lowest and two highest levels (lowest and highest quintiles) of wellbeing in grid cells based on unemployment rates, median income of inhabitants, and proportion of highly educated people in the respective grid cells.*[^2]
+Segregation is a question of **where** people live, not of **how many** there are of each group. Figure 2 shows two cities with exactly the same population: in one city the groups are mixed, in the other they live in separate halves.
 
+![Two grids of 100 households, both half group A and half group B. In the mixed city the two colours are scattered; in the segregated city each group fills one half.](../Assets/3_Theory/3_Theory_spatial_segregation.png)
 
-Another example of an socio-spatial differentiation study using GIS can be found here: https://helda.helsinki.fi/handle/10138/301865
+*Figure 2. The same population with two different spatial patterns. Statistics for the whole city cannot tell these two cities apart: only a map can.*
+
+Understanding socio-spatial differentiation helps to find areas with higher levels of deprivation or exclusion, and to design policies that make cities and regions more inclusive and equitable.
+
+The photo series [*Unequal Scenes*](https://www.theguardian.com/cities/gallery/2016/jun/23/south-africa-divided-cities-apartheid-photographed-drone) by Johnny Miller shows what segregation can look like from above: drone photos of South African cities, where informal settlements and wealthy neighbourhoods lie side by side, often separated by only a road or a fence.
+
+![Drone photo of Kya Sands and Bloubosrand in Johannesburg: an informal settlement and a wealthy suburb separated by a single road.](https://i.guim.co.uk/img/media/2f4f21ad8cfc3328301f1f250c322dc60977e9fc/0_0_3984_2232/master/3984.jpg?width=1900&quality=85&auto=format&fit=max&s=8806dda696925420d60bc36b1a138263)
+
+*Kya Sands/Bloubosrand, from Unequal Scenes: Segregation of urban spaces in South Africa by Johnny Miller. Photograph: Johnny Miller/Millefoto/Rex/Shutterstock*[^1]
+
+<!-- This photo is a licensed Shutterstock image, so it is shown from The Guardian's server and not copied into this repository. -->
+
+### How GIS helps
+
+GIS is a powerful tool to analyse and understand socio-spatial differentiation. By **combining spatial data with social and demographic data**, GIS lets researchers and planners study the relationship between social groups and the places they live in. Step by step, this often goes as follows (Figure 3):
+
+1. **Map the pattern.** Map a variable such as income, education or ethnic composition to see how it varies across the area, and where the concentrations are.
+2. **Add other layers.** Add information such as public transport networks, health centres, schools or green space.
+3. **Combine them to find the possible impact.** Overlay the layers to find, for example, the areas where many low-income residents live far from a health centre. These are the areas where inequality may affect people's daily lives the most, and where help is needed first.
+
+![Three maps of a fictional city: first the share of low-income residents, then the distance to the nearest health centre, and finally the combination, which highlights the low-income areas more than 1 km from a health centre.](../Assets/3_Theory/3_Theory_pattern_to_impact.png)
+
+*Figure 3. From a socio-spatial pattern to its possible impact, in three steps.*
+
+With such analyses, researchers can study how neighbourhood characteristics relate to, for example, health, educational opportunities or crime rates. A well-known example comes from the United States: in the 1930s, the federal Home Owners' Loan Corporation (HOLC) graded neighbourhoods for mortgage lending, and neighbourhoods with many Black or immigrant residents were often given the lowest grade ("redlining"). Researchers overlaid these historical maps with satellite measurements of land surface temperature in 108 US cities. The neighbourhoods with the lowest grade are today on average about 2.6 °C hotter than those with the highest grade, mainly because they have less tree cover and more pavement[^2].
+
+### Monitoring policies
+
+GIS is also used to **monitor and evaluate policies** that aim to reduce socio-spatial differentiation. By mapping the same indicator for the same areas at different times, planners can see whether the situation in the target areas improves compared to the rest of the city (Figure 4).
+
+![Two maps of a fictional city before and after a ten-year programme in a marked target area, and a line chart in which the share of low-income residents falls in the target area while it stays level in the whole city.](../Assets/3_Theory/3_Theory_policy_monitoring.png)
+
+*Figure 4. Monitoring a policy: the same indicator mapped before and after a programme, and compared over time with the rest of the city.*
+
+Two examples from Finland:
+
+- **Positive discrimination funding in Helsinki.** The City of Helsinki gives extra funding to schools whose catchment areas have, for example, many adults with only basic education, low incomes, or many pupils who speak a language other than Finnish or Swedish at home. These indicators are calculated for the area around each school with spatial data, and a study by the VATT Institute for Economic Research used them to evaluate the effect of the funding on pupils' later education[^3].
+- **Suburban regeneration in Helsinki.** The City of Helsinki focuses extra investment on a few suburban areas (Malmi, Malminkartano-Kannelmäki, Mellunkylä and Meri-Rastila). Mapping indicators such as income, education and unemployment over time shows whether the differences with the rest of the city become smaller.
+
+<!-- TODO Rowan: add a link to the City of Helsinki page on suburban regeneration (kaupunkiuudistus) if you want students to read more. -->
+
+A real example of a socio-spatial differentiation study with grid data is the segregation report of the Tampere City Region[^4], which mapped the lowest and highest levels of wellbeing in 250 x 250 m grid cells based on unemployment, median income and the proportion of highly educated people. Another example can be found here: http://hdl.handle.net/10138/301865
+
+<!-- TODO Rowan: add the title and author of the study at hdl.handle.net/10138/301865 (Helda could not be checked from here). -->
+
+## Spatial data sources
+
+Before you can analyse anything, you need data. This section is about where spatial data comes from, the file formats it comes in, and how to judge whether it fits your analysis.
+
+### Where does spatial data come from?
+
+Spatial data is available from many sources. A lot of it is freely available as **open data**, but some is restricted, for example for commercial reasons, privacy or security. Common providers are national governmental institutions, cities and municipalities, universities and research institutes, crowd-sourced projects and even some companies. It is good to practise **open science** with GIS as well, and make your data and research as accessible as possible.
+
+Examples of data sources are:
+
+| Provider | Data | Note |
+|--|--|--|
+| City of Tampere | https://kartat.tampere.fi/oskari/?lang=en | Various datasets related to the city |
+| Statistics Finland | https://stat.fi/en/services/statistical-data-services/geographic-data | Statistical data, including the Grid Database you use in Exercise 3 |
+| National Land Survey of Finland | https://www.maanmittauslaitos.fi/en/maps-and-spatial-data | Topographic data, elevation, aerial images and more for Finland |
+| Paituli | https://paituli.csc.fi/ | Collection of various Finnish data providers, mostly governmental institutes |
+| Protected Planet | https://www.protectedplanet.net/ | Worldwide collection of protected areas |
+| OpenStreetMap | https://www.openstreetmap.org/about | Community-maintained data |
+| Natural Earth | https://www.naturalearthdata.com/ | Various international datasets |
+
+<!-- TODO (Rowan): check that the City of Tampere link still works (could not be checked from here) and whether the National Land Survey row should stay. -->
+
+### File formats
+
+Spatial data comes in many file formats. QGIS can open almost all of them, but it helps to recognise the most common ones:
+
+| Format | Extension | Type | Good to know |
+|--|--|--|--|
+| Shapefile | `.shp` (+ `.shx`, `.dbf`, `.prj`, ...) | Vector | Developed by Esri (the company behind ArcGIS), but openly documented and supported by almost all GIS software. One layer is spread over several files that must stay together. Has limits, for example field names of at most 10 characters and one geometry type per file. |
+| GeoPackage | `.gpkg` | Vector and raster | Open standard (OGC) and the default format of QGIS. One file can hold many vector and raster layers, without the limits of the shapefile. |
+| GeoJSON | `.geojson` | Vector | Text-based, common in web maps and web services. Normally in WGS84. |
+| KML / KMZ | `.kml`, `.kmz` | Vector | Format of Google Earth, now also an open standard. KMZ is a zipped KML. |
+| CSV | `.csv` | Table | A plain table. It can become a point layer if it has coordinate columns (for example `x` and `y`, or `lat` and `lon`). |
+| GeoTIFF | `.tif`, `.tiff` | Raster | The most common raster format. A normal TIFF image with the location and CRS stored inside the file. |
+| JPEG 2000 | `.jp2` | Raster | Compressed images, often used for aerial and satellite images. |
+| NetCDF | `.nc` | Raster | Stores many layers (for example time steps or variables), common for climate and weather data. |
+
+> [!NOTE]
+> A normal picture, such as a `.png` or `.jpg` saved from a PDF, has no location information. GIS does not know where it belongs on the Earth, so it first needs to be **georeferenced** (see Theory 2 and Exercise 2).
+
+### Downloading data or connecting to it online
+
+You can download a dataset and save it on your own computer, as we do in the exercises. This is convenient, but it takes up space and the data does not get updated unless you download it again (and spatial data changes often). Sometimes saving the data on your own computer is not even allowed. That is why many providers also offer **web services**: QGIS connects to a server and gets the data from there every time you use it. The data then stays up to date, but you need a working internet connection, and the map can be slow or empty when the server has problems. Common types of web services are:
+
+- **WMS (Web Map Service):** the server draws a map image of the area and scale you are looking at. You can view it, but not use the values behind it in analysis.
+- **WMTS (Web Map Tile Service):** like WMS, but the map is cut into ready-made image tiles, which makes it faster. Background maps are often WMTS.
+- **XYZ tiles:** a simple kind of tile service in which each tile is found by its zoom level (Z) and position (X, Y). OpenStreetMap and Google Satellite background maps are XYZ tiles; you used Google Satellite in Exercise 2.
+- **WFS (Web Feature Service):** the server sends the actual vector features with their attributes. You can use them in analysis or save them as a file.
+- **WCS (Web Coverage Service):** the server sends actual raster data with its values, for example elevation, that you can use in analysis.
+
+In QGIS you can add these via *Layer* > *Data Source Manager*, or in the **Browser** panel.
+
+### Be critical of your data
+
+It is important to **be critical of the data you use!** Ask questions like:
+
+- **Who** made this data, and why?
+- How **accurate** is it?
+- How **old** is it? Is it still up to date?
+- Which **CRS** is it in?
+- What does the **licence** allow, and how should I credit it?
+
+> [!CAUTION]
+> Be particularly careful when you combine data from different sources: they might differ in CRS, scale, units, accuracy, date or definitions. Making them fit together is part of **data preparation** (see below).
 
 ## Dataset
-The exercise accompanying this theory section consists of a GIS socio-spatial differentiation analysis. We will be using the Statistics Finland's Grid Database, which as the name suggests consists of a grid of cells, each of which describes various statistics of the area it covers. In this exercise specifically we will be looking at a 250x250m scale at the spatial distribution of level of education and income in Helsinki. 
 
-You can access the dataset here: https://www.tilastokeskus.fi/tup/ruututietokanta/index_en.html
+In the exercise of this theory section you do a socio-spatial differentiation analysis yourself. You will:
 
-We learned previously that geographic raster data consists of a continuous surface divided into a grid of cells, where each cell corresponds to a specific location and contains a value representing a particular attribute. This value is represented by the color of the cell, images are in a way rasters as well, specifically JPEG, PNG, and GIF images. Do you remember seeing in movies that they store data in pictures? This is not unrealistic, as you could just see pictures as a raster where the color of each cell represents its value. While the Statistics Finland's Grid Database is practically raster data, it is in vector form, as you will see when you do the exercise. This is important to keep in mind in the future, since this type of data may look like a raster, it needs to be processed using vector methods. While doing the exercise, ask yourself questions like: Do I need my data to be vector or raster? What type of data is this? How do I process this data? 
+- use **Statistics Finland's Grid Database**: a grid of 250 x 250 m cells, each of which holds statistics about the people who live in it
+- study the **level of education** and **income** in the Helsinki metropolitan area
+- find the grid cells where both are low
+
+You can find more information on the dataset here: https://stat.fi/en/services/statistical-data-services/geographic-data/grid-database. The data you need for the exercise is in the exercise data ZIP.
+
+### Raster or vector?
+
+In Theory 1 you learned that **raster data** is a grid of cells, where each cell holds a value and that value is shown as a colour. Digital images (JPEG, PNG, GIF…) are rasters too: each pixel stores a number, and its colour shows that number.
+
+The Grid Database **looks** like a raster, but it is stored as **vector data**: every cell is a separate square **polygon** with its own row in the attribute table (Figure 5). A raster has one value per cell in each band, while each polygon of the Grid Database has more than 100 attributes. So even though it looks like a raster, you process it with **vector** tools: selections, expressions, the field calculator and graduated symbology.
+
+![Left: a 4 x 4 raster with one number in each cell. Right: a 4 x 4 grid of numbered polygons with an attribute table that holds several fields per cell, including -1 values for a cell with fewer than 10 adults.](../Assets/3_Theory/3_Theory_raster_vs_vector_grid.png)
+
+*Figure 5. A raster stores one value per cell; a vector grid stores a polygon for each cell with a whole row of attributes. The field names are from the Grid Database.*
+
+> [!TIP]
+> Whenever you start working with new data, ask yourself: What type of data is this, raster or vector? Do I need it to be raster or vector for my analysis? Which tools can process it?
 
 ## Data preparation
 
 ### Why?
-A regular necessary step in GIS is to prepare data for our analysis, the same can be said for this analysis. As you will see in the data during the exercise, some of the values are -1, which can't be true when we're talking about the statistics of people within an area. -1 in this dataset stands for no data available, which can be for several reasons, but in this case is due to privacy measures. If an area covered by a cell has a very small population, it would be very easy to identify which statistics correspond to which individual. For this reason, grids that have less than 10 inhabitants have been specifically removed from the available dataset to prevent privacy violations. 
 
-But what happens if we do an analysis without excluding these -1 values? This depends on the analysis of course, but in this case the analysis would be flawed. We will be looking at value ranges, and these would be incorrect if the starting value would be -1. Don't worry much about this for now however, it will make more sense after the exercise.  But ask yourself the question at the end of the exercise, what effect would it have had if I didn't exclude the -1 values
+Preparing the data is a regular step before any GIS analysis, and this exercise is no exception. In the Grid Database, some values are `-1`. There cannot be −1 people in an area: `-1` means **no data**. When fewer than 10 adults live in a grid cell, Statistics Finland hides the education and income values, because with so few people it would be easy to find out the education or income of individual people (data privacy protection).
 
-There are other reasons why we might need to prepare the data, such as: 
+What happens if you analyse the data without excluding these `-1` values? GIS software does not know that `-1` means "no data": it treats it as a normal number. In this exercise you divide the cells into classes based on their values, so the `-1` values would end up in the calculations and give wrong class boundaries.
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Theory/3_Theory_data_preperation_reasons.drawio.png)
+There are also other reasons to prepare data:
 
-### How? 
+![Six reasons to prepare data: data quality, data format and compatibility, data integration, data standardization, data aggregation or disaggregation, and data cleaning and filtering.](../Assets/3_Theory/3_Theory_data_preperation_reasons.drawio.png)
 
-In our case we will be using expressions to select the data we want, the entries where our selected fields don't contain -1, and export them into a new file. There are other ways of data preparation, here are the typical processes involved in preparing data for GIS analysis: 
+### How?
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Theory/3_Theory_data_preperation_methods.drawio.png)
+In this exercise, you use **expressions** to select the grid cells with valid data (the cells without `-1` in the fields you need) and calculate new fields only for those cells. These are the typical steps of data preparation for GIS analysis:
 
-## Data classification 
-Data classification refers to **the process of categorizing or grouping data based on common characteristics, attributes, or criteria**. It involves organizing data into distinct classes or categories to facilitate analysis, interpretation, and communication of information.
+![Nine data preparation steps: data collection, data cleaning, coordinate system alignment, data format conversion, attribute table management, spatial join and integration, standardization, data filtering and selection, and data validation.](../Assets/3_Theory/3_Theory_data_preperation_methods.drawio.png)
 
-In the context of GIS, data classification is often applied to spatial data, such as maps or remote sensing imagery. It helps to visually represent and differentiate features or phenomena on a map based on their attributes or values.
+You already did some of these in earlier exercises: for example, you did a **spatial join** in Exercise 1 and worked with **coordinate systems** in Exercise 2.
 
-There are several methods of data classification, including:
+## Data classification
 
-![](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Theory/3_Theory_data_classification_v2.drawio.png)
+**Data classification** is **grouping data into classes based on common characteristics or values**. In GIS, it is mostly used to show the values of features on a map: instead of giving every value its own colour, you divide the values into a few classes and give each class a colour.
 
-The choice of classification method depends on the nature of the data, the research question or objective, and the desired visualization or analysis outcomes. The classification method can significantly influence the interpretation and understanding of the data, so it is important to select an appropriate method that best represents the underlying patterns or characteristics in the dataset.
+The classification method has a big effect on what a map shows. Figure 6 shows the same data, divided into four classes with the six classification modes of QGIS (*Graduated* symbology): the maps look very different.
 
-Data classification is an essential step in data analysis, as it enables the visualization and exploration of data patterns, trends, and distributions. It supports the identification of spatial relationships, the comparison of different areas or groups, and the communication of information in a more accessible and meaningful manner.
+![The same fictional city map divided into four classes with six classification methods, each with a histogram of the values and the class breaks.](../Assets/3_Theory/3_Theory_classification_methods_compared.png)
 
+*Figure 6. The same data in four classes with the six classification modes of QGIS. Under each map, the histogram shows how many cells have each value, with the class breaks as dashed lines.*
+
+| Mode in QGIS | How it divides the data | Good for | Example |
+|---|---|---|---|
+| **Equal Count (Quantile)** | Every class holds the **same number** of features. | Comparing features with each other, ranking; limits the effect of outliers. | The 25 % of grid cells with the lowest income (used in Exercise 3) |
+| **Equal Interval** | The range from the lowest to the highest value is cut into classes of the **same width**. | Data that is spread evenly over the range; values that are easy to read. | Temperature classes of 5 °C |
+| **Logarithmic Scale** | Class breaks grow by the same factor (e.g. 1, 10, 100, 1000). | Data with a very wide range, from very small to very large values. | Population of municipalities, from 100 to 600 000 |
+| **Natural Breaks (Jenks)** | Breaks are placed where the values naturally **group together**: small differences within classes, large differences between them. | Showing the natural groups in the data. | Groups of similar neighbourhoods |
+| **Pretty Breaks** | Breaks are rounded to "nice" numbers (multiples of 1, 2, 5, 10…). | Maps for a general audience: a legend that is easy to read. | 0–10 %, 10–20 %, 20–30 % |
+| **Standard Deviation** | Breaks are based on how far the values are from the **mean**, in standard deviations. | Showing which features are above or below average, and by how much. | Areas with much higher income than average |
+
+Choose a method based on the type of data, the question you want to answer, and who will read the map. In Exercise 3, you use **Equal Count (Quantile)** to find the grid cells with the lowest education and income levels.
+
+> [!IMPORTANT]
+> The classification method can change the story your map tells. Always check the histogram of your data, and say in the legend or text which method you used.
 
 ## Expressions
 
-In GIS, expressions refer to a set of rules or formulas that are used to perform calculations, evaluations, or manipulations on geographic data. They allow users to create customized calculations, queries, or transformations based on specific criteria or conditions.
+In GIS, an **expression** is a small formula that calculates, tests or changes something for each feature in a layer. You already used expressions in Exercise 1:
 
-Expressions in GIS are typically written using a combination of functions, operators, and variables that operate on attribute data associated with spatial features or on the spatial properties of the features themselves. They can be used in various contexts, including data analysis, data visualization, labeling, symbology, and data manipulation.
+- to calculate the area of each small area in km²: `$area / 1000000`
+- to select the small areas under 5 km²: `"Area_km2" < 5`
+- to calculate the boardings per km²: `"Boardings_sum" / "Area_km2"`
 
-These are some common examples of how expressions are used in GIS:
+Expressions are built from three kinds of building blocks:
 
-1.  Attribute Calculations: Expressions can be used to calculate new attribute values based on mathematical operations, conditional statements, or combinations of existing attribute values. For instance, an expression can calculate population density by dividing the population attribute by the area attribute of each feature.
-    
-2.  Spatial Queries: Expressions can be used to query and filter spatial data based on specific criteria. For example, an expression can select all features within a certain distance of a particular point or within a specific land use category.
-    
-3.  Data Manipulation: Expressions can be used to manipulate and transform data. They can convert data types, concatenate strings, extract substrings, perform spatial transformations, or conduct spatial analyses.
+- **Fields and variables**: the values that the expression works with. A **field** is a column of the attribute table, written in double quotes, such as `"Area_km2"`. A **variable** holds a value that QGIS provides, such as the name of the layer (`@layer_name`) or the number of the current row (`@row_number`).
+- **Operators**: symbols that compare or combine values, for example `+ - * /` for calculations, `= < > <= >= <>` for comparisons, and `AND`, `OR`, `NOT` to combine conditions.
+- **Functions**: ready-made operations with a name, followed by brackets. For example `$area` gives the area of a feature, `round("Area_km2", 1)` rounds a value to 1 decimal, and `upper("name")` writes a text in capitals.
 
-For this exercise, we will be cleaning up the data by selecting the entries we want, calculating proportions, and reclassifying the data to quantiles using expressions. One of the expressions you will be using is as follows:
+Values that you type yourself are written as numbers (`5`, `13.64`) or, for text, in single quotes (`'Helsinki'`).
 
-![enter image description here](https://raw.githubusercontent.com/Tampere-University-Urban-Physics/fundamentals-of-gis/master/Assets/3_Exercise/3_Exercise_reclassification.png)
+Expressions are used in many places in QGIS:
 
-What do you think is the purpose of this expression?
+1. **Calculating new attributes** in the *Field Calculator*, for example the population density:
+	```
+	"population" / ($area / 1000000)
+	```
+2. **Selecting and filtering features** with *Select by Expression* or a layer filter, for example the grid cells where at least one adult lives and the education data is not hidden:
+	```
+	"ko_ika18y" > 0 AND "ko_perus" >= 0
+	```
+3. **Changing and combining data**, for example joining two text fields into one label:
+	```
+	"street" || ' ' || "house_number"
+	```
+4. **Labels and symbology**, for example showing a label only for large areas, or giving a feature a colour based on a calculation.
 
+In Exercise 3 you use expressions to clean up the data, calculate proportions and reclassify the data into quantiles. The reclassification uses a **conditional statement**: it checks each `WHEN` from top to bottom and gives the feature the value after `THEN` for the first condition that is true. One of the expressions you will use is:
 
-# Time to get your hands dirty! Move on to the [3rd exercise](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/blob/master/Content/3_Exercise.md) to apply this new knowledge
+```
+CASE
+	WHEN "educa_perc" < 13.64 THEN 1
+	WHEN "educa_perc" >= 13.64 AND "educa_perc" < 20 THEN 2
+	WHEN "educa_perc" >= 20 AND "educa_perc" < 28.747 THEN 3
+	WHEN "educa_perc" >= 28.747 THEN 4
+END
+```
 
-[^1]: https://www.theguardian.com/cities/gallery/2016/jun/23/south-africa-divided-cities-apartheid-photographed-drone
-[^2]: Hynynen, K. (2020). _Raportti Tampereen kaupunkiseudun asuinalueiden eriytymiskehityksestä ja toimenpidesuositukset eriytymiskehityksen hillintään ja ennaltaehkäisyyn [Report of segregation of residential areas in the Tampere City Region and action proposals for the mitigation and prevention of segregation]_. Tampere City Region.
+> [!TIP]
+> What do you think is the purpose of this expression? Try reading it aloud: "When `educa_perc` is smaller than 13.64, then 1; when it is 13.64 or more and smaller than 20, then 2…"
 
+# Time to get your hands dirty! Move on to the [3rd exercise](3_Exercise.md) to apply this new knowledge
 
-<!--stackedit_data:
-eyJkaXNjdXNzaW9ucyI6eyJJVXROaXdpR09zZGJmZFJqIjp7In
-N0YXJ0IjozNjI2LCJlbmQiOjQxMzEsInRleHQiOiIhW10oaHR0
-cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL1RhbXBlcm
-UtVW5pdmVyc2l0eS1VcmJhbi1QaHlzaWNzL2Z1bmRhbWVu4oCm
-In0sIlBMOE90dk9keFNwM2FFdVkiOnsic3RhcnQiOjc2NTMsIm
-VuZCI6NzY3NSwidGV4dCI6IiMjIERhdGEgY2xhc3NpZmljYXRp
-b24ifSwiQXE1SVBRWFhSTFVuSUlVSyI6eyJzdGFydCI6MTc0LC
-JlbmQiOjIwMywidGV4dCI6IlNvY2lvLXNwYXRpYWwgZGlmZmVy
-ZW50aWF0aW9uIn0sIkszSnBIR3ZrV2pPUVBsaFciOnsic3Rhcn
-QiOjczMCwiZW5kIjo3NDksInRleHQiOiJzcGF0aWFsIHNlZ3Jl
-Z2F0aW9uIn0sIncxQTVUdm5tamVJMmdFdkYiOnsic3RhcnQiOj
-IyMTUsImVuZCI6MzI3NiwidGV4dCI6IkdJUyBjYW4gcHJvdmlk
-ZSB2aXN1YWwgcmVwcmVzZW50YXRpb25zIG9mIHNvY2lvLXNwYX
-RpYWwgcGF0dGVybnMsIGFsbG93aW5nIGZvcuKApiJ9LCJHM3Zz
-VUtqRlpLWDNjSE5tIjp7InN0YXJ0IjozMjc4LCJlbmQiOjM2Mj
-QsInRleHQiOiJGdXJ0aGVybW9yZSwgR0lTIGFsbG93cyBmb3Ig
-dGhlIG1vbml0b3JpbmcgYW5kIGV2YWx1YXRpb24gb2YgcG9saW
-NpZXMgYW5kIGludGVy4oCmIn0sIjF0MEVZb3YzRmQ4T3h6eXgi
-Onsic3RhcnQiOjQyNzksImVuZCI6NDcwNCwidGV4dCI6IlRoZS
-BleGVyY2lzZSBhY2NvbXBhbnlpbmcgdGhpcyB0aGVvcnkgc2Vj
-dGlvbiBjb25zaXN0cyBvZiBhIEdJUyBzb2Npby1zcGF0aWFsIG
-TigKYifSwiS0k0MXoxR1Zxa0tBMlBhOCI6eyJzdGFydCI6NDgw
-NCwiZW5kIjo1NzczLCJ0ZXh0IjoiV2UgbGVhcm5lZCBwcmV2aW
-91c2x5IHRoYXQgZ2VvZ3JhcGhpYyByYXN0ZXIgZGF0YSBjb25z
-aXN0cyBvZiBhIGNvbnRpbnVvdXMgc3VyZuKApiJ9LCJVY3poaW
-FZaUF3ZHZIVVZwIjp7InN0YXJ0Ijo2ODQ1LCJlbmQiOjY5NjYs
-InRleHQiOiJCdXQgYXNrIHlvdXJzZWxmIHRoZSBxdWVzdGlvbi
-BhdCB0aGUgZW5kIG9mIHRoZSBleGVyY2lzZSwgd2hhdCBlZmZl
-Y3Qgd291bGQgaXTigKYifSwiUDB6aGFnbWpjc1NqS3dIVSI6ey
-JzdGFydCI6NTc3NiwiZW5kIjo1Nzk1LCJ0ZXh0IjoiIyMgRGF0
-YSBwcmVwYXJhdGlvbiJ9LCJmN0hmWXZpNlVxanlZcG02Ijp7In
-N0YXJ0Ijo5MTQxLCJlbmQiOjkxNTUsInRleHQiOiIjIyBFeHBy
-ZXNzaW9ucyJ9LCJtWTN5aXFkTG9ISjRsMnd0Ijp7InN0YXJ0Ij
-o5NDg5LCJlbmQiOjk1MjQsInRleHQiOiJmdW5jdGlvbnMsIG9w
-ZXJhdG9ycywgYW5kIHZhcmlhYmxlcyJ9LCJaZUhCeFNsSXJlT0
-hZUzZZIjp7InN0YXJ0Ijo5Nzc0LCJlbmQiOjk4NDAsInRleHQi
-OiJUaGVzZSBhcmUgc29tZSBjb21tb24gZXhhbXBsZXMgb2YgaG
-93IGV4cHJlc3Npb25zIGFyZSB1c2VkIGluIEdJUzoifX0sImNv
-bW1lbnRzIjp7ImZ5dGFvTzhXRmZoQmdQV0ciOnsiZGlzY3Vzc2
-lvbklkIjoiSVV0Tml3aUdPc2RiZmRSaiIsInN1YiI6ImdoOjQw
-MzA0Nzg4IiwidGV4dCI6IlJlcGxhY2UgdGhpcyB3aXRoIGEgdm
-lzdWFsbHkgZWFzaWVyIHRvIHVuZGVyc3RhbmQgZXhhbXBsZSIs
-ImNyZWF0ZWQiOjE3NzQ4NjM3MTI1NzN9LCI5QWVINDExUWFsQl
-pIbU9iIjp7ImRpc2N1c3Npb25JZCI6IlBMOE90dk9keFNwM2FF
-dVkiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQiOiJBZGQgYS
-BiZXR0ZXIgdmlzdWFsaXphdGlvbiBmb3IgdGhpcyB3aXRoIGV4
-YW1wbGVzIiwiY3JlYXRlZCI6MTc3NDg2NTA5NTMxNX0sIktuRm
-dKaXJQalFNSUd3ZnEiOnsiZGlzY3Vzc2lvbklkIjoiQXE1SVBR
-WFhSTFVuSUlVSyIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dC
-I6IkFkZCBzaW1wbGUgZmlndXJlIHRvIGV4cGxhaW4gdGhpcy4i
-LCJjcmVhdGVkIjoxNzkyMDQ4MzkzMDUzfSwieUZpOHdsN3l0Vm
-Q2WEZQaiI6eyJkaXNjdXNzaW9uSWQiOiJLM0pwSEd2a1dqT1FQ
-bGhXIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiU2FtZS
-BoZXJlLiIsImNyZWF0ZWQiOjE3OTIwNDg0MDM2MzV9LCJ5YTNx
-QVAyWFhHZDREWnh0Ijp7ImRpc2N1c3Npb25JZCI6IncxQTVUdm
-5tamVJMmdFdkYiLCJzdWIiOiJnaDo0MDMwNDc4OCIsInRleHQi
-OiJBZGQgc29tZSBtb3JlIGZpZ3VyZXMgdG8gdGhpcywgc3RlcC
-1ieS1zdGVwLCBmaXJzdCBtYXAgYSBzb2Npby1zcGF0aWFsIHBh
-dGVybiwgdGhlbiB0aGUgaW1wYWN0IGl0IG1pZ2h0IGhhdmUuIi
-wiY3JlYXRlZCI6MTc5MjA0ODY4MTQxNH0sIlMwRWM1aGxmU2Jv
-akZBOVgiOnsiZGlzY3Vzc2lvbklkIjoiRzN2c1VLakZaS1gzY0
-hObSIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dCI6IkFkZCBh
-biBleGFtcGxlIG9mIHRoaXMgdG9vLiIsImNyZWF0ZWQiOjE3OT
-IwNDg2OTcwOTV9LCJ6b2FkS2N5YlU1dGpxajVTIjp7ImRpc2N1
-c3Npb25JZCI6IjF0MEVZb3YzRmQ4T3h6eXgiLCJzdWIiOiJnaD
-o0MDMwNDc4OCIsInRleHQiOiJNYWtlIHRoaXMgbGVzcyBvZiBh
-IGJpZyBibG9jayBvZiB0ZXh0LiIsImNyZWF0ZWQiOjE3OTIwND
-g4MTAyMTJ9LCJDZ1dQOUd1RFEzS3Y2VTIyIjp7ImRpc2N1c3Np
-b25JZCI6IktJNDF6MUdWcWtLQTJQYTgiLCJzdWIiOiJnaDo0MD
-MwNDc4OCIsInRleHQiOiJBZGQgYSBmaWd1cmUgYW5kIG1ha2Ug
-dGhpcyBlYXNpZXIgdG8gcmVhZC4iLCJjcmVhdGVkIjoxNzkyMD
-Q4ODM4Mzk5fSwicWs0d2J1Mm9JWDhpSVV2QiI6eyJkaXNjdXNz
-aW9uSWQiOiJVY3poaWFZaUF3ZHZIVVZwIiwic3ViIjoiZ2g6ND
-AzMDQ3ODgiLCJ0ZXh0IjoiTW92ZSB0aGlzIHRvIGVuZCBvZiBl
-eGVyY2lzZS4iLCJjcmVhdGVkIjoxNzkyMDQ5MDI5NDU5fSwiY2
-91dGFNU2NCajFiaHdUZSI6eyJkaXNjdXNzaW9uSWQiOiJQMHpo
-YWdtamNzU2pLd0hVIiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZX
-h0IjoiQWRkIHJlZmVyZW5jZSBpbiBleGVyY2lzZSBiYWNrIHRv
-IHRoaXMuIiwiY3JlYXRlZCI6MTc5MjA0OTIxMjQ1M30sIkRyU1
-NqeFJ2cGVNN3hYcDgiOnsiZGlzY3Vzc2lvbklkIjoiUEw4T3R2
-T2R4U3AzYUV1WSIsInN1YiI6ImdoOjQwMzA0Nzg4IiwidGV4dC
-I6IkFuZCBhZGQgYSByZWZlcmVuY2UgaW4gdGhlIGV4ZXJjaXNl
-IGJhY2sgdG8gdGhpcy4iLCJjcmVhdGVkIjoxNzkyMDQ5MjI5NT
-c1fSwiWkoyN0ZPcG11d3J5RGF3eSI6eyJkaXNjdXNzaW9uSWQi
-OiJmN0hmWXZpNlVxanlZcG02Iiwic3ViIjoiZ2g6NDAzMDQ3OD
-giLCJ0ZXh0IjoiQWRkIHJlZmVyZW5jZSB0byB3aGVuIHRoZSBz
-dHVkZW50IHVzZWQgYW4gZXhwcmVzc2lvbiBpbiB0aGUgcHJldm
-lvdXMgZXhlcmNpc2VzIHRvIGdpdmUgYW4gZXhhbXBsZS4iLCJj
-cmVhdGVkIjoxNzkyMDQ5MjcwNDAxfSwiNW4yeXM0NG12cmdjWk
-1OeiI6eyJkaXNjdXNzaW9uSWQiOiJtWTN5aXFkTG9ISjRsMnd0
-Iiwic3ViIjoiZ2g6NDAzMDQ3ODgiLCJ0ZXh0IjoiV2hhdCBkby
-B0aGVzZSBtZWFuIiwiY3JlYXRlZCI6MTc5MjA0OTI4NTY1Mn0s
-IlNZbHZNd09jbXRja3FHWmoiOnsiZGlzY3Vzc2lvbklkIjoiWm
-VIQnhTbElyZU9IWVM2WSIsInN1YiI6ImdoOjQwMzA0Nzg4Iiwi
-dGV4dCI6IkFkZCBtb3JlIGNvbmNyZXRlIGV4YW1wbGVzIHRvIH
-RoaXMuIiwiY3JlYXRlZCI6MTc5MjA0OTMzMjMxNH19LCJoaXN0
-b3J5IjpbNTQ0MzM5NTA1LDYzNDk3MjIwNCwtMTM3MDEwMDMwNS
-w1MzM4NjI1MTYsLTE4NTYzMzIyNzMsODc1MjQ0NzQ4LC00MDU4
-OTQ0MTUsMTY3OTA5OTE3OCwtMTI3MDc2MDc3MiwxNjAwMzQyNT
-IyLDIxMjY3NDEyODAsLTk1MDA4MTc5NCwxNTE0MzgxOTA2LDIw
-ODk0ODQ4NjksNzY4Mzg1NjA4LC05MjA5MDM4MTAsMjQzODczOD
-E0LDk2ODkzMTM1NSwtMTYzMjk1MjQxNiwtMTIzNDczMjEyNV19
+*Figures 1–6 were made for this course with synthetic (made-up) data.*
 
--->
+[^1]: Miller, J. (2016). *Unequal Scenes: Segregation of urban spaces in South Africa*. The Guardian. https://www.theguardian.com/cities/gallery/2016/jun/23/south-africa-divided-cities-apartheid-photographed-drone
+[^2]: Hoffman, J. S., Shandas, V., & Pendleton, N. (2020). The effects of historical housing policies on resident exposure to intra-urban heat: A study of 108 US urban areas. *Climate, 8*(1), 12. https://doi.org/10.3390/cli8010012
+[^3]: Silliman, M. (2017). VATT Working Papers 91. VATT Institute for Economic Research. Summary: https://vatt.fi/en/-/students-in-helsinki-benefit-from-positive-discrimination-funding, paper: https://ideas.repec.org/p/fer/wpaper/91.html
+[^4]: Hynynen, K. (2020). _Raportti Tampereen kaupunkiseudun asuinalueiden eriytymiskehityksestä ja toimenpidesuositukset eriytymiskehityksen hillintään ja ennaltaehkäisyyn [Report of segregation of residential areas in the Tampere City Region and action proposals for the mitigation and prevention of segregation]_. Tampere City Region.
