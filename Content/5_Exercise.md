@@ -253,6 +253,6 @@ There is no single correct map collection. Look at your exported maps as if you 
 
 ## 3 Quiz
 
-After submitting your maps, complete the **Exercise 5 quiz on Moodle**. It has multiple choice and open questions about the DEM and its derivatives, raster conversion, reclassification, the overlay analysis and the choices you made for your maps. Keep your QGIS project and your notes from step 1.1.5 at hand: some questions ask about your own work.
+After submitting your maps, complete the **Exercise 5 quiz on Moodle**. It has multiple choice and open questions about [Theory 5](5_Theory.md) and about this exercise: the DEM and its derivatives, raster conversion, reclassification, the overlay analysis and the choices you made for your maps. Keep your QGIS project and your notes from step 1.1.5 at hand: some questions ask about your own work.
 
 # Well done! You have built your first raster suitability model. The same approach works for many other questions, from finding sites for solar panels to mapping flood risk.
