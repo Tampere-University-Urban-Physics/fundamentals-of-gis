@@ -17,15 +17,14 @@ For the 2015 opening, altogether five new stations were constructed at Leinelä,
 
 The Ring Rail Line improves the accessibility of the airport area and the suburbs along the route, cuts down the journey times for over 12 million airport passengers per year, and was estimated to create employment for over 60 000 people.
 
-<!-- TODO (Rowan): vayla.fi is blocked in Claude's environment, so this map could not be copied into the repo yet. Save it as Assets/4_Exercise/Keharata_map.jpg and change the link below to ../Assets/4_Exercise/Keharata_map.jpg -->
-![Map of the Ring Rail Line with its overground and tunnel sections, stations and station reservations](https://vayla.fi/documents/25230764/35593193/Keh%C3%A4rata_kartta.jpg/a9017019-18d8-4a4d-a601-88b08a32fe87?t=1451313857883)
+![Map of the Ring Rail Line with its overground and tunnel sections, stations and station reservations](../Assets/4_Exercise/Keharata_map.png)
 *Map: © Väylävirasto (Finnish Transport Infrastructure Agency). Legend in English: Pintarata = overground, Tunneli = tunnel, Asema = station, Asemavaraus = station reservation, Nykyiset asemat = current stations, Hämeenlinnanväylän parannus = improvement of Hämeenlinnanväylä.*
 
 ## Objectives
 
 By the end of this exercise, you will be able to:
 
-- **Find and download open data** yourself, and prepare it for analysis (filter, export, reproject, split features)
+- **Find and collect open data** yourself from a web service, and prepare it for analysis (filter, export, reproject, split features)
 - **Organise a project with many layers** using layer groups and clear layer names
 - **Use buffers** to answer questions about proximity, such as how many people live near a station
 - **Choose and combine overlay tools** (intersection, difference) to find areas that meet several requirements
@@ -33,11 +32,11 @@ By the end of this exercise, you will be able to:
 
 ## Data used
 
-- Helsinki Region Transport (HSL): [HSL:n linjat](https://hri.fi/data/en/dataset/hsl-n-linjat) (public transport lines), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Helsinki Region Transport (HSL): [HSL:n linjat](https://hri.fi/data/en/dataset/hsl-n-linjat) (public transport lines), © HSL, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 	- You download this yourself in [section 1.1](#11-collecting-and-organising-the-data)
 - `4_Exercise_data.zip`: stations, railways, roads, built-up areas, the airport area, aircraft noise zones, municipality borders, and residents per building in the capital region
+	- Teaching data prepared in 2014 for an earlier GIS course. The original sources of these layers are not documented, so use them for this exercise only.
 
-<!-- TODO (Rowan): add the sources and licences of the layers in 4_Exercise_data.zip (Väylävirasto? City of Vantaa? HSY/SeutuCD for Capital_region_people?). -->
 
 ## Completion
 
@@ -70,34 +69,30 @@ Before you submit, check your maps with [section 2](#2-check-your-maps-before-su
 
 4. **Explore the data.** What does each layer describe? Which geometry types and attributes do they have? In which CRS are they? Think of a layer order that makes the map readable while you work.
 
-5. **Collect the Ring Rail Line data yourself.** The exercise data does not contain the railway line itself. In real projects, you often have to find data yourself, so you will download it from the open data of Helsinki Region Transport (HSL).
+5. **Collect the Ring Rail Line data yourself.** The exercise data does not contain the railway line itself. In real projects, you often have to find data yourself, so you will get it from the open data of Helsinki Region Transport (HSL). HSL publishes its public transport lines as a web service, which you can add to QGIS directly.
 
-	- Go to the [HSL:n linjat](https://hri.fi/data/en/dataset/hsl-n-linjat) page in the Helsinki Region Infoshare (HRI) catalogue, and follow the link to the dataset on HSL's open data site.
-	- The dataset contains all of HSL's public transport lines (more than 1000). Use the **filters** on the dataset page to keep only the lines you need: commuter **train** lines, in **one direction**, that are **in use**. Look at the attributes (such as `JL_LAJI`, `VERKKO`, `SUUNTA` and `AIK_VOIM`) and watch the map as you tick values: which values leave only the railway network?
-	- Download the filtered data as a **Shapefile** and save it in your exercise folder.
+	- In the Browser panel, right-click *ArcGIS REST Servers* and choose *New Connection*. Give it a name (for example `HSL lines`) and paste this URL, then press OK:
 
-<!-- TODO (Rowan): the HSL dataset link did not work during your review. Check that the HRI page still links to a working HSL dataset (Claude could not open HSL's site), and update the link if needed. -->
+	  `https://services1.arcgis.com/sswNXkUiRoWtrx0t/arcgis/rest/services/HSLn_linjat/FeatureServer`
 
-![The HSL:n linjat dataset on HSL's open data site, with all lines and the Download button](../Assets/4_Exercise/4_Exercise_data.png)
-*The HSL:n linjat dataset on HSL's open data site (screenshot).*
-
-![The dataset filtered to the commuter train lines](../Assets/4_Exercise/4_Exercise_data_selection.png)
-*After filtering you should see only the commuter train lines, about 25 records (screenshot).*
+	- Expand the new connection and add the `HSLn_linjat` layer to your project. It contains all of HSL's lines, more than 4000 features, so it can take a moment to load.
+	- Open the attribute table and find the field that tells the **type of transport** (bus, tram, metro, train…). The values are codes: HSL uses the international GTFS standard for public transport data, so search online for "GTFS route types" to find out which code means commuter trains.
+	- Select the commuter train lines (with *Select by Expression*, as in Exercise 1) and export them to a new file in your exercise folder, for example `HSL_train_lines.shp`, in **ETRS89 / TM35FIN(E,N) (EPSG:3067)** like the other layers. Then move the web layer to your `Archive` group.
 
 > [!NOTE]
-> The downloaded file may have a strange name like `HSL%3An_linjat.shp`: `%3A` is how a web address writes the character `:` (from *HSL:n linjat*). Give it a clear name, such as `HSL_train_lines.shp` (rename all files of the shapefile, or export it with a new name in QGIS).
+> A web service layer is not a file on your computer: QGIS downloads the data every time you pan or zoom, and it can change when HSL updates its data. Saving your own copy makes your analysis faster and repeatable. Write down where and when you got the data, so you can credit it on your map: © HSL, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 > [!IMPORTANT]
-> Open data portals change, and datasets are sometimes moved or removed. If you can't find or download the data, download `4_Exercise_HSL_lines.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data) instead. It contains the same train lines as `HSL_train_lines.shp`.
+> Open data services change, and datasets are sometimes moved or removed. If the connection doesn't work, download `4_Exercise_HSL_lines.zip` from the [Github repository](https://github.com/Tampere-University-Urban-Physics/fundamentals-of-gis/tree/master/Data) instead. It contains a copy of all HSL lines (`HSL_lines.shp`, downloaded in December 2026) in WGS 84 (EPSG:4326): filter and export it as described above.
 
 ---
 
 ### 1.2 Mapping the Ring Rail Line
 
-1. **Keep only the Ring Rail Line.** Add your HSL train lines to the project and inspect the features: what do you notice? There are duplicate entries for the Ring Rail Line, and many lines that we don't need. Go through the attribute table, selecting rows one by one, and find the entry that describes the full Ring Rail Line. Export it to a new layer (as in Exercise 3), and move the original layer to your `Archive` group.
+1. **Keep only the Ring Rail Line.** Inspect your train lines: what do you notice? The Ring Rail Line is run by the I and P trains (in opposite directions), and each line has several entries (one for each timetable period or type of day). Go through the attribute table, selecting rows one by one, and find one entry that describes the full Ring Rail Line. Export it to a new layer (as in Exercise 3), and move the train lines to your `Archive` group.
 
 > [!IMPORTANT]
-> The HSL data uses a different CRS from the rest of the exercise data. When you export the Ring Rail Line, save it in **ETRS89 / TM35FIN(E,N) (EPSG:3067)**, like the other layers. Why does this matter for the buffers you will make later?
+> The HSL data comes in a different CRS from the rest of the exercise data. Check that your exported layers are in **ETRS89 / TM35FIN(E,N) (EPSG:3067)**, like the other layers. Why does this matter for the buffers you will make later?
 
 2. **Split the line into overground and underground sections.** For the map we want to show the underground part of the line as separate sections.
 
@@ -170,7 +165,7 @@ You work in a team that has to find an optimal location for a new **Airport Hote
 | The Hotel & Congress Center has to be located within a maximum **distance of 2 kilometres from the airport area** (but not inside the airport area itself). |
 | The Hotel & Congress Center has to be easily accessible, so it must be located **within a radius of 1 kilometre from Ring Rail Line stations**. |
 | It has to be **within a radius of 500 metres from the road network**. |
-| The Hotel & Congress Center has to be **outside the ≥ 55 dB noise zones** caused by the airport traffic. |
+| The Hotel & Congress Center has to be **outside the ≥ 55 dB noise zones** caused by the airport traffic (use the most recent noise data, from 2010). |
 | The Hotel & Congress Center **cannot be built on already built-up areas**. |
 | The Hotel & Congress Center requires **at least 5000 m² of free building space**. |
 
@@ -204,8 +199,6 @@ This sounds complicated, but you can do it step by step: first find the areas th
 > [!IMPORTANT]
 > - *Difference (multiple)* uses all features of each overlay layer. If you only want some features of a layer (for example only certain noise zones), save those as their own layer first.
 > - The roads are lines, which have no area, so they can't remove anything. If you don't want the hotel on top of a road, make a narrow buffer around the roads, about the width of a road, and use that.
-
-<!-- TODO (Rowan): which noise data should students use here, 2006, 2010 or both? The requirement does not say. -->
 
 ![The suitable areas after removing the areas that are not allowed](../Assets/4_Exercise/differences.png)
 *Your result could look something like this.*
@@ -245,18 +238,18 @@ After submitting your maps, complete the **Exercise 4 quiz on Moodle**. It asks 
 
 ## Appendix: Capital_region_people fields
 
-The main fields of `Capital_region_people` (one point per building):
-
-<!-- TODO (Rowan): please check these field descriptions against the metadata of the dataset. -->
+The main fields of `Capital_region_people` (one point per residential building). The original metadata of this dataset is not available: these descriptions come from the Finnish field names and checks of the values.
 
 | Field | Description |
 |:--|:--|
 | `KUNTA` | Municipality code (`049` Espoo, `091` Helsinki, `092` Vantaa, `235` Kauniainen) |
+| `OSOITE`, `POSNO` | Street address, postal code |
 | `ASYHT` | Persons in total in the building |
-| `MIEHET`, `NAISET` | Men, women |
-| `RUOTS` | Swedish-speaking residents |
+| `MIEHET`, `NAISET` | Men, women (together `ASYHT`) |
+| `RUOTS` | Swedish-speaking residents (`RMIEHET` + `RNAISET`: Swedish-speaking men and women) |
 | `ULKOKANS` | Foreign citizens |
 | `MUUNKIEL` | Residents with a native language other than Finnish or Swedish |
+| `IKA_KA` | Average age of the residents |
 | `IKA0` … `IKA85YLI` | Residents by age (single years up to 24, then 5-year groups, `IKA85YLI` = 85 and over) |
 
 # Well done! You have used buffers and overlays to answer real planning questions. Many location decisions start with an analysis just like this one.
