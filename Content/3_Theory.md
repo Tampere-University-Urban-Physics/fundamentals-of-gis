@@ -35,7 +35,7 @@ Segregation is a question of **where** people live, not of **how many** there ar
 
 Understanding socio-spatial differentiation helps to find areas with higher levels of deprivation or exclusion, and to design policies that make cities and regions more inclusive and equitable.
 
-The photo series [*Unequal Scenes*](https://www.theguardian.com/cities/gallery/2016/jun/23/south-africa-divided-cities-apartheid-photographed-drone) by Johnny Miller shows what segregation can look like from above: drone photos of South African cities, where informal settlements and wealthy neighbourhoods lie side by side, often separated by only a road or a fence[^1].
+The photo series [*Unequal Scenes*](https://www.theguardian.com/cities/gallery/2016/jun/23/south-africa-divided-cities-apartheid-photographed-drone) by Johnny Miller shows what segregation can look like from above: drone photos of South African cities, where informal settlements and wealthy neighbourhoods lie side by side, often separated by only a road or a fence.
 
 ![Drone photo of Kya Sands and Bloubosrand in Johannesburg: an informal settlement and a wealthy suburb separated by a single road.](https://i.guim.co.uk/img/media/2f4f21ad8cfc3328301f1f250c322dc60977e9fc/0_0_3984_2232/master/3984.jpg?width=1900&quality=85&auto=format&fit=max&s=8806dda696925420d60bc36b1a138263)
 
