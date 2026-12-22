@@ -5,7 +5,7 @@
 *By Rowan van der Kaaden*
 
 > [!NOTE]
-> **Use of AI:** This material was revised in 2026 with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, and add images. The course teacher reviewed and edited all changes and is responsible for the content.
+> **Use of AI:** This material was revised with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, and add images. The course teacher reviewed and edited all changes and is responsible for the content.
 
 Let's get back to rasters. As discussed before, rasters are gridded data where each pixel (cell) represents some information. We can think of aerial photographs as rasters, where each pixel of the photo tells us the colour of the ground. Or, maybe the pixels tell us the height of the ground, or some kind of climate variable like temperature. Rasters represent the field view, where the geographical space (each pixel) is filled with some value.
 
