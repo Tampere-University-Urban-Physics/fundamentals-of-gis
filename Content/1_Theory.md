@@ -5,7 +5,7 @@
 *By Rowan van der Kaaden. Updated by Jonathon Taylor and Aino Huujärvi*
 
 > [!NOTE]
-> **Use of AI:** This material was revised in 2026 with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, and add images. The course teacher reviewed and edited all changes and is responsible for the content.
+> **Use of AI:** This material was revised with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, and add images. The course teacher reviewed and edited all changes and is responsible for the content.
 
 ## What is GIS and why do we use it?
 
