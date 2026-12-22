@@ -9,14 +9,13 @@
 
 ## This theory section in a nutshell
 
-Before you can make a map or run an analysis, you need data that you can trust and that lines up correctly on the Earth. This section covers four topics that all deal with that:
+Before you can make a map or run an analysis, you need data that you can trust and that lines up correctly on the Earth. This section covers three topics that all deal with that:
 
 1. **Map projections and coordinate reference systems (CRS):** how locations on a round Earth are described with numbers, and why your layers must agree on this.
-2. **Spatial data sources:** where GIS data comes from, in which formats, and how critical you should be about it.
-3. **Digitizing:** how to make new data yourself when the data you need does not exist or is outdated.
-4. **Georeferencing:** how to give a picture or scanned map a location on the Earth, so that you can use it in GIS, for example to digitize from it.
+2. **Digitizing:** how to make new data yourself when the data you need does not exist or is outdated.
+3. **Georeferencing:** how to give a picture or scanned map a location on the Earth, so that you can use it in GIS, for example to digitize from it.
 
-The [summary](#summary-how-it-all-fits-together) at the end shows how these topics connect. In Exercise 2 you will use all of them to update a map of the Nokia Arena area in Tampere.
+The [summary](#summary-how-it-all-fits-together) at the end shows how these topics connect. In Exercise 2 you will use all of them to update a map of the Nokia Arena area in Tampere. Where GIS data comes from, in which file formats, and how critical you should be about it, is covered in Theory 3.
 
 ## 1 Map projections and coordinate reference systems (CRS)
 
@@ -122,69 +121,7 @@ So this is where projections and CRSs meet: a projected CRS makes the Earth flat
 > - [Why all world maps are wrong](https://www.youtube.com/watch?v=kIID5FDi2JQ)
 > - [How do map projections work?](https://www.youtube.com/watch?v=NAzy4S4EOwc)
 
-## 2 Spatial data sources
-
-### 2.1 Where does spatial data come from?
-
-Spatial data is available from many sources. A lot of it is freely available as **open data**, but some is restricted, for example for commercial reasons, privacy or security. Common providers are national governmental institutions, cities and municipalities, universities and research institutes, crowd-sourced projects and even some companies. It is good to practise **open science** with GIS as well, and make your data and research as accessible as possible.
-
-Examples of data sources are:
-
-| Provider | Data | Note |
-|--|--|--|
-| City of Tampere | https://kartat.tampere.fi/oskari/?lang=en | Various datasets related to the city |
-| National Land Survey of Finland | https://www.maanmittauslaitos.fi/en/maps-and-spatial-data | Topographic data, elevation, aerial images and more for Finland |
-| Paituli | https://paituli.csc.fi/ | Collection of various Finnish data providers, mostly governmental institutes |
-| Protected Planet | https://www.protectedplanet.net/ | Worldwide collection of protected areas |
-| OpenStreetMap | https://www.openstreetmap.org/about | Community-maintained data |
-| Natural Earth | https://www.naturalearthdata.com/ | Various international datasets |
-
-<!-- TODO (Rowan): check that the City of Tampere link still works (could not be checked from here) and whether the National Land Survey row should stay. -->
-
-### 2.2 File formats
-
-Spatial data comes in many file formats. QGIS can open almost all of them, but it helps to recognise the most common ones:
-
-| Format | Extension | Type | Good to know |
-|--|--|--|--|
-| Shapefile | `.shp` (+ `.shx`, `.dbf`, `.prj`, ...) | Vector | Developed by Esri (the company behind ArcGIS), but openly documented and supported by almost all GIS software. One layer is spread over several files that must stay together. Has limits, for example field names of at most 10 characters and one geometry type per file. |
-| GeoPackage | `.gpkg` | Vector and raster | Open standard (OGC) and the default format of QGIS. One file can hold many vector and raster layers, without the limits of the shapefile. |
-| GeoJSON | `.geojson` | Vector | Text-based, common in web maps and web services. Normally in WGS84. |
-| KML / KMZ | `.kml`, `.kmz` | Vector | Format of Google Earth, now also an open standard. KMZ is a zipped KML. |
-| CSV | `.csv` | Table | A plain table. It can become a point layer if it has coordinate columns (for example `x` and `y`, or `lat` and `lon`). |
-| GeoTIFF | `.tif`, `.tiff` | Raster | The most common raster format. A normal TIFF image with the location and CRS stored inside the file. |
-| JPEG 2000 | `.jp2` | Raster | Compressed images, often used for aerial and satellite images. |
-| NetCDF | `.nc` | Raster | Stores many layers (for example time steps or variables), common for climate and weather data. |
-
-> [!NOTE]
-> A normal picture, such as a `.png` or `.jpg` saved from a PDF, has no location information. GIS does not know where it belongs on the Earth, so it first needs to be **georeferenced** (see [section 4](#4-georeferencing)).
-
-### 2.3 Downloading data or connecting to it online
-
-You can download a dataset and save it on your own computer, as we do in the exercises. This is convenient, but it takes up space and the data does not get updated unless you download it again (and spatial data changes often). Sometimes saving the data on your own computer is not even allowed. That is why many providers also offer **web services**: QGIS connects to a server and gets the data from there every time you use it. The data then stays up to date, but you need a working internet connection, and the map can be slow or empty when the server has problems. Common types of web services are:
-
-- **WMS (Web Map Service):** the server draws a map image of the area and scale you are looking at. You can view it, but not use the values behind it in analysis.
-- **WMTS (Web Map Tile Service):** like WMS, but the map is cut into ready-made image tiles, which makes it faster. Background maps are often WMTS.
-- **XYZ tiles:** a simple kind of tile service in which each tile is found by its zoom level (Z) and position (X, Y). OpenStreetMap and Google Satellite background maps are XYZ tiles; you will use Google Satellite in Exercise 2.
-- **WFS (Web Feature Service):** the server sends the actual vector features with their attributes. You can use them in analysis or save them as a file.
-- **WCS (Web Coverage Service):** the server sends actual raster data with its values, for example elevation, that you can use in analysis.
-
-In QGIS you can add these via *Layer* > *Data Source Manager*, or in the **Browser** panel.
-
-### 2.4 Be critical of your data
-
-It is important to **be critical of the data you use!** Ask questions like:
-
-- **Who** made this data, and why?
-- How **accurate** is it?
-- How **old** is it? Is it still up to date?
-- Which **CRS** is it in?
-- What does the **licence** allow, and how should I credit it?
-
-> [!CAUTION]
-> Be particularly careful when you combine data from different sources: they might differ in CRS, scale, units, accuracy, date or definitions.
-
-## 3 Digitizing
+## 2 Digitizing
 
 Where does GIS data come from in the first place? Sometimes we collect it in the field ourselves, like surveyors do, or we attach a GPS tracker to a bird to follow its movements. But often the data we need does not exist yet, or it is outdated. For example, we may have a plan for a new development, but only as a drawing, without coordinates. Then we have to make the data ourselves, and that is where digitizing comes in.
 
@@ -214,7 +151,10 @@ Which reference should we trace from? We could use satellite imagery of the area
 
 This plan, however, has no location information: it is just a picture saved from a PDF. To line it up with our other data, we first need to **georeference** it.
 
-## 4 Georeferencing
+> [!NOTE]
+> A normal picture, such as a `.png` or `.jpg` saved from a PDF, has no location information. GIS does not know where it belongs on the Earth, so it first needs to be georeferenced. Raster formats made for GIS, such as GeoTIFF, store the location and CRS inside the file.
+
+## 3 Georeferencing
 
 **Georeferencing** is the process of giving an image or dataset that has no location information, such as a scanned map, an aerial photo or our project plan, a position on the Earth in a known CRS. After georeferencing, every pixel of the image has map coordinates, so it can be shown on top of other data and used for digitizing or analysis.
 
@@ -239,10 +179,11 @@ In our case we can use the buildings that did not change and that are on both th
 
 ## Summary: how it all fits together
 
-These four topics are steps on the way to data that you can use:
+These three topics are steps on the way to data that you can use:
 
 - **CRS is important to take into account with all data.** Every dataset only lines up with others and gives correct measurements when its CRS is known and the layers you combine use the same CRS. Choose a CRS that suits your area and purpose, and reproject when needed.
-- **Find data, and be critical of it.** A lot of data is available, in many formats and as web services, but check who made it, how accurate and up to date it is, and which CRS it uses.
-- **Digitizing and georeferencing may be necessary to get the data you need.** When the data you need does not exist or is outdated, you can create it yourself by digitizing. If your source, such as a plan or an old map, has no location information, you first georeference it, which again gives it a CRS so it lines up with the rest of your data.
+- **Digitizing and georeferencing may be necessary to get the data you need.** When the data you need does not exist or is outdated, you can create it yourself by digitizing. If your source, such as a plan or an old map, has no location information, you first georeference it, which gives it coordinates in a CRS so it lines up with the rest of your data.
+
+In Theory 3 you will learn where to find existing data, in which formats it comes, and how to judge whether you can trust it.
 
 # Time to get your hands dirty! Move on to the [2nd exercise](2_Exercise.md) to apply this new knowledge
