@@ -7,7 +7,7 @@ By Tuomas Väisänen, Sara Todorovic, Tatu Leppämäki & Markus Jylhä for USP-3
 *Updated by Rowan van der Kaaden*
 
 > [!NOTE]
-> **Use of AI:** This material was revised in 2026 with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
+> **Use of AI:** This material was revised in 2026 with the help of generative AI.
 
 ## Overview & purpose
 The theme for this exercise is socio-spatial differentiation & social segregation, for which we will be looking at the population of the Helsinki metropolitan area. One of the key components of the city is, as Shakespeare so eloquently put it in Coriolanus, “What is the city, but the people?”.
