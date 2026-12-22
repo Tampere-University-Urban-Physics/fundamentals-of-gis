@@ -24,8 +24,6 @@ Data can also be referenced **indirectly**, through an address, a postal code, o
 
 GIS is used in a wide range of fields and industries, such as:
 
-<!-- TODO (Rowan): add pictures for the fields below (Rowan's review comment "Add pictures"). Suggestion: one small example map per field, preferably maps students make later in this course, or openly licensed images saved in Assets/1_CrashCourse_Theory/ with a credit to the original owner. -->
-
 -  **Urban planning**: GIS helps in analysing land use patterns, transportation networks, and infrastructure planning. It enables urban planners to make informed decisions about zoning, growth management, and resource allocation. *In this course: Exercises 2 and 4.*
 -  **Environmental management**: GIS assists in monitoring and managing natural resources, such as forests, water bodies, and wildlife habitats. It aids in environmental impact assessments, conservation planning, and disaster management. *In this course: Exercises 5 and 7.*
 -  **Public health**: GIS is used to analyse disease outbreaks, track the spread of infectious diseases, and plan healthcare facilities and resources. It helps in understanding health disparities, identifying high-risk areas, and optimising public health interventions. *In this course: Exercise 6.*
