@@ -235,6 +235,6 @@ Look at each exported map as if you were seeing it for the first time.
 
 ## 3 Quiz
 
-After submitting your maps, complete the **Exercise 3 quiz on Moodle**. It has multiple choice and open questions about grid data, cleaning up data, proportions, quantiles, conditional statements, your results and the choices you made for your maps. Keep your QGIS project and your notes from section 1.5 at hand.
+After submitting your maps, complete the **Exercise 3 quiz on Moodle**. It has multiple choice and open questions about [Theory 3](3_Theory.md) and about this exercise: grid data, cleaning up data, proportions, quantiles, conditional statements, your results and the choices you made for your maps. Keep your QGIS project and your notes from section 1.5 at hand.
 
 # Well done! You have mapped where social disadvantage concentrates in the Helsinki metropolitan area. What else would you want to know before calling an area segregated?
