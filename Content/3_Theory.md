@@ -68,13 +68,9 @@ GIS is also used to **monitor and evaluate policies** that aim to reduce socio-s
 Two examples from Finland:
 
 - **Positive discrimination funding in Helsinki.** The City of Helsinki gives extra funding to schools whose catchment areas have, for example, many adults with only basic education, low incomes, or many pupils who speak a language other than Finnish or Swedish at home. These indicators are calculated for the area around each school with spatial data, and a study by the VATT Institute for Economic Research used them to evaluate the effect of the funding on pupils' later education[^3].
-- **Suburban regeneration in Helsinki.** The City of Helsinki focuses extra investment on a few suburban areas (Malmi, Malminkartano-Kannelmäki, Mellunkylä and Meri-Rastila). Mapping indicators such as income, education and unemployment over time shows whether the differences with the rest of the city become smaller.
+- **Suburban regeneration in Helsinki.** The City of Helsinki focuses extra investment on a few suburban areas (Malmi, Malminkartano-Kannelmäki, Mellunkylä and Meri-Rastila)[^6]. Mapping indicators such as income, education and unemployment over time shows whether the differences with the rest of the city become smaller.
 
-<!-- TODO Rowan: add a link to the City of Helsinki page on suburban regeneration (kaupunkiuudistus) if you want students to read more. -->
-
-A real example of a socio-spatial differentiation study with grid data is the segregation report of the Tampere City Region[^4], which mapped the lowest and highest levels of wellbeing in 250 x 250 m grid cells based on unemployment, median income and the proportion of highly educated people. Another example can be found here: http://hdl.handle.net/10138/301865
-
-<!-- TODO Rowan: add the title and author of the study at hdl.handle.net/10138/301865 (Helda could not be checked from here). -->
+A real example of a socio-spatial differentiation study with grid data is the segregation report of the Tampere City Region[^4], which mapped the lowest and highest levels of wellbeing in 250 x 250 m grid cells based on unemployment, median income and the proportion of highly educated people. Another example is a doctoral thesis on suburban housing estates and socio-spatial differentiation in Finland[^5].
 
 ## Spatial data sources
 
@@ -95,8 +91,6 @@ Examples of data sources are:
 | Protected Planet | https://www.protectedplanet.net/ | Worldwide collection of protected areas |
 | OpenStreetMap | https://www.openstreetmap.org/about | Community-maintained data |
 | Natural Earth | https://www.naturalearthdata.com/ | Various international datasets |
-
-<!-- TODO (Rowan): check that the City of Tampere link still works (could not be checked from here) and whether the National Land Survey row should stay. -->
 
 ### File formats
 
@@ -262,3 +256,5 @@ END
 [^2]: Hoffman, J. S., Shandas, V., & Pendleton, N. (2020). The effects of historical housing policies on resident exposure to intra-urban heat: A study of 108 US urban areas. *Climate, 8*(1), 12. https://doi.org/10.3390/cli8010012
 [^3]: Silliman, M. (2017). VATT Working Papers 91. VATT Institute for Economic Research. Summary: https://vatt.fi/en/-/students-in-helsinki-benefit-from-positive-discrimination-funding, paper: https://ideas.repec.org/p/fer/wpaper/91.html
 [^4]: Hynynen, K. (2020). _Raportti Tampereen kaupunkiseudun asuinalueiden eriytymiskehityksestä ja toimenpidesuositukset eriytymiskehityksen hillintään ja ennaltaehkäisyyn [Report of segregation of residential areas in the Tampere City Region and action proposals for the mitigation and prevention of segregation]_. Tampere City Region.
+[^5]: Stjernberg, M. (2019). *Concrete Suburbia: Suburban housing estates and socio-spatial differentiation in Finland*. University of Helsinki. http://hdl.handle.net/10138/301865
+[^6]: City of Helsinki. *Suburban regeneration*. https://www.hel.fi/en/decision-making/information-on-helsinki/suburban-regeneration
