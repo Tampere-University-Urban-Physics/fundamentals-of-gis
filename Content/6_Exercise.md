@@ -45,7 +45,6 @@ By the end of this exercise, you will be able to:
 John Snow's map comes from *On the Mode of Communication of Cholera* (2nd edition, 1855) and is in the public domain.
 
 <!-- TODO (Rowan): confirm and add the source/credit of deathAddresses.csv, Water_Pumps.geojson and Study_Area.shp (digitized from Snow's map; original dataset unknown to Claude). -->
-<!-- TODO (Rowan): add the unreferenced Snow-cholera-map-1.tif to 6_Exercise_data.zip before merging (a copy without georeferencing is in the project files, exercise6/Snow-cholera-map-1.tif). Claude did not change the ZIP because of the LFS setting in .gitattributes. -->
 
 ## Completion
 
