@@ -7,7 +7,7 @@
 *Updated by Rowan van der Kaaden* 
 
 > [!NOTE]
-> **Use of AI:** This material was revised in 2026 with the help of generative AI.
+> **Use of AI:** This material was revised with the help of generative AI. AI was used to restructure and edit the text, turn tips and notes into highlighted boxes, add images, and draft the self-check and quiz questions. The course teacher reviewed and edited all changes and is responsible for the content.
 
 ## Overview & purpose
 In this exercise you will work with **raster data** and use it to answer a practical question: **which parts of the study area are best suited for cultivation?** You will combine three factors: soil type, slope and distance to water bodies.
