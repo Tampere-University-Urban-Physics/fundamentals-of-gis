@@ -151,6 +151,6 @@ A heatmap shows how dense a phenomenon is as colour. The *Heatmap (Kernel Densit
 
 ## 3 Quiz
 
-After submitting your map, complete the **Exercise 6 quiz on Moodle**. It has multiple choice and open questions about importing and reprojecting data, georeferencing, Voronoi polygons, the mean centre, heatmaps and weights, and the choices you made for your map. Keep your QGIS project and your notes at hand: some questions ask about your own work.
+After submitting your map, complete the **Exercise 6 quiz on Moodle**. It has multiple choice and open questions about [Theory 6](6_Theory.md) and about this exercise: importing and reprojecting data, georeferencing, Voronoi polygons, the mean centre, heatmaps and weights, and the choices you made for your map. Keep your QGIS project and your notes at hand: some questions ask about your own work.
 
 # Well done! You have repeated John Snow's analysis with modern GIS tools, and used several methods to find the source of an outbreak.
