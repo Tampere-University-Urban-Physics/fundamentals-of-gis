@@ -212,6 +212,6 @@ Look at your exported map as if you were seeing it for the first time. There is 
 
 ## 3 Quiz
 
-After submitting your map, complete the **Exercise 2 quiz on Moodle**. It has multiple choice and open questions about georeferencing, ground control points, accuracy, editing and creating layers, and the choices you made for your map. Keep your QGIS project and your notes from step 1.2.1 at hand: some questions ask about your own work.
+After submitting your map, complete the **Exercise 2 quiz on Moodle**. It has multiple choice and open questions about [Theory 2](2_Theory.md) and about this exercise: georeferencing, ground control points, accuracy, editing and creating layers, and the choices you made for your map. Keep your QGIS project and your notes from step 1.2.1 at hand: some questions ask about your own work.
 
 # Well done! You have updated a map yourself. Next time you see an outdated map, you know how it can be fixed.
