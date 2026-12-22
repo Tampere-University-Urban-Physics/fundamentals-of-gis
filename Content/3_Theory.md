@@ -70,6 +70,71 @@ A real example of a socio-spatial differentiation study with grid data is the se
 
 <!-- TODO Rowan: add the title and author of the study at hdl.handle.net/10138/301865 (Helda could not be checked from here). -->
 
+## Spatial data sources
+
+Before you can analyse anything, you need data. This section is about where spatial data comes from, the file formats it comes in, and how to judge whether it fits your analysis.
+
+### Where does spatial data come from?
+
+Spatial data is available from many sources. A lot of it is freely available as **open data**, but some is restricted, for example for commercial reasons, privacy or security. Common providers are national governmental institutions, cities and municipalities, universities and research institutes, crowd-sourced projects and even some companies. It is good to practise **open science** with GIS as well, and make your data and research as accessible as possible.
+
+Examples of data sources are:
+
+| Provider | Data | Note |
+|--|--|--|
+| City of Tampere | https://kartat.tampere.fi/oskari/?lang=en | Various datasets related to the city |
+| Statistics Finland | https://stat.fi/en/services/statistical-data-services/geographic-data | Statistical data, including the Grid Database you use in Exercise 3 |
+| National Land Survey of Finland | https://www.maanmittauslaitos.fi/en/maps-and-spatial-data | Topographic data, elevation, aerial images and more for Finland |
+| Paituli | https://paituli.csc.fi/ | Collection of various Finnish data providers, mostly governmental institutes |
+| Protected Planet | https://www.protectedplanet.net/ | Worldwide collection of protected areas |
+| OpenStreetMap | https://www.openstreetmap.org/about | Community-maintained data |
+| Natural Earth | https://www.naturalearthdata.com/ | Various international datasets |
+
+<!-- TODO (Rowan): check that the City of Tampere link still works (could not be checked from here) and whether the National Land Survey row should stay. -->
+
+### File formats
+
+Spatial data comes in many file formats. QGIS can open almost all of them, but it helps to recognise the most common ones:
+
+| Format | Extension | Type | Good to know |
+|--|--|--|--|
+| Shapefile | `.shp` (+ `.shx`, `.dbf`, `.prj`, ...) | Vector | Developed by Esri (the company behind ArcGIS), but openly documented and supported by almost all GIS software. One layer is spread over several files that must stay together. Has limits, for example field names of at most 10 characters and one geometry type per file. |
+| GeoPackage | `.gpkg` | Vector and raster | Open standard (OGC) and the default format of QGIS. One file can hold many vector and raster layers, without the limits of the shapefile. |
+| GeoJSON | `.geojson` | Vector | Text-based, common in web maps and web services. Normally in WGS84. |
+| KML / KMZ | `.kml`, `.kmz` | Vector | Format of Google Earth, now also an open standard. KMZ is a zipped KML. |
+| CSV | `.csv` | Table | A plain table. It can become a point layer if it has coordinate columns (for example `x` and `y`, or `lat` and `lon`). |
+| GeoTIFF | `.tif`, `.tiff` | Raster | The most common raster format. A normal TIFF image with the location and CRS stored inside the file. |
+| JPEG 2000 | `.jp2` | Raster | Compressed images, often used for aerial and satellite images. |
+| NetCDF | `.nc` | Raster | Stores many layers (for example time steps or variables), common for climate and weather data. |
+
+> [!NOTE]
+> A normal picture, such as a `.png` or `.jpg` saved from a PDF, has no location information. GIS does not know where it belongs on the Earth, so it first needs to be **georeferenced** (see Theory 2 and Exercise 2).
+
+### Downloading data or connecting to it online
+
+You can download a dataset and save it on your own computer, as we do in the exercises. This is convenient, but it takes up space and the data does not get updated unless you download it again (and spatial data changes often). Sometimes saving the data on your own computer is not even allowed. That is why many providers also offer **web services**: QGIS connects to a server and gets the data from there every time you use it. The data then stays up to date, but you need a working internet connection, and the map can be slow or empty when the server has problems. Common types of web services are:
+
+- **WMS (Web Map Service):** the server draws a map image of the area and scale you are looking at. You can view it, but not use the values behind it in analysis.
+- **WMTS (Web Map Tile Service):** like WMS, but the map is cut into ready-made image tiles, which makes it faster. Background maps are often WMTS.
+- **XYZ tiles:** a simple kind of tile service in which each tile is found by its zoom level (Z) and position (X, Y). OpenStreetMap and Google Satellite background maps are XYZ tiles; you used Google Satellite in Exercise 2.
+- **WFS (Web Feature Service):** the server sends the actual vector features with their attributes. You can use them in analysis or save them as a file.
+- **WCS (Web Coverage Service):** the server sends actual raster data with its values, for example elevation, that you can use in analysis.
+
+In QGIS you can add these via *Layer* > *Data Source Manager*, or in the **Browser** panel.
+
+### Be critical of your data
+
+It is important to **be critical of the data you use!** Ask questions like:
+
+- **Who** made this data, and why?
+- How **accurate** is it?
+- How **old** is it? Is it still up to date?
+- Which **CRS** is it in?
+- What does the **licence** allow, and how should I credit it?
+
+> [!CAUTION]
+> Be particularly careful when you combine data from different sources: they might differ in CRS, scale, units, accuracy, date or definitions. Making them fit together is part of **data preparation** (see below).
+
 ## Dataset
 
 In the exercise of this theory section you do a socio-spatial differentiation analysis yourself. You will:
