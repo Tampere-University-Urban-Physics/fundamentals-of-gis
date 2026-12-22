@@ -352,6 +352,6 @@ Before you submit, look at your exported map with fresh eyes, as if you were see
 
 ## 4 Quiz
 
-After submitting your map, complete the **Exercise 1 quiz on Moodle**. The quiz has multiple choice and open questions about what you learned in this exercise, such as the difference between a project file and its data, the parts of a shapefile, the attribute table, the spatial join and the choices you made for your map. Keep your QGIS project open while you answer: some questions ask about your own work.
+After submitting your map, complete the **Exercise 1 quiz on Moodle**. The quiz has multiple choice and open questions about [Theory 1](1_Theory.md) and about what you learned in this exercise, such as the difference between a project file and its data, the parts of a shapefile, the attribute table, the spatial join and the choices you made for your map. Keep your QGIS project open while you answer: some questions ask about your own work.
 
 # Congratulations! You are now done with the first part of this course. How are you liking (Q)GIS so far?
